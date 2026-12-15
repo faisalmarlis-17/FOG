@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGDC Monitoring · AMM VIB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --navy:#0b3b5c; --navy-2:#11507a; --teal:#0e9f8e; --teal-soft:#e3f6f3;
+  --amber:#f59e0b; --amber-soft:#fff4dc; --red:#e5484d; --red-soft:#fdecec;
+  --green:#16a34a; --green-soft:#e7f7ec; --sky:#0ea5e9;
+  --bg:#f3f6f9; --card:#ffffff; --line:#e4e9ef; --text:#102a3c; --muted:#62778a;
+  --shadow:0 1px 2px rgba(16,42,60,.06),0 8px 24px rgba(16,42,60,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+button,input,select{font-family:inherit;font-size:inherit}
+[hidden]{display:none!important}
+svg.lucide{width:18px;height:18px;stroke-width:2}
+
+/* ---------- PRELOADER ---------- */
+#preloader{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:radial-gradient(circle at 50% 40%,#ffffff 0%,#eef4f8 60%,#e3ecf2 100%);transition:opacity .5s ease,visibility .5s}
+#preloader.done{opacity:0;visibility:hidden}
+.barrel{position:relative;width:92px;height:112px}
+.barrel .body{position:absolute;bottom:0;left:0;right:0;height:84px;border-radius:12px 12px 16px 16px;border:3px solid var(--navy);overflow:hidden;background:#fff}
+.barrel .body::before,.barrel .body::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--navy);opacity:.25}
+.barrel .body::before{top:24px}.barrel .body::after{top:52px}
+.barrel .fill{position:absolute;left:-50%;bottom:0;width:200%;height:20%;background:linear-gradient(180deg,#fbbf24,#d97706);
+  border-radius:40%;animation:fillUp 2.4s ease-in-out infinite,wave 2.4s linear infinite}
+.barrel .drop{position:absolute;left:50%;top:0;width:16px;height:22px;margin-left:-8px;background:linear-gradient(180deg,#fbbf24,#d97706);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(180deg);animation:drip 1.2s cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes drip{0%{top:-6px;opacity:0;transform:rotate(180deg) scale(.6)}20%{opacity:1;transform:rotate(180deg) scale(1)}80%{top:38px;opacity:1}100%{top:44px;opacity:0;transform:rotate(180deg) scale(.4)}}
+@keyframes fillUp{0%{height:14%}50%{height:72%}100%{height:14%}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(25%)}}
+.pre-title{font-weight:800;font-size:20px;color:var(--navy);letter-spacing:.3px}
+.pre-sub{color:var(--muted);font-size:13px;min-height:18px}
+.pre-bar{width:220px;height:6px;border-radius:99px;background:#dbe5ec;overflow:hidden}
+.pre-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .45s ease}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-hero{background:linear-gradient(140deg,var(--navy) 0%,var(--navy-2) 55%,var(--teal) 130%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-hero::after{content:"";position:absolute;width:520px;height:520px;right:-180px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 65%);animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,-24px) scale(1.05)}}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.brand-mark svg{width:22px;height:22px;color:#fbbf24}
+.login-hero h1{font-size:40px;line-height:1.1;font-weight:800;max-width:460px;position:relative;z-index:1}
+.login-hero p{opacity:.85;max-width:420px;margin-top:14px;position:relative;z-index:1}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:99px;font-size:12px;display:flex;gap:6px;align-items:center}
+.hero-chips svg{width:14px;height:14px}
+.login-box{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card{width:100%;max-width:380px;animation:rise .6s ease both}
+.login-card h2{font-size:24px;font-weight:800}
+.login-card .muted{color:var(--muted);margin:6px 0 26px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.input-wrap{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:0 14px;transition:border .2s,box-shadow .2s}
+.input-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.input-wrap svg{color:var(--muted)}
+.input-wrap input{border:0;outline:0;flex:1;padding:13px 0;background:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--navy);color:#fff;width:100%;box-shadow:0 6px 16px rgba(11,59,92,.25)}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--text);padding:9px 14px}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.login-err{background:var(--red-soft);color:var(--red);padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+
+/* ---------- APP ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1440px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px}
+.topbar .brand{color:var(--navy)}
+.topbar .brand-mark{background:var(--navy)}
+.brand small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.4px}
+.spacer{flex:1}
+.sync-pill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:var(--bg);padding:7px 12px;border-radius:99px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.user-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+main{max-width:1440px;margin:0 auto;padding:24px 28px 60px}
+.page-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.page-head h1{font-size:26px;font-weight:800;color:var(--navy)}
+.page-head p{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.filters .ctl{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px}
+.filters .ctl svg{color:var(--muted);width:16px;height:16px}
+.filters input,.filters select{border:0;outline:0;background:transparent;color:var(--text);font-weight:600}
+.seg{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:9px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;font-size:12.5px}
+.seg button.on{background:var(--navy);color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(228,233,239,.7)}
+.reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.kpi{padding:18px 18px 16px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(16,42,60,.1)}
+.kpi .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.kpi .ico svg{width:20px;height:20px}
+.kpi .lbl{color:var(--muted);font-weight:600;font-size:12.5px}
+.kpi .val{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
+.kpi .val small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.kpi .foot{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;opacity:.5}
+.t-teal .ico{background:var(--teal-soft);color:var(--teal)} .t-teal::after{background:radial-gradient(circle,var(--teal-soft),transparent 70%)}
+.t-navy .ico{background:#e6eef5;color:var(--navy)} .t-navy::after{background:radial-gradient(circle,#e6eef5,transparent 70%)}
+.t-amber .ico{background:var(--amber-soft);color:#b45309} .t-amber::after{background:radial-gradient(circle,var(--amber-soft),transparent 70%)}
+.t-red .ico{background:var(--red-soft);color:var(--red)} .t-red::after{background:radial-gradient(circle,var(--red-soft),transparent 70%)}
+.t-green .ico{background:var(--green-soft);color:var(--green)} .t-green::after{background:radial-gradient(circle,var(--green-soft),transparent 70%)}
+
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.grid>*{min-width:0}
+.g-2-1{grid-template-columns:2fr 1fr}
+.g-1-1{grid-template-columns:1fr 1fr}
+.panel{padding:18px 20px}
+.panel-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.panel-h h3{font-size:15px;font-weight:700}
+.panel-h .sub{color:var(--muted);font-size:12px}
+.panel-h .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--navy)}
+.chart-box{position:relative;height:290px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.snap{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap}
+.snap b{color:var(--text)}
+.tbl-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#f7f9fb;text-align:left;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #eef2f5;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f7fbfa}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.desc{white-space:normal;min-width:220px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.b-ok{background:var(--green-soft);color:var(--green)}
+.b-warn{background:var(--amber-soft);color:#b45309}
+.b-bad{background:var(--red-soft);color:var(--red)}
+.b-info{background:#e6f3fb;color:#0369a1}
+.dev-pos{color:var(--green);font-weight:700}.dev-neg{color:var(--red);font-weight:700}.dev-zero{color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;margin-left:auto}
+.search input{border:0;outline:0;width:170px}
+.search svg{width:15px;height:15px;color:var(--muted)}
+.toast{opacity:0;pointer-events:none;position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;transform:translateY(120%);transition:transform .35s,opacity .35s;z-index:50;max-width:420px}
+.toast.show{transform:none;opacity:1;pointer-events:auto}
+.toast.err{background:var(--red)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.g-2-1,.g-1-1{grid-template-columns:1fr}}
+@media (max-width:760px){#login{grid-template-columns:1fr}.login-hero{display:none}.kpis{grid-template-columns:1fr 1fr}main,.topbar-in{padding-left:14px;padding-right:14px}.sync-pill,.user-chip span{display:none}.filters{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader">
+  <div class="barrel"><div class="drop"></div><div class="body"><div class="fill"></div></div></div>
+  <div class="pre-title">OGDC Monitoring</div>
+  <div class="pre-bar"><span id="preBar"></span></div>
+  <div class="pre-sub" id="preText">Menyiapkan aplikasi…</div>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" hidden>
+  <div class="login-hero">
+    <div class="brand"><div class="brand-mark"><i data-lucide="droplets"></i></div>SCM FAW · AMM VIB</div>
+    <div>
+      <h1>Oil, Grease, Degreaser &amp; Coolant Monitoring</h1>
+      <p>Pemakaian oli per unit, rekonsiliasi SS6 vs SAP, dan stok harian Lube Tank, Warehouse &amp; Lube Car dalam satu layar.</p>
+    </div>
+    <div class="hero-chips">
+      <span><i data-lucide="database"></i>Supabase</span>
+      <span><i data-lucide="refresh-cw"></i>Sync tiap 10 menit</span>
+      <span><i data-lucide="shield-check"></i>Login aman</span>
+    </div>
+  </div>
+  <div class="login-box">
+    <form class="login-card" id="loginForm">
+      <h2>Masuk</h2>
+      <p class="muted">Gunakan akun yang dibuat di Supabase Authentication.</p>
+      <div class="login-err" id="loginErr" hidden><i data-lucide="alert-circle"></i><span></span></div>
+      <div class="field"><label>Email</label>
+        <div class="input-wrap"><i data-lucide="mail"></i><input type="email" id="email" required autocomplete="username" placeholder="nama@amm.id"></div></div>
+      <div class="field"><label>Password</label>
+        <div class="input-wrap"><i data-lucide="lock"></i><input type="password" id="password" required autocomplete="current-password" placeholder="••••••••"></div></div>
+      <button class="btn btn-primary" id="loginBtn" type="submit"><i data-lucide="log-in"></i>Masuk</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="topbar"><div class="topbar-in">
+    <div class="brand"><div class="brand-mark"><i data-lucide="droplets"></i></div>
+      <div>OGDC Monitoring<small>SCM FAW · AMM VIB</small></div></div>
+    <div class="spacer"></div>
+    <div class="sync-pill"><span class="sync-dot"></span><span id="syncInfo">Sinkron: -</span></div>
+    <button class="btn btn-ghost" id="refreshBtn" title="Muat ulang data"><i data-lucide="refresh-cw"></i></button>
+    <div class="user-chip"><i data-lucide="user-circle-2"></i><span id="userEmail"></span></div>
+    <button class="btn btn-ghost" id="logoutBtn" title="Keluar"><i data-lucide="log-out"></i></button>
+  </div></header>
+
+  <main>
+    <div class="page-head">
+      <div><h1>Dashboard OGDC</h1><p>Data dari spreadsheet OGDC_2027 · tab SS6, SAP, GR-TF &amp; stok harian</p></div>
+      <div class="filters">
+        <div class="ctl"><i data-lucide="calendar"></i><input type="date" id="fFrom"><span style="color:var(--muted)">–</span><input type="date" id="fTo"></div>
+        <div class="seg" id="fLoc">
+          <button data-v="ALL" class="on">Semua</button><button data-v="WH05">WH05</button>
+          <button data-v="LT52512">LT52512</button><button data-v="LT52505">LT52505</button><button data-v="LCAR">Lube Car</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid g-2-1">
+      <div class="card panel reveal" style="animation-delay:.25s">
+        <div class="panel-h"><div class="ico"><i data-lucide="bar-chart-3"></i></div><div><h3>Pemakaian Harian per Lokasi</h3><div class="sub">Total qty SS6 per tanggal (Liter &amp; Kg)</div></div></div>
+        <div class="chart-box"><canvas id="chDaily"></canvas></div>
+      </div>
+      <div class="card panel reveal" style="animation-delay:.32s">
+        <div class="panel-h"><div class="ico"><i data-lucide="cog"></i></div><div><h3>Per Komponen</h3><div class="sub">Qty berdasarkan komponen unit</div></div></div>
+        <div class="chart-box"><canvas id="chComp"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g-1-1">
+      <div class="card panel reveal" style="animation-delay:.38s">
+        <div class="panel-h"><div class="ico"><i data-lucide="droplet"></i></div><div><h3>Top Jenis Oli / Grease</h3><div class="sub">8 material dengan pemakaian terbesar</div></div></div>
+        <div class="chart-box"><canvas id="chOil"></canvas></div>
+      </div>
+      <div class="card panel reveal" style="animation-delay:.44s">
+        <div class="panel-h"><div class="ico"><i data-lucide="truck"></i></div><div><h3>Top 10 Unit</h3><div class="sub">Unit dengan pemakaian terbesar</div></div></div>
+        <div class="chart-box"><canvas id="chUnit"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card panel reveal" style="animation-delay:.5s;margin-bottom:16px">
+      <div class="panel-h"><div class="ico"><i data-lucide="warehouse"></i></div>
+        <div><h3>Stok Terkini per Lokasi</h3><div class="sub">Snapshot terakhir yang stok aktualnya sudah diisi</div></div>
+        <div class="tabs" id="stockTabs"></div></div>
+      <div class="snap" id="stockSnap"></div>
+      <div class="tbl-wrap"><table id="stockTbl"></table></div>
+    </div>
+
+    <div class="grid g-1-1">
+      <div class="card panel reveal" style="animation-delay:.56s">
+        <div class="panel-h"><div class="ico"><i data-lucide="alert-triangle"></i></div>
+          <div><h3>Transaksi Perlu Dicek</h3><div class="sub">Status CEK — SS6 belum cocok dengan SAP</div></div>
+          <div class="search"><i data-lucide="search"></i><input id="cekSearch" placeholder="Cari unit / ID / oli"></div></div>
+        <div class="tbl-wrap"><table id="cekTbl"></table></div>
+      </div>
+      <div class="card panel reveal" style="animation-delay:.62s">
+        <div class="panel-h"><div class="ico"><i data-lucide="arrow-left-right"></i></div><div><h3>GR &amp; Transfer Terbaru</h3><div class="sub">Dari tab GR-TF · status OPEN di atas</div></div></div>
+        <div class="tbl-wrap"><table id="grTbl"></table></div>
+      </div>
+    </div>
+
+    <footer>OGDC Monitoring · SCM FAW AMM VIB · data dari Supabase (sync Apps Script tiap 10 menit)</footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"><i data-lucide="info"></i><span></span></div>
+
+<script>
+/* =====================================================
+ * KONFIGURASI — isi PUBLISHABLE KEY di bawah ini
+ * (Supabase → Project Settings → API Keys → Publishable key)
+ * ===================================================== */
+const SUPABASE_URL = 'https://wsqyodmbbyalbgnfjwiu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ltY0EjgSJBnNPko4FhlcMA_cgXddNHB';
+
+const LOCS = [
+  { code: 'LT52512', table: 'ogdc_lt52512', name: 'LT52512', color: '#0e9f8e' },
+  { code: 'LT52505', table: 'ogdc_lt52505', name: 'LT52505', color: '#0ea5e9' },
+  { code: 'WH05',    table: 'ogdc_wh05',    name: 'WH05',    color: '#0b3b5c' },
+  { code: 'LCAR',    table: 'ogdc_lcar',    name: 'Lube Car', color: '#f59e0b' },
+];
+const LOC_ALIAS = { 'LUBE CAR': 'LCAR', 'LCAR': 'LCAR', 'WH05': 'WH05', 'LT52512': 'LT52512', 'LT52505': 'LT52505', 'A512': 'LT52512', 'A505': 'LT52505' };
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const S = { ss6: [], stock: {}, gr: [], charts: {}, loc: 'ALL', stockTab: 'WH05', lastSync: null };
+const $ = s => document.querySelector(s);
+
+/* ---------- helper ---------- */
+function toNum(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return v;
+  let s = String(v).trim().replace('%', '');
+  if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  if (/^-?[\d.]+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+  else s = s.replace(',', '.');
+  const n = parseFloat(s);
+  return isNaN(n) ? null : n;
+}
+function parseD(v) {
+  if (!v) return null;
+  const s = String(v);
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  const d = new Date(s);
+  return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+const dkey = d => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
+const fmtD = d => d ? d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+const fmtN = (n, dec = 0) => (n === null || n === undefined || isNaN(n)) ? '-' : Number(n).toLocaleString('id-ID', { maximumFractionDigits: dec });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icons = () => lucide.createIcons();
+
+function toast(msg, isErr) {
+  const t = $('#toast');
+  t.querySelector('span').textContent = msg;
+  t.classList.toggle('err', !!isErr);
+  t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4500);
+}
+function preStep(pct, text) { $('#preBar').style.width = pct + '%'; $('#preText').textContent = text; }
+function showPre() { $('#preloader').classList.remove('done'); }
+function hidePre() { setTimeout(() => $('#preloader').classList.add('done'), 250); }
+
+async function fetchAll(table) {
+  const out = [], step = 1000;
+  for (let from = 0; ; from += step) {
+    const { data, error } = await sb.from(table).select('*').order('row_id').range(from, from + step - 1);
+    if (error) throw new Error(table + ': ' + error.message);
+    out.push(...data);
+    if (data.length < step) break;
+  }
+  return out;
+}
+
+/* ---------- AUTH ---------- */
+async function init() {
+  icons();
+  preStep(15, 'Memeriksa sesi login…');
+  if (SUPABASE_KEY.startsWith('PASTE_')) {
+    $('#preText').textContent = '⚠️ Publishable key belum diisi di file HTML (baris SUPABASE_KEY).';
+    return;
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) await startApp(session);
+  else { $('#login').hidden = false; hidePre(); }
+}
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#loginBtn'), err = $('#loginErr');
+  err.hidden = true;
+  btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i>Memproses…'; icons();
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
+  btn.disabled = false; btn.innerHTML = '<i data-lucide="log-in"></i>Masuk'; icons();
+  if (error) {
+    err.querySelector('span').textContent = /invalid/i.test(error.message) ? 'Email atau password salah.' : error.message;
+    err.hidden = false; return;
+  }
+  $('#login').hidden = true;
+  showPre();
+  await startApp(data.session);
+});
+
+$('#logoutBtn').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+$('#refreshBtn').addEventListener('click', () => loadData(true));
+
+async function startApp(session) {
+  $('#userEmail').textContent = session.user.email;
+  $('#app').hidden = false;
+  await loadData(false);
+  hidePre();
+  setInterval(() => loadData(true), 10 * 60 * 1000);
+}
+
+/* ---------- LOAD DATA ---------- */
+async function loadData(silent) {
+  const rb = $('#refreshBtn svg');
+  try {
+    if (rb) rb.classList.add('spin');
+    if (!silent) preStep(35, 'Memuat transaksi SS6…');
+    const ss6 = await fetchAll('ogdc_ss6');
+    if (!silent) preStep(55, 'Memuat stok harian 4 lokasi…');
+    const stockArr = await Promise.all(LOCS.map(l => fetchAll(l.table)));
+    if (!silent) preStep(78, 'Memuat GR & transfer…');
+    const gr = await fetchAll('ogdc_gr_tf');
+    if (!silent) preStep(95, 'Menyusun dashboard…');
+
+    let last = null;
+    S.ss6 = ss6.map(r => {
+      if (r.synced_at && (!last || r.synced_at > last)) last = r.synced_at;
+      return {
+        date: parseD(r.date), loc: LOC_ALIAS[String(r.lt || '').trim().toUpperCase()] || String(r.lt || '-'),
+        unit: r.unit || '-', oil: r.oil_grease_type || '-', comp: r.component || r.componen || '-',
+        qty: toNum(r.qty) || 0, uom: r.uom || '', cek: String(r.cek || '').toUpperCase(),
+        trx: r.transaction_id || r.id || '-', sap: toNum(r.sap), ss6: toNum(r.ss6), dev: toNum(r.dev),
+        status: r.status || '', mech: r.mechanic || '', wo: r.wo || ''
+      };
+    }).filter(r => r.date);
+
+    LOCS.forEach((l, i) => {
+      S.stock[l.code] = stockArr[i].map(r => ({
+        date: parseD(r.tanggal), shift: toNum(r.shift) || 0, mat: r.material || '', desc: r.material_description || '',
+        awal: toNum(r.stock_awal_mb52 ?? r.stock_awal), gr: toNum(r.gr ?? r.in_gr), tf: toNum(r.transfer ?? r.in_tf),
+        out: toNum(r.out_gi), sap: toNum(r.stock_sap), akt: toNum(r.stock_aktual_manual), dev: toNum(r.deviasi), kemasan: toNum(r.kemasan)
+      })).filter(r => r.date);
+    });
+
+    S.gr = gr.map(r => ({
+      date: parseD(r.tanggal), shift: r.shift, mat: r.material || '', oil: r.jenis_oli || '', from: r.from || '', to: r.to || '',
+      qty: toNum(r.qty), remark: r.remark || '', status: String(r.status || '').toUpperCase(), doc: r.no_doc || ''
+    })).filter(r => r.date);
+
+    S.lastSync = last;
+    if (!$('#fFrom').value) setDefaultRange();
+    render();
+    $('#syncInfo').textContent = 'Sinkron: ' + (last ? new Date(last).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-');
+    if (silent) toast('Data diperbarui');
+  } catch (e) {
+    console.error(e);
+    preStep(100, 'Gagal memuat data');
+    toast('Gagal memuat data: ' + e.message, true);
+    hidePre();
+  } finally {
+    if (rb) rb.classList.remove('spin');
+  }
+}
+
+function setDefaultRange() {
+  const ds = S.ss6.map(r => r.date.getTime());
+  if (!ds.length) return;
+  const max = new Date(Math.max(...ds));
+  const from = new Date(max.getFullYear(), max.getMonth(), 1);
+  $('#fFrom').value = dkey(from); $('#fTo').value = dkey(max);
+}
+
+/* ---------- FILTER ---------- */
+['#fFrom', '#fTo'].forEach(id => $(id).addEventListener('change', render));
+$('#fLoc').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#fLoc').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  S.loc = b.dataset.v;
+  if (S.loc !== 'ALL') S.stockTab = S.loc;
+  render();
+});
+$('#cekSearch').addEventListener('input', () => renderCek(filtered()));
+
+function filtered() {
+  const f = $('#fFrom').value, t = $('#fTo').value;
+  return S.ss6.filter(r => {
+    const k = dkey(r.date);
+    return (!f || k >= f) && (!t || k <= t) && (S.loc === 'ALL' || r.loc === S.loc);
+  });
+}
+
+/* ---------- RENDER ---------- */
+function render() {
+  const rows = filtered();
+  renderKPIs(rows);
+  renderDaily(rows);
+  renderComp(rows);
+  renderOil(rows);
+  renderUnit(rows);
+  renderStock();
+  renderCek(rows);
+  renderGR();
+  icons();
+}
+
+function latestSnapshot(list) {
+  const today = dkey(new Date());
+  const filled = list.filter(r => r.akt !== null && dkey(r.date) <= today);
+  const pool = filled.length ? filled : list.filter(r => dkey(r.date) <= today);
+  if (!pool.length) return { rows: [], date: null, shift: null };
+  let best = pool[0];
+  pool.forEach(r => { const a = dkey(r.date) + '|' + r.shift, b = dkey(best.date) + '|' + best.shift; if (a > b) best = r; });
+  const k = dkey(best.date);
+  return { rows: list.filter(r => dkey(r.date) === k && r.shift === best.shift), date: best.date, shift: best.shift };
+}
+
+function renderKPIs(rows) {
+  const liter = rows.filter(r => /liter|^l$/i.test(r.uom)).reduce((a, r) => a + r.qty, 0);
+  const kg = rows.filter(r => /kg/i.test(r.uom)).reduce((a, r) => a + r.qty, 0);
+  const units = new Set(rows.map(r => r.unit)).size;
+  const cek = rows.filter(r => r.cek === 'CEK').length;
+  const locs = S.loc === 'ALL' ? LOCS.map(l => l.code) : [S.loc];
+  let devAbs = 0, sapTot = 0;
+  locs.forEach(c => { const s = latestSnapshot(S.stock[c] || []); s.rows.forEach(r => { if (r.akt !== null) { devAbs += Math.abs(r.dev || 0); sapTot += Math.abs(r.sap || 0); } }); });
+  const acc = sapTot ? Math.max(0, 100 - devAbs / sapTot * 100) : null;
+
+  const items = [
+    { t: 't-teal', i: 'droplets', l: 'Total Pemakaian', v: liter, u: 'L', f: kg ? `+ ${fmtN(kg)} Kg grease` : 'Liter oli & coolant' },
+    { t: 't-navy', i: 'receipt', l: 'Transaksi SS6', v: rows.length, u: 'trx', f: `${fmtN(rows.length ? liter / rows.length : 0, 1)} L rata-rata / trx` },
+    { t: 't-green', i: 'truck', l: 'Unit Dilayani', v: units, u: 'unit', f: 'Unit berbeda di periode ini' },
+    { t: cek ? 't-red' : 't-green', i: cek ? 'alert-triangle' : 'check-circle-2', l: 'Perlu Dicek (CEK)', v: cek, u: 'trx', f: cek ? 'SS6 belum match SAP' : 'Semua sudah DONE' },
+    { t: 't-amber', i: 'scale', l: 'Akurasi Stok Terkini', v: acc, u: '%', f: `Deviasi absolut ${fmtN(devAbs)} (snapshot terakhir)`, dec: 1 },
+  ];
+  $('#kpis').innerHTML = items.map((k, i) => `
+    <div class="card kpi reveal ${k.t}" style="animation-delay:${i * 0.06}s">
+      <div class="ico"><i data-lucide="${k.i}"></i></div>
+      <div class="lbl">${k.l}</div>
+      <div class="val"><span class="cnt" data-v="${k.v ?? ''}" data-dec="${k.dec || 0}">0</span><small>${k.u}</small></div>
+      <div class="foot">${esc(k.f)}</div>
+    </div>`).join('');
+  document.querySelectorAll('.cnt').forEach(countUp);
+}
+function countUp(el) {
+  const target = parseFloat(el.dataset.v), dec = +el.dataset.dec;
+  if (isNaN(target)) { el.textContent = '-'; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtN(target * e, dec);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+Chart.defaults.color = '#62778a';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.tooltip.backgroundColor = '#0b3b5c';
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 10;
+
+function drawChart(id, cfg) {
+  if (S.charts[id]) S.charts[id].destroy();
+  S.charts[id] = new Chart(document.getElementById(id), cfg);
+}
+const gridOpt = { color: '#eef2f5' };
+
+function renderDaily(rows) {
+  const f = $('#fFrom').value, t = $('#fTo').value;
+  const days = [];
+  if (f && t) for (let d = parseD(f); dkey(d) <= t; d.setDate(d.getDate() + 1)) days.push(dkey(d));
+  const locs = S.loc === 'ALL' ? LOCS : LOCS.filter(l => l.code === S.loc);
+  const ds = locs.map(l => ({
+    label: l.name, backgroundColor: l.color, borderRadius: 5, maxBarThickness: 26,
+    data: days.map(k => rows.filter(r => r.loc === l.code && dkey(r.date) === k).reduce((a, r) => a + r.qty, 0))
+  }));
+  drawChart('chDaily', {
+    type: 'bar',
+    data: { labels: days.map(k => k.slice(8) + '/' + k.slice(5, 7)), datasets: ds },
+    options: { maintainAspectRatio: false, animation: { duration: 900, easing: 'easeOutQuart' },
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: gridOpt, beginAtZero: true } },
+      plugins: { legend: { position: 'bottom' } } }
+  });
+}
+
+function groupSum(rows, key, top) {
+  const m = {};
+  rows.forEach(r => { const k = r[key] || '-'; m[k] = (m[k] || 0) + r.qty; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, top);
+}
+function hbar(id, pairs, color) {
+  drawChart(id, {
+    type: 'bar',
+    data: { labels: pairs.map(p => p[0].length > 34 ? p[0].slice(0, 32) + '…' : p[0]),
+      datasets: [{ data: pairs.map(p => p[1]), backgroundColor: color, borderRadius: 6, maxBarThickness: 22 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, animation: { duration: 900 },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => pairs[it[0].dataIndex][0] } } },
+      scales: { x: { grid: gridOpt, beginAtZero: true }, y: { grid: { display: false } } } }
+  });
+}
+function renderComp(rows) {
+  const p = groupSum(rows, 'comp', 8);
+  drawChart('chComp', {
+    type: 'doughnut',
+    data: { labels: p.map(x => x[0]), datasets: [{ data: p.map(x => x[1]), borderWidth: 2, borderColor: '#fff',
+      backgroundColor: ['#0b3b5c', '#0e9f8e', '#f59e0b', '#0ea5e9', '#16a34a', '#e5484d', '#64748b', '#14b8a6'] }] },
+    options: { maintainAspectRatio: false, cutout: '62%', animation: { animateRotate: true, duration: 1000 },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+  });
+}
+function renderOil(rows) { hbar('chOil', groupSum(rows, 'oil', 8), '#f59e0b'); }
+function renderUnit(rows) { hbar('chUnit', groupSum(rows, 'unit', 10), '#0e9f8e'); }
+
+function devCell(v) {
+  if (v === null || v === undefined) return '<td class="num dev-zero">-</td>';
+  const c = v > 0 ? 'dev-pos' : v < 0 ? 'dev-neg' : 'dev-zero';
+  return `<td class="num ${c}">${v > 0 ? '+' : ''}${fmtN(v, 1)}</td>`;
+}
+
+function renderStock() {
+  $('#stockTabs').innerHTML = LOCS.map(l => `<button data-v="${l.code}" class="${l.code === S.stockTab ? 'on' : ''}">${l.name}</button>`).join('');
+  $('#stockTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.stockTab = b.dataset.v; renderStock(); };
+  const snap = latestSnapshot(S.stock[S.stockTab] || []);
+  const rows = snap.rows.slice().sort((a, b) => Math.abs(b.dev || 0) - Math.abs(a.dev || 0));
+  const devCount = rows.filter(r => r.akt !== null && Math.round(r.dev || 0) !== 0).length;
+  $('#stockSnap').innerHTML = snap.date
+    ? `<span>Tanggal: <b>${fmtD(snap.date)}</b></span><span>Shift: <b>${snap.shift}</b></span><span>Material: <b>${rows.length}</b></span><span>Ada deviasi: <b style="color:${devCount ? 'var(--red)' : 'var(--green)'}">${devCount}</b></span>`
+    : '<span>Belum ada data stok.</span>';
+  if (!rows.length) { $('#stockTbl').innerHTML = '<tr><td class="empty">Belum ada data</td></tr>'; return; }
+  $('#stockTbl').innerHTML = `<thead><tr><th>Material</th><th>Deskripsi</th><th class="num">Stok Awal</th><th class="num">GR</th><th class="num">Transfer</th><th class="num">Out GI</th><th class="num">Stok SAP</th><th class="num">Stok Aktual</th><th class="num">Deviasi</th><th>Status</th></tr></thead><tbody>` +
+    rows.map(r => {
+      const pct = r.sap ? Math.abs((r.dev || 0) / r.sap * 100) : 0;
+      const st = r.akt === null ? '<span class="badge b-info">Belum input</span>'
+        : Math.round(r.dev || 0) === 0 ? '<span class="badge b-ok">Sesuai</span>'
+        : pct <= 5 ? '<span class="badge b-warn">Deviasi kecil</span>' : '<span class="badge b-bad">Deviasi</span>';
+      return `<tr><td>${esc(r.mat)}</td><td class="desc">${esc(r.desc)}</td><td class="num">${fmtN(r.awal)}</td><td class="num">${fmtN(r.gr)}</td><td class="num">${fmtN(r.tf)}</td><td class="num">${fmtN(r.out)}</td><td class="num"><b>${fmtN(r.sap)}</b></td><td class="num"><b>${fmtN(r.akt)}</b></td>${devCell(r.akt === null ? null : r.dev)}<td>${st}</td></tr>`;
+    }).join('') + '</tbody>';
+}
+
+function renderCek(rows) {
+  const q = $('#cekSearch').value.trim().toLowerCase();
+  const list = rows.filter(r => r.cek === 'CEK')
+    .filter(r => !q || [r.unit, r.trx, r.oil, r.wo].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => b.date - a.date);
+  if (!list.length) { $('#cekTbl').innerHTML = `<tr><td class="empty"><i data-lucide="party-popper"></i><br>Tidak ada transaksi berstatus CEK 🎉</td></tr>`; icons(); return; }
+  $('#cekTbl').innerHTML = `<thead><tr><th>Tanggal</th><th>Transaction ID</th><th>Unit</th><th>Lokasi</th><th>Oli</th><th class="num">Qty</th><th class="num">SS6</th><th class="num">SAP</th><th class="num">Dev</th></tr></thead><tbody>` +
+    list.map(r => `<tr><td>${fmtD(r.date)}</td><td>${esc(r.trx)}</td><td><b>${esc(r.unit)}</b></td><td>${esc(r.loc)}</td><td class="desc">${esc(r.oil)}</td><td class="num">${fmtN(r.qty, 1)} ${esc(r.uom)}</td><td class="num">${fmtN(r.ss6, 1)}</td><td class="num">${fmtN(r.sap, 1)}</td>${devCell(r.dev)}</tr>`).join('') + '</tbody>';
+}
+
+function renderGR() {
+  const f = $('#fFrom').value, t = $('#fTo').value;
+  let list = S.gr.filter(r => { const k = dkey(r.date); return (!f || k >= f) && (!t || k <= t); });
+  if (S.loc !== 'ALL') list = list.filter(r => [LOC_ALIAS[r.from.toUpperCase()], LOC_ALIAS[r.to.toUpperCase()]].includes(S.loc));
+  list.sort((a, b) => (a.status === 'OPEN' ? 0 : 1) - (b.status === 'OPEN' ? 0 : 1) || b.date - a.date);
+  list = list.slice(0, 40);
+  if (!list.length) { $('#grTbl').innerHTML = '<tr><td class="empty">Tidak ada GR / transfer di periode ini</td></tr>'; return; }
+  $('#grTbl').innerHTML = `<thead><tr><th>Tanggal</th><th>Jenis</th><th>Oli</th><th>Dari</th><th>Ke</th><th class="num">Qty</th><th>No Doc</th><th>Status</th></tr></thead><tbody>` +
+    list.map(r => `<tr><td>${fmtD(r.date)}</td><td><span class="badge ${r.remark === 'GR' ? 'b-info' : 'b-warn'}">${esc(r.remark || '-')}</span></td><td class="desc">${esc(r.oil)}</td><td>${esc(r.from)}</td><td>${esc(r.to)}</td><td class="num">${fmtN(r.qty)}</td><td>${esc(r.doc || '-')}</td><td><span class="badge ${r.status === 'OPEN' ? 'b-bad' : 'b-ok'}">${esc(r.status || '-')}</span></td></tr>`).join('') + '</tbody>';
+}
+
+init();
+</script>
+</body>
+</html>

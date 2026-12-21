@@ -940,7 +940,8 @@ function hmDay(k) {
   // discrepancy gabungan fuel + oli (SS6 vs SAP)
   const fS = sum(fuel, r => r.vol), fP = sum(sapR, r => r.qty);
   const oS = sum(oli, r => r.ss6 ?? r.qty), oP = sum(oli, r => Math.abs(r.sap || 0));   // SAP GI oli bernilai minus
-  const ss6 = (fP ? fS : 0) + oS, sap = (fP ? fP : 0) + oP;
+  const fOk = fS > 0 && fP > 0;   // solar dihitung hanya jika SS6 & SAP sama-sama ada di hari itu
+  const ss6 = (fOk ? fS : 0) + oS, sap = (fOk ? fP : 0) + oP;
   // cost filter: Rp/L terakhir tiap tangki di hari itu → rata-rata
   const fl = X.flt.get(k) || [];
   const rpls = TANKS.map(t => { const rr = fl.filter(r => r.tank === t.code && r.rpl); return rr.length ? rr.reduce((a, b) => (b.shift >= a.shift ? b : a)).rpl : null; });
@@ -1012,6 +1013,7 @@ function pHarian(pg) {
       <span class="bd info"><i data-lucide="activity" style="width:14px;height:14px"></i>Data SS6 terakhir: ${fmtD(fromKey(days[days.length - 1] || day))}</span>
     </div>
     <div class="hks">${cards.map(hkCard).join('')}</div>
+    <div class="grid g4" style="margin-bottom:16px">${TANKS.map((t, i) => tankCard(t, filt[i], i)).join('')}</div>
     <div class="grid g11">
       ${panel({ i: 'scale', t: 'Discrepancy Harian · ' + bulanNm, s: `Batang = discrepancy fuel & oil per hari · area hijau = toleransi ±${fmtN(TARGET.disc, 2)}%`, body: '<div class="cb"><canvas id="hDisc"></canvas></div>', d: .25 })}
       ${panel({ i: 'filter', t: 'Cost Filter Harian · ' + bulanNm, s: `Rata-rata Rp/L 4 tangki per hari · garis merah = target ${TARGET.costFilter} Rp/L`, body: '<div class="cb"><canvas id="hCost"></canvas></div>', d: .3 })}
@@ -1020,7 +1022,7 @@ function pHarian(pg) {
       ${panel({ i: 'sparkles', t: 'Cleanliness Harian · ' + bulanNm, s: `Garis = ISO after filter per hari · putus-putus = target ${TARGET.iso.join('/')}`, body: '<div class="cb"><canvas id="hIso"></canvas></div>', d: .35 })}
       ${panel({ i: 'map-pin', t: 'SLA Refueling Harian · ' + bulanNm, s: `Ketercapaian refueling 1x per shift · garis merah = target ${TARGET.sla}%`, body: '<div class="cb"><canvas id="hSla"></canvas></div>', d: .4 })}
     </div>
-    <div class="grid g4" style="margin-bottom:16px">${TANKS.map((t, i) => tankCard(t, filt[i], i)).join('')}</div>`;
+`;
   const shiftDay = n => { const d = fromKey(day); d.setDate(d.getDate() + n); ST.day = dkey(d); render(); };
   $('#dPrev').onclick = () => shiftDay(-1);
   $('#dNext').onclick = () => shiftDay(1);

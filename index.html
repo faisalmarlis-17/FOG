@@ -182,6 +182,33 @@ select.sel{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;ba
 
 /* KPI scorecard */
 .sc{padding:18px}
+/* KPI harian (hari / bulan / tahun) */
+.hks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.hk{padding:16px 18px 14px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.hk:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(11,59,92,.35)}
+.hk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hk,var(--muted))}
+.hk.hk-ok{--hk:var(--green)}.hk.hk-bad{--hk:var(--red)}
+.hk-h{display:flex;align-items:flex-start;gap:10px}
+.hk-h .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--bg);color:var(--navy)}
+.hk.hk-ok .hk-h .ico{background:var(--green-soft);color:var(--green)}.hk.hk-bad .hk-h .ico{background:var(--red-soft);color:var(--red)}
+.hk-h .ico svg{width:18px;height:18px}
+.hk-h .lbl{font-weight:700;font-size:13px;line-height:1.25;color:var(--text)}
+.hk-h .tg{font-size:11.5px;color:var(--muted);margin-top:2px}
+.hk-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin:12px 0 10px;min-height:38px}
+.hk-v .big{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+.hk.hk-bad .hk-v .big{color:var(--red)}.hk.hk-ok .hk-v .big{color:var(--green)}
+.hk-v .big.iso{font-size:21px}.hk-p b.iso{font-size:13px}
+.hk-v .bd{margin-left:auto;font-size:10.5px;padding:3px 8px;white-space:nowrap}
+.hk-v small{font-size:12.5px;color:var(--muted);font-weight:600}
+.hk-v em{font-style:normal;font-size:11px;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:99px}
+.hk-p{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hk-p div{background:var(--bg);border-radius:10px;padding:7px 10px}
+.hk-p span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.hk-p b{font-size:15px;font-weight:800}
+.hk-p b.k-ok{color:var(--green)}.hk-p b.k-bad{color:var(--red)}.hk-p b.k-na{color:var(--muted)}
+.hk-f{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.4}
+@media(max-width:1280px){.hks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.hks{grid-template-columns:1fr}.hk-v .big{font-size:25px}}
 .sc .t{display:flex;align-items:flex-start;gap:10px}
 .sc h4{font-size:13.5px;font-weight:700;line-height:1.3}
 .sc .v{font-size:28px;font-weight:800;margin:10px 0 4px;letter-spacing:-.4px}
@@ -364,6 +391,8 @@ const TARGET = {
   iso: [18, 16, 13],     // cleanliness after filter (ISO 4406, 4/6/14 µm) — maksimal
   akurasiOli: 98,        // % akurasi stok oli
   devSolar: 0.5,         // % selisih SS6 vs SAP solar
+  disc: 0.20,            // % discrepancy fuel & oil gabungan (SS6 vs SAP), toleransi ±
+  sla: 99,               // % ketercapaian SLA refueling (1x per shift)
 };
 
 const TANKS = [
@@ -671,6 +700,7 @@ function normalize() {
   D.oli = (R.ogdc_ss6 || []).map(r => ({ date: parseD(r.date), loc: LOC_ALIAS[String(r.lt || '').trim().toUpperCase()] || String(r.lt || '-'), unit: r.unit || '-', oil: r.oil_grease_type || '-', comp: r.component || r.componen || '-', qty: toNum(r.qty) || 0, uom: r.uom || '', cek: String(r.cek || '').toUpperCase(), trx: r.transaction_id || r.id || '-', sap: toNum(r.sap), ss6: toNum(r.ss6), dev: toNum(r.dev), wo: r.wo || '' })).filter(r => r.date);
   D.stock = {};
   LOCS.forEach(l => { D.stock[l.code] = (R[l.table] || []).map(r => ({ date: parseD(r.tanggal), shift: toNum(r.shift) || 0, mat: r.material || '', desc: r.material_description || '', awal: toNum(r.stock_awal_mb52 ?? r.stock_awal), gr: toNum(r.gr ?? r.in_gr), tf: toNum(r.transfer ?? r.in_tf), out: toNum(r.out_gi), sap: toNum(r.stock_sap), akt: toNum(r.stock_aktual_manual), dev: toNum(r.deviasi) })).filter(r => r.date); });
+  D._hmIdx = null;
   D.gr = (R.ogdc_gr_tf || []).map(r => ({ date: parseD(r.tanggal), oil: r.jenis_oli || '', from: r.from || '', to: r.to || '', qty: toNum(r.qty), remark: r.remark || '', status: String(r.status || '').toUpperCase(), doc: r.no_doc || '' })).filter(r => r.date);
 }
 
@@ -894,50 +924,144 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.b
 $('#bnav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p === '_menu') document.body.classList.add('menu'); else go(b.dataset.p); });
 
 /* ===== PAGE: HARIAN ===== */
+// ---- indeks & cache metrik harian (dibuat ulang tiap data dimuat)
+function hmIndex() {
+  if (D._hmIdx) return D._hmIdx;
+  const by = (arr) => { const m = new Map(); arr.forEach(r => { const k = dkey(r.date); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; };
+  const fltAll = TANKS.flatMap(t => D.flt[t.code]);
+  const fmsBase = D.fms.filter(f => !FMS_SKIP_STATUS.test(f.status || '')).map(f => ({ key: normUnit(f.unit), type: typeOf(f.unit, f.jenis)[0], upd: String(f.upd || '').slice(0, 10) }));
+  D._hmIdx = { fuel: by(D.fuel), sap: by(D.sap.filter(r => /^(201|202|261|262)$/.test(r.mvt))), oli: by(D.oli), flt: by(fltAll), fmsBase, cache: new Map() };
+  return D._hmIdx;
+}
+// metrik 1 hari: discrepancy, cost filter, cleanliness, SLA
+function hmDay(k) {
+  const X = hmIndex(); if (X.cache.has(k)) return X.cache.get(k);
+  const fuel = X.fuel.get(k) || [], sapR = X.sap.get(k) || [], oli = X.oli.get(k) || [];
+  // discrepancy gabungan fuel + oli (SS6 vs SAP)
+  const fS = sum(fuel, r => r.vol), fP = sum(sapR, r => r.qty);
+  const oS = sum(oli, r => r.ss6 ?? r.qty), oP = sum(oli, r => Math.abs(r.sap || 0));   // SAP GI oli bernilai minus
+  const ss6 = (fP ? fS : 0) + oS, sap = (fP ? fP : 0) + oP;
+  // cost filter: Rp/L terakhir tiap tangki di hari itu → rata-rata
+  const fl = X.flt.get(k) || [];
+  const rpls = TANKS.map(t => { const rr = fl.filter(r => r.tank === t.code && r.rpl); return rr.length ? rr.reduce((a, b) => (b.shift >= a.shift ? b : a)).rpl : null; });
+  const iso = [0, 1, 2].map(i => avg(fl.map(r => r.af[i])));
+  // SLA: (unit diisi) / (target) untuk shift 1 + 2
+  let done = 0, tgt = 0;
+  [1, 2].forEach(sh => {
+    const dset = new Set(fuel.filter(r => +r.shift === sh).map(r => normUnit(r.unit)));
+    if (!fuel.length) return;
+    const staleK = dkey(new Date(fromKey(k).getTime() - FMS_STALE_DAYS * 864e5));
+    const T = new Map();
+    X.fmsBase.forEach(f => { if (!f.upd || f.upd >= staleK) T.set(f.key, f.type); });
+    for (let i = 0; i < 7; i++) (X.fuel.get(dkey(new Date(fromKey(k).getTime() - i * 864e5))) || []).forEach(r => { const kk = normUnit(r.unit); if (!T.has(kk)) T.set(kk, typeOf(r.unit, null)[0]); });
+    T.forEach((ty, kk) => { if (SLA_EXCLUDE.includes(ty)) return; tgt++; if (dset.has(kk)) done++; });
+  });
+  const o = { k, ss6, sap, disc: sap ? (ss6 - sap) / sap * 100 : null, fS, fP, oS, oP, cost: avg(rpls), iso, done, tgt, sla: tgt ? done / tgt * 100 : null };
+  X.cache.set(k, o); return o;
+}
+function hmAgg(keys) {
+  const ds = keys.map(hmDay);
+  const ss6 = sum(ds, d => d.ss6), sap = sum(ds, d => d.sap), done = sum(ds, d => d.done), tgt = sum(ds, d => d.tgt);
+  return { disc: sap ? (ss6 - sap) / sap * 100 : null, ss6, sap, cost: avg(ds.map(d => d.cost)), iso: [0, 1, 2].map(i => avg(ds.map(d => d.iso[i]))), sla: tgt ? done / tgt * 100 : null, done, tgt,
+    nCost: ds.filter(d => d.cost !== null).length, nIso: ds.filter(d => d.iso.some(v => v !== null)).length };
+}
+const okDisc = v => v === null ? null : Math.abs(v) <= TARGET.disc;
+const okCost = v => v === null ? null : v <= TARGET.costFilter;
+const okIso = a => a.every(v => v === null) ? null : a.every((v, i) => v === null || v <= TARGET.iso[i]);
+const okSla = v => v === null ? null : v >= TARGET.sla;
+const fmtDisc = v => v === null ? '-' : (v > 0 ? '+' : '') + fmtN(v, 2) + '%';
+const fmtIso = a => a.every(v => v === null) ? '-' : a.map(v => v === null ? '-' : fmtN(v, 1)).join('/');
+const cls = ok => ok === null ? 'k-na' : ok ? 'k-ok' : 'k-bad';
+function hkCard(o, i) {
+  const st = o.ok === null ? '<span class="bd mute">Belum ada data</span>' : o.ok ? '<span class="bd ok">Tercapai</span>' : '<span class="bd bad">Tidak tercapai</span>';
+  const ic = o.iso ? ' iso' : '';
+  return `<div class="card hk rv ${o.ok === null ? '' : o.ok ? 'hk-ok' : 'hk-bad'}" style="animation-delay:${i * .06}s">
+    <div class="hk-h"><div class="ico"><i data-lucide="${o.i}"></i></div><div><div class="lbl">${o.l}</div><div class="tg">Target ${o.tgt}</div></div></div>
+    <div class="hk-v"><span class="big${ic}">${o.v}</span><small>${o.u || ''}</small><em>hari ini</em>${st}</div>
+    <div class="hk-p"><div><span>Bulan ini</span><b class="${cls(o.mOk)}${ic}">${o.m}</b></div><div><span>Tahun ini</span><b class="${cls(o.yOk)}${ic}">${o.y}</b></div></div>
+    <div class="hk-f">${o.f}</div></div>`;
+}
 function pHarian(pg) {
   const days = uniq(D.fuel.map(r => dkey(r.date))).sort();
-  if (!ST.day || !days.includes(ST.day)) ST.day = days[days.length - 1] || dkey(new Date());
-  const day = ST.day;
-  const f = D.fuel.filter(r => dkey(r.date) === day);
-  const trf = D.trf.filter(r => dkey(r.date) === day);
-  const rc = D.recv.filter(r => dkey(r.date) === day);
-  const oli = D.oli.filter(r => dkey(r.date) === day);
+  if (!ST.day) ST.day = days[days.length - 1] || dkey(new Date());
+  const day = ST.day, idx = days.indexOf(day);
+  const y = +day.slice(0, 4), mo = +day.slice(5, 7);
+  const nDays = new Date(y, mo, 0).getDate();
+  const monthAll = [...Array(nDays).keys()].map(i => `${day.slice(0, 7)}-${String(i + 1).padStart(2, '0')}`);
+  const mtd = monthAll.filter(k => k <= day);
+  const ytd = []; for (let d = new Date(y, 0, 1); dkey(d) <= day; d.setDate(d.getDate() + 1)) ytd.push(dkey(d));
+  const H = hmDay(day), M = hmAgg(mtd), Y = hmAgg(ytd);
   const filt = TANKS.map(t => latestFilterRow(t.code, day));
-  const rpl = avg(filt.map(r => r && r.rpl));
-  const idx = days.indexOf(day);
+  const bulanNm = fromKey(day).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+  const cards = [
+    { i: 'scale', l: 'Discrepancy Fuel & Oil', tgt: `±${fmtN(TARGET.disc, 2)}%`, v: fmtDisc(H.disc), ok: okDisc(H.disc), m: fmtDisc(M.disc), mOk: okDisc(M.disc), y: fmtDisc(Y.disc), yOk: okDisc(Y.disc),
+      f: H.sap ? `SS6 ${fmtN(H.ss6)} · SAP ${fmtN(H.sap)} (solar L + oli)` : 'SAP hari ini belum ada / belum diposting' },
+    { i: 'filter', l: 'Cost Filter', tgt: `≤ ${TARGET.costFilter} Rp/L`, v: fmtN(H.cost), u: 'Rp/L', ok: okCost(H.cost), m: H.cost === null && M.cost === null ? '-' : fmtN(M.cost) + ' Rp/L', mOk: okCost(M.cost), y: fmtN(Y.cost) + (Y.cost === null ? '' : ' Rp/L'), yOk: okCost(Y.cost),
+      f: `Rata-rata 4 tangki · bulan = rata-rata ${M.nCost} hari` },
+    { i: 'sparkles', iso: 1, l: 'Cleanliness (After Filter)', tgt: `≤ ${TARGET.iso.join('/')}`, v: fmtIso(H.iso), u: '', ok: okIso(H.iso), m: fmtIso(M.iso), mOk: okIso(M.iso), y: fmtIso(Y.iso), yOk: okIso(Y.iso),
+      f: `ISO 4406 (4µ/6µ/14µ) · rata-rata semua tangki` },
+    { i: 'map-pin', l: 'SLA Refueling', tgt: `≥ ${TARGET.sla}%`, v: H.sla === null ? '-' : fmtN(H.sla, 1), u: H.sla === null ? '' : '%', ok: okSla(H.sla), m: M.sla === null ? '-' : fmtN(M.sla, 1) + '%', mOk: okSla(M.sla), y: Y.sla === null ? '-' : fmtN(Y.sla, 1) + '%', yOk: okSla(Y.sla),
+      f: H.tgt ? `${fmtN(H.done)} dari ${fmtN(H.tgt)} pengisian (2 shift) · 1x per shift` : 'Belum ada data refueling' },
+  ];
   pg.innerHTML = `
     <div class="card panel rv" style="margin-bottom:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-g" id="dPrev" ${idx <= 0 ? 'disabled' : ''}><i data-lucide="chevron-left"></i></button>
+      <button class="btn btn-g" id="dPrev"><i data-lucide="chevron-left"></i></button>
       <div style="font-weight:800;font-size:16px;color:var(--navy)">${fromKey(day).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
-      <button class="btn btn-g" id="dNext" ${idx >= days.length - 1 ? 'disabled' : ''}><i data-lucide="chevron-right"></i></button>
+      <button class="btn btn-g" id="dNext"><i data-lucide="chevron-right"></i></button>
       <input type="date" id="dPick" class="sel" value="${day}" style="margin-left:auto">
       <span class="bd info"><i data-lucide="activity" style="width:14px;height:14px"></i>Data SS6 terakhir: ${fmtD(fromKey(days[days.length - 1] || day))}</span>
     </div>
-    <div class="kpis">${[
-      { c: 'navy', i: 'fuel', l: 'Solar Keluar (SS6)', v: sum(f, r => r.vol), u: 'L', f: `${f.length} transaksi · ${uniq(f.map(r => r.unit)).length} unit` },
-      { c: 'sky', i: 'arrow-left-right', l: 'Transfer Solar', v: sum(trf, r => r.total), u: 'L', f: `${trf.length} kali transfer` },
-      { c: 'teal', i: 'truck', l: 'Penerimaan Solar', v: sum(rc, r => r.fm), u: 'L', f: rc.length ? `${rc.length} DO · DO ${fmtN(sum(rc, r => r.doQty))} L` : 'Tidak ada penerimaan' },
-      { c: 'amber', i: 'droplet', l: 'Oli & Grease Keluar', v: sum(oli, r => r.qty), u: 'L/Kg', f: `${oli.length} transaksi OGDC` },
-      { c: rpl > TARGET.costFilter ? 'red' : 'green', i: 'filter', l: 'Cost Filter Rata-rata', v: rpl, u: 'Rp/L', f: `Target ≤ ${TARGET.costFilter} Rp/L` },
-    ].map(kpi).join('')}</div>
-    <div class="grid g21">
-      ${panel({ i: 'clock', t: 'Pengisian Solar per Jam', s: 'Volume SS6 per jam, per tangki', body: '<div class="cb"><canvas id="cHour"></canvas></div>', d: .25 })}
-      ${panel({ i: 'pie-chart', t: 'Sumber Pengisian', s: 'Proporsi volume per tangki', body: '<div class="cb"><canvas id="cSrc"></canvas></div>', d: .3 })}
-    </div>
-    <div class="grid g4" style="margin-bottom:16px">${TANKS.map((t, i) => tankCard(t, filt[i], i)).join('')}</div>
+    <div class="hks">${cards.map(hkCard).join('')}</div>
     <div class="grid g11">
-      ${panel({ i: 'trending-up', t: 'Solar Keluar 14 Hari Terakhir', s: 'Total volume SS6 per hari', body: '<div class="cb sm"><canvas id="c14"></canvas></div>', d: .35 })}
-      ${panel({ i: 'list', t: 'Transaksi Terbesar Hari Ini', s: '10 pengisian dengan volume terbesar', d: .4, body: tbl([{ h: 'Jam', f: r => hhmm(r.time) }, { h: 'Unit', f: r => `<b>${esc(r.unit)}</b>` }, { h: 'Tangki', f: r => esc(r.tank) }, { h: 'Vol (L)', n: 1, f: r => fmtN(r.vol) }, { h: 'Operator', f: r => esc(r.by) }], f.slice().sort((a, b) => b.vol - a.vol).slice(0, 10)) })}
-    </div>`;
-  $('#dPrev').onclick = () => { ST.day = days[idx - 1]; render(); };
-  $('#dNext').onclick = () => { ST.day = days[idx + 1]; render(); };
-  $('#dPick').onchange = e => { ST.day = e.target.value; if (!days.includes(ST.day)) { toast('Tidak ada transaksi SS6 di tanggal itu'); } render(); };
-  const hours = [...Array(24).keys()];
-  stackBar('cHour', hours.map(h => String(h).padStart(2, '0')), TANKS.map(t => ({ label: t.code, color: t.color, data: hours.map(h => sum(f.filter(r => r.tank === t.code && hourOf(r.time) === h), r => r.vol)) })));
-  const src = groupSum(f, r => r.tank, r => r.vol);
-  donut('cSrc', src, src.map(p => (TANKS.find(t => t.code === p[0]) || {}).color || '#64748b'));
-  const d14 = days.filter(k => k <= day).slice(-14);
-  chart('c14', { type: 'line', data: { labels: d14.map(lbl), datasets: [{ data: d14.map(k => sum(D.fuel.filter(r => dkey(r.date) === k), r => r.vol)), borderColor: '#0e9f8e', backgroundColor: 'rgba(14,159,142,.12)', fill: true, tension: .35, pointRadius: 3 }] }, options: { plugins: { legend: { display: false } }, scales: { y: { grid: GRID, beginAtZero: true }, x: { grid: { display: false } } } } });
+      ${panel({ i: 'scale', t: 'Discrepancy Harian · ' + bulanNm, s: `Batang = discrepancy fuel & oil per hari · area hijau = toleransi ±${fmtN(TARGET.disc, 2)}%`, body: '<div class="cb"><canvas id="hDisc"></canvas></div>', d: .25 })}
+      ${panel({ i: 'filter', t: 'Cost Filter Harian · ' + bulanNm, s: `Rata-rata Rp/L 4 tangki per hari · garis merah = target ${TARGET.costFilter} Rp/L`, body: '<div class="cb"><canvas id="hCost"></canvas></div>', d: .3 })}
+    </div>
+    <div class="grid g11">
+      ${panel({ i: 'sparkles', t: 'Cleanliness Harian · ' + bulanNm, s: `Garis = ISO after filter per hari · putus-putus = target ${TARGET.iso.join('/')}`, body: '<div class="cb"><canvas id="hIso"></canvas></div>', d: .35 })}
+      ${panel({ i: 'map-pin', t: 'SLA Refueling Harian · ' + bulanNm, s: `Ketercapaian refueling 1x per shift · garis merah = target ${TARGET.sla}%`, body: '<div class="cb"><canvas id="hSla"></canvas></div>', d: .4 })}
+    </div>
+    <div class="grid g4" style="margin-bottom:16px">${TANKS.map((t, i) => tankCard(t, filt[i], i)).join('')}</div>`;
+  const shiftDay = n => { const d = fromKey(day); d.setDate(d.getDate() + n); ST.day = dkey(d); render(); };
+  $('#dPrev').onclick = () => shiftDay(-1);
+  $('#dNext').onclick = () => shiftDay(1);
+  $('#dPick').onchange = e => { if (e.target.value) { ST.day = e.target.value; render(); } };
+
+  // ---- grafik harian 1 bulan (reset tiap ganti bulan)
+  const labels = monthAll.map(k => String(+k.slice(8)));
+  const md = monthAll.map(k => k <= day ? hmDay(k) : null);
+  const G = '#16a34a', Rd = '#e5484d', Tl = 'rgba(22,163,74,.10)';
+  const xOpt = { grid: { display: false }, title: { display: true, text: 'Tanggal', color: '#94a3b8', font: { size: 11 } } };
+  // 1) discrepancy
+  const dv = md.map(d => d && d.disc !== null ? +d.disc.toFixed(3) : null);
+  const dMax = Math.max(TARGET.disc * 2, ...dv.filter(v => v !== null).map(Math.abs)) * 1.15;
+  chart('hDisc', { type: 'bar', data: { labels, datasets: [
+    { type: 'line', label: `+${TARGET.disc}%`, data: labels.map(() => TARGET.disc), borderColor: G, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: '+1', backgroundColor: Tl, order: 3 },
+    { type: 'line', label: `-${TARGET.disc}%`, data: labels.map(() => -TARGET.disc), borderColor: G, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 3 },
+    { label: 'Discrepancy', data: dv, backgroundColor: dv.map(v => v === null ? 'transparent' : Math.abs(v) <= TARGET.disc ? G : Rd), borderRadius: 4, maxBarThickness: 16, order: 1 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { filter: it => it.dataset.label === 'Discrepancy', callbacks: { title: it => `${it[0].label} ${bulanNm}`, label: it => { const d = md[it.dataIndex]; return [`Discrepancy: ${fmtDisc(it.raw)}`, `SS6 ${fmtN(d.ss6)} · SAP ${fmtN(d.sap)}`]; } } } },
+      scales: { y: { grid: GRID, min: -dMax, max: dMax, ticks: { callback: v => fmtN(v, 2) + '%' } }, x: xOpt } } });
+  // 2) cost filter
+  const cv = md.map(d => d ? d.cost : null);
+  chart('hCost', { type: 'bar', data: { labels, datasets: [
+    { type: 'line', label: 'Target', data: labels.map(() => TARGET.costFilter), borderColor: Rd, borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, order: 0 },
+    { label: 'Rp/L', data: cv, backgroundColor: cv.map(v => v === null ? 'transparent' : v <= TARGET.costFilter ? G : Rd), borderRadius: 4, maxBarThickness: 16, order: 1 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => `${it[0].label} ${bulanNm}`, label: it => `${it.dataset.label}: ${fmtN(it.raw)} Rp/L` } } },
+      scales: { y: { type: 'logarithmic', grid: GRID, ticks: { callback: v => [10, 20, 36, 50, 100, 200, 500, 1000, 2000, 5000, 10000].includes(v) ? fmtN(v) : '' } }, x: xOpt } } });
+  // 3) cleanliness
+  const IC = ['#0b3b5c', '#0ea5e9', '#f59e0b'], IN = ['4µ', '6µ', '14µ'];
+  chart('hIso', { type: 'line', data: { labels, datasets: [
+    ...[0, 1, 2].map(i => ({ label: IN[i], data: md.map(d => d ? d.iso[i] : null), borderColor: IC[i], backgroundColor: IC[i], tension: .3, pointRadius: 3, spanGaps: true,
+      pointBackgroundColor: ctx => (ctx.raw !== undefined && ctx.raw !== null && ctx.raw > TARGET.iso[i]) ? Rd : IC[i] })),
+    ...[0, 1, 2].map(i => ({ label: 'Target ' + IN[i], data: labels.map(() => TARGET.iso[i]), borderColor: IC[i], borderDash: [5, 5], borderWidth: 1.2, pointRadius: 0 }))] },
+    options: { plugins: { legend: { position: 'bottom', labels: { filter: l => !l.text.startsWith('Target'), generateLabels: c => Chart.defaults.plugins.legend.labels.generateLabels(c).map(l => Object.assign(l, { fillStyle: IC[l.datasetIndex] || l.fillStyle, strokeStyle: IC[l.datasetIndex] || l.strokeStyle })) } }, tooltip: { callbacks: { title: it => `${it[0].label} ${bulanNm}` } } },
+      scales: { y: { grid: GRID, suggestedMin: 8, suggestedMax: 22 }, x: xOpt } } });
+  // 4) SLA
+  const sv = md.map(d => d && d.sla !== null ? +d.sla.toFixed(1) : null);
+  chart('hSla', { type: 'bar', data: { labels, datasets: [
+    { type: 'line', label: 'Target', data: labels.map(() => TARGET.sla), borderColor: Rd, borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, order: 0 },
+    { label: 'SLA', data: sv, backgroundColor: sv.map(v => v === null ? 'transparent' : v >= TARGET.sla ? G : Rd), borderRadius: 4, maxBarThickness: 16, order: 1 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => `${it[0].label} ${bulanNm}`, label: it => { if (it.dataset.label === 'Target') return `Target: ${TARGET.sla}%`; const d = md[it.dataIndex]; return [`SLA: ${fmtN(it.raw, 1)}%`, `${d.done} dari ${d.tgt} pengisian`]; } } } },
+      scales: { y: { grid: GRID, min: 0, max: 100, ticks: { callback: v => v + '%' } }, x: xOpt } } });
 }
 
 /* ===== PAGE: KPI ===== */

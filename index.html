@@ -659,7 +659,7 @@ window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 async function fetchAll(table) {
   const out = [];
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.from(table).select('*').order('row_id').range(from, from + 999);
+    const { data, error } = await sb.from(table).select('*').order(table === 'fuel_ss6_live' ? 'transaction_id' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
     out.push(...data);
     if (data.length < 1000) break;

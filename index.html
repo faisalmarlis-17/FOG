@@ -251,6 +251,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .lbl-off .eql{display:none}
 .eq.flash{animation:pop2 .9s cubic-bezier(.2,.8,.2,1) 2}
 @keyframes pop2{50%{transform:scale(1.6)}}
+.rtag{position:absolute;transform:translate(-50%,-150%);background:rgba(15,23,42,.88);color:#fff;font:700 11px/1.35 'Plus Jakarta Sans',sans-serif;padding:3px 8px;border-radius:7px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.rtag.last{background:#0b3b5c;border:1.5px solid #f59e0b;padding:6px 10px;font-weight:600;font-size:12px}.rtag.last b{display:block;font-size:12.5px;color:#fde68a}
+.rbtn{font-size:15px!important}.rbtn.on{background:#f59e0b!important}
+#map.measuring,#map.measuring .leaflet-interactive{cursor:crosshair!important}
 .mlegend{background:rgba(255,255,255,.94);border-radius:10px;padding:7px 10px;font:600 11.5px 'Plus Jakarta Sans',sans-serif;color:#0f172a;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center}
 .mlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .leaflet-popup-content-wrapper{border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif}
@@ -394,6 +398,11 @@ const TARGET = {
   disc: 0.20,            // % discrepancy fuel & oil gabungan (SS6 vs SAP), toleransi ±
   sla: 99,               // % ketercapaian SLA refueling (1x per shift)
 };
+
+// Peta foto drone OVAlet (isi alamat tile-nya kalau sudah dapat; kosong = pakai satelit Esri)
+// contoh pola: 'https://storage.googleapis.com/.../{z}/{x}/{y}.png'
+const DRONE_TILE_URL = '';
+const DRONE_MAX_ZOOM = 21;
 
 const TANKS = [
   { code: 'FT52519', name: 'Fuel Truck 52519', table: 'filter_ft52519', ss6: ['52519', 'FT52519'], sloc: 'A519', color: '#0b3b5c' },
@@ -839,7 +848,13 @@ function pPeta(pg) {
   const map = L.map('map', { zoomControl: true, attributionControl: true }); ST.map = map;
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Esri World Imagery' });
   const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
-  sat.addTo(map); L.control.layers({ 'Satelit': sat, 'Peta jalan': osm }, null, { position: 'topright' }).addTo(map);
+  const bases = { 'Satelit': sat, 'Peta jalan': osm };
+  if (DRONE_TILE_URL) {
+    const drone = L.tileLayer(DRONE_TILE_URL, { maxZoom: 22, maxNativeZoom: DRONE_MAX_ZOOM, attribution: 'Foto drone site' });
+    bases['Foto drone'] = drone;
+    sat.addTo(map); drone.addTo(map);          // satelit di bawah sebagai cadangan di luar area drone
+  } else sat.addTo(map);
+  L.control.layers(bases, null, { position: 'topright' }).addTo(map);
   const prev = ST.prevDone || new Set(), nowDone = new Set();
   const mk = {};
   withPos.forEach(t => {
@@ -850,6 +865,7 @@ function pPeta(pg) {
         <div class="r"><span>Refueling</span><b style="color:${t.done ? 'var(--green)' : 'var(--red)'}">${t.done ? 'Sudah diisi' : 'Belum diisi'}</b></div>
         ${t.done ? `<div class="r"><span>Volume</span><b>${fmtN(t.done.vol)} L (${t.done.n}x)</b></div><div class="r"><span>Jam / tangki</span><b>${hhmm(t.done.last)} · ${esc(t.done.tank)}</b></div><div class="r"><span>Fuelman</span><b>${esc(t.done.by)}</b></div>` : ''}
         ${t.upd ? `<div class="r"><span>Update GPS</span><b>${esc(t.upd)}</b></div>` : ''}</div>`).addTo(map);
+    m.on('click', e => { if (ST.rul && ST.rul.on) { m.closePopup(); ST.rul.add(m.getLatLng(), t.unit); } });
     mk[t.key] = m;
   });
   ST.prevDone = nowDone;
@@ -874,6 +890,29 @@ function pPeta(pg) {
     fb.addTo(map);
   }
   $('#ulist').onclick = e => { const r = e.target.closest('.urow'); if (!r) return; const m = mk[r.dataset.k]; if (m) { map.flyTo(m.getLatLng(), 17, { duration: .8 }); setTimeout(() => m.openPopup(), 850); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); } else toast('Unit ini belum punya posisi GPS'); };
+  // ---- alat ukur jarak (📏): klik unit / titik di peta, jarak dijumlah otomatis
+  const fmtJ = m => m >= 1000 ? fmtN(m / 1000, 2) + ' km' : fmtN(m, 1) + ' meter';
+  map.createPane('ruler').style.zIndex = 650;
+  const rul = ST.rul = { on: false, pts: [], names: [], layer: L.layerGroup().addTo(map) };
+  rul.draw = () => {
+    rul.layer.clearLayers(); if (!rul.pts.length) return;
+    L.polyline(rul.pts, { pane: 'ruler', color: '#f59e0b', weight: 3.5, dashArray: '8 6' }).addTo(rul.layer);
+    let tot = 0;
+    rul.pts.forEach((p, i) => {
+      if (i) tot += rul.pts[i - 1].distanceTo(p);
+      L.circleMarker(p, { pane: 'ruler', radius: 5, color: '#fff', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(rul.layer);
+      if (i) L.marker(p, { pane: 'ruler', interactive: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="rtag${i === rul.pts.length - 1 ? ' last' : ''}">${i === rul.pts.length - 1 ? `<b>${esc(rul.names[0] || 'Titik awal')} → ${esc(rul.names[i] || 'titik')}</b>Estimasi jarak ${fmtJ(tot)}` : fmtJ(tot)}</div>` }) }).addTo(rul.layer);
+    });
+  };
+  rul.add = (ll, name) => { rul.pts.push(ll); rul.names.push(name || ''); rul.draw(); };
+  rul.set = on => { rul.on = on; rul.pts = []; rul.names = []; rul.draw(); rb.classList.toggle('on', on); document.getElementById('map').classList.toggle('measuring', on);
+    if (on) toast('Mode ukur jarak: klik unit / titik di peta. Klik 📏 lagi untuk selesai'); };
+  const rc = L.control({ position: 'topleft' }); let rb;
+  rc.onAdd = () => { const d = L.DomUtil.create('div', 'leaflet-bar'); d.innerHTML = '<a href="#" title="Ukur jarak" class="rbtn">📏</a>'; rb = d.firstChild;
+    L.DomEvent.disableClickPropagation(d); d.onclick = e => { e.preventDefault(); rul.set(!rul.on); }; return d; };
+  rc.addTo(map);
+  map.on('click', e => { if (rul.on) rul.add(e.latlng, ''); });
+  map.on('contextmenu', () => { if (rul.on) rul.set(false); });
   lblToggle();
   setTimeout(() => map.invalidateSize(), 300);
 }

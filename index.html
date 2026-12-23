@@ -443,6 +443,7 @@ const LOC_ALIAS = { 'LUBE CAR': 'LCAR', LCAR: 'LCAR', WH05: 'WH05', LT52512: 'LT
 const SOURCES = [
   ['fms_units', 'FMS (API)', 'Posisi unit', 'Posisi GPS & jenis unit dari Fleet Management System'],
   ['fuel_ss6', 'Laporan Fuel 2027', 'SS6', 'Transaksi pengisian solar per unit'],
+  ['fuel_ss6_live', 'Aplikasi SS6 (laptop)', 'get_fuel', 'Transaksi refueling langsung dari SS6, tiap 10 menit'],
   ['fuel_sap', 'Laporan Fuel 2027', 'SAP', 'GI solar dari SAP (MB51)'],
   ['fuel_receiving', 'Laporan Fuel 2027', 'Fuel Receiving', 'Penerimaan solar dari vendor'],
   ['fuel_transfer', 'Laporan Fuel 2027', 'Transfer Stok', 'Transfer FS / SKID → FT'],
@@ -687,6 +688,9 @@ function normalize() {
   ST.lastSync = last;
 
   D.fuel = (R.fuel_ss6 || []).map(r => ({ date: parseD(r.date), shift: r.shift, unit: r.unit || '-', vol: toNum(r.vol) || 0, hm: toNum(r.hm_km), tank: tankOfSS6(r.ft), ft: r.ft, loc: r.location || '-', by: r.fm || r.input_by || '', time: r.time, trx: r.transaction_id })).filter(r => r.date);
+  // gabung transaksi SS6 langsung (laptop) — yang belum ada di spreadsheet ditambahkan, yang sama diperbarui
+  const live = (R.fuel_ss6_live || []).map(r => ({ date: parseD(r.date), shift: r.shift, unit: r.unit || '-', vol: toNum(r.vol) || 0, hm: toNum(r.hm_km), tank: tankOfSS6(r.ft), ft: r.ft, loc: r.location || '-', by: r.fm || r.input_by || '', time: r.time, trx: r.transaction_id, live: true })).filter(r => r.date);
+  if (live.length) { const ids = new Set(live.map(r => r.trx)); D.fuel = D.fuel.filter(r => !r.trx || !ids.has(r.trx)).concat(live); }
   D.sap = (R.fuel_sap || []).map(r => ({ date: parseD(r.posting_date), sloc: r.storage_location || '-', mvt: String(r.movement_type || ''), qty: -(toNum(r.qty_in_un_of_entry) || 0), amt: -(toNum(r.amount_in_lc) || 0), cc: r.cost_center || '', order: r.order || '', unit: r.no_unit || r.order || r.document_header_text || '-', text: r.movement_type_text || '' })).filter(r => r.date);
   D.recv = (R.fuel_receiving || []).map(r => ({ date: parseD(r.tanggal), jenis: r.jenis_solar || '', ba: r.berita_acara || '', no: r.no_do || '', nopol: r.no_polisi || '', start: r.start_bongkar, end: r.selesai_bongkar, dur: r.durasi_bongkar, ontime: String(r.ketepatan_waktu_kedatangan || ''), storage: r.storage_in || '', po: r.no_po || '', doQty: toNum(r.do_qty), fm: toNum(r.hasil_flowmeter), selisih: toNum(r.selisih), sond: toNum(r.total) })).filter(r => r.date && !/^TF\b/i.test(r.no) && r.doQty);
   D.trf = (R.fuel_transfer || []).map(r => ({ date: parseD(r.tanggal), shift: r.shift, from: r.storage || '-', to: r.fuel_truck_skid || '-', fa: toNum(r.flow_awal), fb: toNum(r.flow_akhir), total: toNum(r.total) || 0, dev: toNum(r.deviasi), disc: toNum(r.disc_fm) })).filter(r => r.date && r.total);
@@ -703,7 +707,7 @@ function normalize() {
       rep: r.instalation_date ? { inst: parseD(r.instalation_date), repl: parseD(r.replacement_date), days: toNum(r.lifetime_days), price: toNum(r.price_replacement_rupiah), remark: r.remark || '', av: [toNum(r.av_after_filter_4), toNum(r.av_after_filter_6), toNum(r.av_after_filter_14)] } : null
     })).filter(r => r.date);
   });
-  D.fms = (R.fms_units || []).map(r => ({ unit: r.unit || '', jenis: r.jenis || null, lat: toNum(r.lat), lng: toNum(r.lng), status: r.status || '', upd: r.updated || '' })).filter(r => r.unit);
+  D.fms = (R.fms_units || []).map(r => ({ unit: r.unit || '', jenis: r.jenis || null, lat: toNum(r.lat), lng: toNum(r.lng), status: r.status || '', upd: r.updated || '', sync: r.synced_at || '' })).filter(r => r.unit);
   D.supp = (R.filter_supplier || []).map(r => ({ date: parseD(r.date), time: r.time, shift: r.shift, ft: r.no_unit_fuel_truck || '-', c: [toNum(r.contaminant_4), toNum(r.contaminant_6), toNum(r.contaminant_14)].map(v => v || null), wsat: toNum(r.af_water_satiration), remarks: r.remarks || '' })).filter(r => r.date);
 
   D.oli = (R.ogdc_ss6 || []).map(r => ({ date: parseD(r.date), loc: LOC_ALIAS[String(r.lt || '').trim().toUpperCase()] || String(r.lt || '-'), unit: r.unit || '-', oil: r.oil_grease_type || '-', comp: r.component || r.componen || '-', qty: toNum(r.qty) || 0, uom: r.uom || '', cek: String(r.cek || '').toUpperCase(), trx: r.transaction_id || r.id || '-', sap: toNum(r.sap), ss6: toNum(r.ss6), dev: toNum(r.dev), wo: r.wo || '' })).filter(r => r.date);
@@ -786,6 +790,17 @@ function slaData(dateK, shift) {
   targets = targets.filter(t => !SLA_EXCLUDE.includes(t.type));
   return { targets, src };
 }
+// umur data posisi OVAlet (kapan laptop terakhir mengirim ke Supabase)
+function fmsAge() {
+  const last = D.fms.reduce((m, f) => f.sync > m ? f.sync : m, '');
+  if (!last) return `Target & posisi dari <b>OVAlet</b> (${fmtN(D.fms.length)} unit)`;
+  const t = new Date(last), menit = Math.round((Date.now() - t) / 60000);
+  const umur = menit < 60 ? `${menit} menit lalu` : menit < 1440 ? `${fmtN(menit / 60, 1)} jam lalu` : `${fmtN(menit / 1440, 1)} hari lalu`;
+  const jam = t.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return menit > 25
+    ? `<span class="bd bad" style="font-size:11.5px">⚠ Posisi unit TIDAK update — terakhir masuk ${jam} (${umur}). Cek laptop / log.txt / Cookie OVAlet</span>`
+    : `Posisi dari <b>OVAlet</b> (${fmtN(D.fms.length)} unit) · masuk ${jam} (<b style="color:var(--green)">${umur}</b>)`;
+}
 function pPeta(pg) {
   if (!ST.pDate) {
     const c = currentShift(); const dates = uniq(D.fuel.map(r => dkey(r.date))).sort();
@@ -811,7 +826,7 @@ function pPeta(pg) {
             <div class="tabs" id="pShift">${[1, 2].map(s => `<button data-v="${s}" class="${ST.pShift === s ? 'on' : ''}">Shift ${s} · ${String(SHIFT_START[s]).padStart(2, '0')}:00–${String(SHIFT_START[s === 1 ? 2 : 1]).padStart(2, '0')}:00</button>`).join('')}</div>
             ${live ? '<span class="bd bad"><span class="dot" style="background:var(--red)"></span>LIVE shift berjalan</span>' : ''}
           </div>
-          <div style="font-size:12px;color:var(--muted)">${src === 'fms' ? `Target & posisi dari <b>FMS</b> (${fmtN(D.fms.length)} unit) · update ${esc(D.fms[0] && D.fms[0].upd || '-')}` : 'FMS belum terhubung — target sementara = unit yang aktif di SS6 7 hari terakhir'}</div>
+          <div style="font-size:12px;color:var(--muted)">${src === 'fms' ? fmsAge() : 'FMS belum terhubung — target sementara = unit yang aktif di SS6 7 hari terakhir'}</div>
         </div>
         <div style="display:flex;gap:10px;margin-left:auto;flex-wrap:wrap">
           <div class="stat"><span>Target unit</span><b class="cnt" data-v="${list.length}">0</b></div>

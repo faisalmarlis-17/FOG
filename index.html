@@ -242,6 +242,62 @@ select.sel{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;ba
 @media(max-width:420px){.tk{padding:14px 12px}.tk-a{font-size:18px}.tk-h{flex-direction:column;align-items:flex-start;gap:0}}
 @media(prefers-reduced-motion:reduce){.tkv .wv{animation:none}.tkv .lq{animation-duration:.01s;animation-delay:0s}}
 
+body:has(#login:not([hidden])) .bnav{display:none!important}
+.nl-p{display:flex;align-items:center;gap:11px;padding:10px 12px 4px;font-weight:600;color:#3c5466}
+.nl.sub{padding-left:44px;font-size:13.5px}.nl.sub svg{width:16px;height:16px}
+/* ===== HALAMAN PENUH: PENERIMAAN & TRANSFER ===== */
+.fx-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:var(--shadow);border:1px solid var(--line)}
+.fx-top .pl{font-weight:800;color:var(--navy);min-width:128px;text-align:center}.fx-top .btn{padding:8px 12px;font-size:13px}
+.fx-nav{display:flex;gap:2px;margin-left:6px}.fx-nav button{border:0;background:none;padding:8px 10px;border-radius:9px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}.fx-nav button:hover{background:var(--bg);color:var(--navy)}
+.fx-act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.fx-act .btn-p{width:auto;box-shadow:none}
+.fx{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;margin-bottom:18px;scroll-margin-top:140px}
+.fx.flow{background:linear-gradient(135deg,#e8f5fb,#e9f7f3 60%,#fff8ea)}
+.fx-h{display:flex;align-items:flex-end;gap:14px 34px;flex-wrap:wrap;margin-bottom:18px}
+.fx-h h2{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.2}.fx-h p{font-size:13px;color:#4d6476;margin-top:3px}
+.fx-n{margin-left:auto;display:flex;gap:12px 28px;flex-wrap:wrap}.fx-n div{font-size:12px;color:#4d6476}.fx-n b{display:block;font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.fx-n b.k-bad{color:var(--red)}.fx-n b.k-ok{color:var(--green)}
+.fx-3{display:grid;grid-template-columns:2fr 1.25fr .7fr;gap:26px}.fx-3>div{min-width:0}.fx-3 h4,.fx-s{font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--text)}.fx-3 .cb{height:230px}
+.fx-s{margin:24px 0 10px;font-size:15px}
+.fl-w{overflow-x:auto}.fl-w svg{display:block;width:100%;min-width:780px;height:auto}
+.fl-w text{font-family:inherit}.fl-w .mv{stroke-dasharray:3 15;animation:flw 1.1s linear infinite}@keyframes flw{to{stroke-dashoffset:-18}}
+.po{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}.po summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1.3fr 1fr 1.6fr 1fr 22px;gap:16px;align-items:center;padding:13px 16px;font-size:13px}
+.po summary::-webkit-details-marker{display:none}.po summary:hover{background:#f8fbfc}.po summary b{font-size:14.5px}.po summary small{display:block;color:var(--muted);font-size:12px}.po summary>svg{transition:transform .2s;color:var(--muted)}.po[open] summary>svg{transform:rotate(180deg)}
+.po .bar{margin-top:5px}.po .tw{border:0;border-top:1px solid var(--line);border-radius:0}
+.fx-2{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}.fx-2>div{min-width:0}
+.fm{display:grid;gap:14px}.fm-r{display:grid;grid-template-columns:190px 1fr 150px;gap:16px;align-items:center;font-size:13px}.fm-r small{display:block;color:var(--muted);font-size:12px}
+.fm-t{position:relative;height:26px;border-radius:8px;background:var(--red-soft)}.fm-t i{position:absolute;top:0;bottom:0;background:#cdeed8}.fm-t u{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#8ea2b1}.fm-t em{position:absolute;top:3px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 6px rgba(16,42,60,.35)}
+.fx-e{padding:18px;border:1.5px dashed #c5d2dc;border-radius:14px;color:#4d6476;font-size:13.5px}
+/* form */
+.crew{grid-column:1/-1}.crew-l{display:flex;flex-wrap:wrap;gap:8px}.crew-l button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;font-weight:600;font-size:13px;cursor:pointer;color:#3c5466}
+.crew-l button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.crew-a{display:flex;gap:8px;margin-top:10px}.fg .crew-a input{margin:0;flex:1;min-width:0}
+.sig{grid-column:span 3;position:relative;min-width:0}.sig span{font-size:12.5px;font-weight:600;color:#3c5466}.sig canvas{display:block;width:100%;height:auto;margin-top:5px;border:1.5px dashed #b9cbd6;border-radius:11px;background:#fbfdfe;touch-action:none;cursor:crosshair}.sig button{position:absolute;right:8px;bottom:8px;border:0;background:var(--bg);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+.fg-h{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--navy);border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+dialog.fd{border:0;border-radius:22px;padding:0;margin:auto;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px rgba(11,59,92,.35);color:var(--text)}
+dialog.fd::backdrop{background:rgba(11,42,60,.45)}
+.fd-h{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 22px 12px}.fd-h h3{font-size:19px;font-weight:800;color:var(--navy)}.fd-b{padding:4px 22px 22px}
+.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.fg label{grid-column:span 2;font-size:12.5px;font-weight:600;color:#3c5466;min-width:0}.fg label.h{grid-column:span 3}.fg label.f{grid-column:1/-1}
+.fg input,.fg select,.fg textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;outline:0;font-weight:500}.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.fd-r{margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--bg);display:flex;gap:10px 30px;flex-wrap:wrap;font-size:12.5px;color:#4d6476}.fd-r b{display:block;font-size:18px;color:var(--text)}.fd-m{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--red)}.fd-m:empty{display:none}.fd-m.w{color:#b45309}
+.fd-ok{text-align:center;padding:16px 0 6px}.fd-ok svg{width:44px;height:44px;color:var(--green)}.fd-ok h4{font-size:18px;margin:8px 0 4px}.fd-ok p{color:var(--muted);margin-bottom:18px}.fd-ok .btn-p{width:auto}
+.subt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.subt button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}.subt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(min-width:901px){.fx-top{top:76px}}
+@media(max-width:1200px){.fx-3{grid-template-columns:1fr 1fr}.fx-3>div:first-child{grid-column:1/-1}.fx-2{grid-template-columns:1fr}.fx-nav{display:none}}
+@media(max-width:700px){.fx-top{position:static}.fx-act{margin-left:0;width:100%}.fx-act .btn{flex:1;white-space:nowrap}.fx{padding:18px 14px}.fx-n{margin-left:0}.fx-3{grid-template-columns:1fr}.po summary{grid-template-columns:1fr auto 20px;gap:8px 12px}.po summary>div:nth-child(2),.po summary>div:nth-child(3){grid-column:1/-1;grid-row:2}.po summary>div:nth-child(2){display:none}.fm-r{grid-template-columns:1fr}.fg label,.fg label.h{grid-column:span 3}.fg .sig{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.fl-w .mv{animation:none}}
+
+/* ===== POINT C ===== */
+.pbar{margin-bottom:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pbar .btn-g{padding:7px 9px}.pbar .pl{font-weight:800;font-size:15px;color:var(--navy);min-width:130px;text-align:center}
+.pbar .xt{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.anl{display:grid;gap:10px}.anl div{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.anl svg{margin-top:1px;color:var(--muted)}.anl .b svg{color:var(--red)}.anl .w svg{color:#b45309}.anl .g svg{color:var(--green)}
+.nodata{padding:30px 24px;max-width:620px}.nodata h3{font-size:16px;margin-bottom:6px}.nodata p{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.katg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kt{padding:14px 16px}.kt h4{font-size:13.5px}.kt .n{font-size:24px;font-weight:800;margin:4px 0 0}.kt .n small{font-size:12px;color:var(--muted);font-weight:600;margin-left:5px}.kt p{font-size:11.5px;color:var(--muted);margin-top:6px}
+.nl span:not(.tag){line-height:1.3}
+@media(max-width:1100px){.katg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pbar .xt{margin-left:0}.kt{padding:12px}}
+
 /* KPI scorecard */
 .sc{padding:18px}
 /* KPI harian (hari / bulan / tahun) */
@@ -400,10 +456,10 @@ body.tv .tvbar{display:flex}
   <div class="lbox">
     <form class="lcard" id="loginForm">
       <h2>Masuk</h2>
-      <p class="mut">Gunakan akun yang dibuat di Supabase Authentication.</p>
+      <p class="mut">Fuelman masuk dengan NRP. Admin masuk dengan email.</p>
       <div class="lerr" id="loginErr" hidden><i data-lucide="alert-circle"></i><span></span></div>
-      <div class="field"><label>Email</label><div class="iw"><i data-lucide="mail"></i><input type="email" id="email" required autocomplete="username" placeholder="nama@amm.id"></div></div>
-      <div class="field"><label>Password</label><div class="iw"><i data-lucide="lock"></i><input type="password" id="password" required autocomplete="current-password" placeholder="••••••••"></div></div>
+      <div class="field"><label for="email">NRP atau email</label><div class="iw"><i data-lucide="user"></i><input type="text" id="email" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Contoh: 14250099"></div></div>
+      <div class="field"><label for="password">Password</label><div class="iw"><i data-lucide="lock"></i><input type="password" id="password" required autocomplete="current-password" placeholder="••••••••"></div></div>
       <button class="btn btn-p" id="loginBtn" type="submit"><i data-lucide="log-in"></i>Masuk</button>
     </form>
   </div>
@@ -436,7 +492,7 @@ body.tv .tvbar{display:flex}
 <nav class="bnav" id="bnav">
   <button data-p="harian"><i data-lucide="layout-dashboard"></i>Harian</button>
   <button data-p="peta"><i data-lucide="map"></i>Peta</button>
-  <button data-p="refuel"><i data-lucide="fuel"></i>Refuel</button>
+  <button data-p="trefuel"><i data-lucide="fuel"></i>Refuel</button>
   <button data-p="filter"><i data-lucide="filter"></i>Filter</button>
   <button data-p="_menu"><i data-lucide="menu"></i>Menu</button>
 </nav>
@@ -447,6 +503,8 @@ body.tv .tvbar{display:flex}
  * KONFIGURASI
  * ===================================================== */
 const SUPABASE_URL = 'https://wsqyodmbbyalbgnfjwiu.supabase.co';
+// Fuelman login dengan NRP; di belakang layar jadi NRP@domain ini (samakan dengan BuatAkunFuelman.gs)
+const NRP_DOMAIN = 'amm.id';
 const SUPABASE_KEY = 'sb_publishable_ltY0EjgSJBnNPko4FhlcMA_cgXddNHB';
 
 // Target KPI — ubah sesuai target resmi departemen
@@ -459,6 +517,7 @@ const TARGET = {
   devSolar: 0.5,         // % selisih SS6 vs SAP solar
   disc: 0.20,            // % discrepancy fuel & oil gabungan (SS6 vs SAP), toleransi ±
   sla: 99,               // % ketercapaian SLA refueling (1x per shift)
+  devTrf: 0.50,          // % toleransi deviasi transfer stok ±
   devStok: 0.20,         // % toleransi deviasi stok fuel (aktual vs SAP) ±
 };
 
@@ -491,6 +550,14 @@ const TYPE_RULES = [
 ];
 // Jenis yang TIDAK dihitung SLA refueling (samakan dengan FMS_WA.gs)
 const SLA_EXCLUDE = ['Sarana / LV', 'Support'];
+// Kategori unit di halaman Tren Refueling — pindahkan jenisnya kalau pembagiannya berbeda
+const KATEGORI = {
+  'A2B': ['Excavator', 'Dump Truck', 'Dozer', 'Grader', 'Wheel Loader', 'Compactor'],
+  'A2S': ['Support', 'Tower Lamp', 'Genset', 'Water Pump'],
+  'Unit Non Support': ['Lainnya'],
+  'Sarana & Bus': ['Sarana / LV'],
+};
+const SPIP_WARN = 30;    // peringatan kalibrasi: sisa hari
 const normUnit = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/PPA$/, '');
 // Kode jenis dari OVAlet → nama jenis
 const JENIS_CODE = { DT: 'Dump Truck', EX: 'Excavator', GD: 'Grader', TL: 'Tower Lamp', DZ: 'Dozer', WL: 'Wheel Loader', GS: 'Genset' };
@@ -512,6 +579,11 @@ const SOURCES = [
   ['fuel_transfer', 'Laporan Fuel 2027', 'Transfer Stok', 'Transfer FS / SKID → FT'],
   ['fuel_unregister', 'Laporan Fuel 2027', 'UNREGISTER UNIT', 'Unit belum terdaftar di SS6'],
   ['fuel_stock', 'Laporan Fuel 2027', 'Daily Stock', 'Stok solar per tangki: SAP vs aktual'],
+  ['fuelman', 'Input Supabase', 'Fuelman', 'Daftar nama fuelman untuk form'],
+  ['form_transfer', 'Form dashboard', 'Transfer', 'Input transfer stok & BA'],
+  ['form_terima', 'Form dashboard', 'Penerimaan', 'Input penerimaan solar & BA'],
+  ['ba_dokumen', 'Form dashboard', 'Upload BA', 'File BA bertanda tangan'],
+  ['spip_alat', 'Input Supabase', 'SPIP', 'Alat tim fuel, sertifikat & masa kalibrasi'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
   ['filter_ft52524', 'Cost Filter & Cleanliness 2027', 'FT52524', 'Log filter & cleanliness'],
   ['filter_skid01', 'Cost Filter & Cleanliness 2027', 'SKID 01', 'Log filter & cleanliness'],
@@ -527,20 +599,26 @@ const SOURCES = [
 ];
 const MENU = [
   { g: 'Dashboard', items: [['harian', 'layout-dashboard', 'Dashboard Harian', 'LIVE'], ['kpi', 'trophy', 'Dashboard KPI', 'KPI']] },
-  { g: 'Monitoring', items: [['transfer', 'arrow-left-right', 'Transfer & Solar'], ['filter', 'filter', 'Cleanliness & Filter']] },
-  { g: 'Refueling', items: [['peta', 'map', 'Peta Refueling', 'SLA'], ['refuel', 'fuel', 'Refueling Unit'], ['terima', 'truck', 'Penerimaan Solar']] },
-  { g: 'Lubricant', items: [['ogdc', 'droplet', 'Oil, Grease, Degreaser & Coolant']] },
+  { g: 'Monitoring', items: [['terima', 'truck', 'Penerimaan & Transfer'], ['filter', 'filter', 'Cleanliness & Cost Filter'], [null, 'fuel', 'Refueling'], ['trefuel', 'bar-chart-3', 'Grafik & Analisa', '', 1], ['peta', 'map', 'Maps Refueling', 'SLA', 1], ['ogstok', 'droplet', 'OGDC'], ['spip', 'shield-check', 'SPIP']] },
   { g: 'Analitik', items: [['tren', 'trending-up', 'Tren'], ['sumber', 'database', 'Sumber Data']] },
 ];
+// halaman yang masih terbagi; nanti disatukan seperti Penerimaan & Transfer
+const SUB = [['filter', 'cost'], ['trefuel', 'reksolar', 'refuel'], ['ogstok', 'rekoli', 'ogdc']];
+const ALIAS = { transfer: 'terima', kalib: 'terima' };
 const PAGES = {
   harian: ['Dashboard Harian', 'Ringkasan operasional fuel & lube per hari'],
   kpi: ['Dashboard KPI', 'Pencapaian KPI periode terpilih vs target'],
-  transfer: ['Transfer & Solar', 'Transfer stok FS / SKID ke Fuel Truck dan GI solar SAP'],
-  filter: ['Cleanliness & Filter', 'Cost filter per liter & cleanliness solar (ISO 4406)'],
+  filter: ['Cleanliness', 'Hasil cleanliness solar (ISO 4406) per tangki dan per bulan'],
+  cost: ['Cost & Ganti Filter', 'Cost filter per liter, penggantian, nominal, dan lifetime'],
+  trefuel: ['Tren Refueling', 'Pencapaian pengisian unit per shift dan per kategori'],
+  reksolar: ['SAP vs SS6 Solar', 'Ketercapaian input, deviasi, dan kemungkinan salah unit'],
+  ogstok: ['Stok & Deviasi Oli', 'Closing stok per shift, tren deviasi, GR dan transfer'],
+  rekoli: ['SAP vs SS6 Oli', 'Ketercapaian input dan deviasi transaksi oli'],
+  spip: ['SPIP Tim Fuel', 'Daftar alat dan masa kalibrasi'],
   peta: ['Peta Refueling', 'SLA refueling per shift: merah = belum diisi, hijau = sudah diisi'],
-  refuel: ['Refueling Unit', 'Pengisian solar ke unit dari SS6'],
-  terima: ['Penerimaan Solar', 'Fuel receiving dari vendor: DO vs flowmeter'],
-  ogdc: ['Oil, Grease, Degreaser & Coolant', 'Pemakaian oli, rekonsiliasi SS6 vs SAP & stok harian'],
+  refuel: ['Transaksi Unit', 'Pengisian solar ke unit dari SS6'],
+  terima: ['Penerimaan & Transfer', 'Dari vendor sampai fuel truck: deviasi, flowmeter, dan berita acara'],
+  ogdc: ['Pemakaian Oli', 'Pemakaian oil, grease, degreaser & coolant per lokasi dan unit'],
   tren: ['Tren', 'Perkembangan fuel & lube dari waktu ke waktu'],
   sumber: ['Sumber Data', 'Tabel Supabase & spreadsheet asal'],
 };
@@ -679,9 +757,9 @@ $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('#loginBtn'), err = $('#loginErr'); err.hidden = true;
   btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i>Memproses…'; icons();
-  const { data, error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
+  const { data, error } = await sb.auth.signInWithPassword({ email: (u => /^\d{5,}$/.test(u) ? u + '@' + NRP_DOMAIN : u)($('#email').value.trim()), password: $('#password').value });
   btn.disabled = false; btn.innerHTML = '<i data-lucide="log-in"></i>Masuk'; icons();
-  if (error) { err.querySelector('span').textContent = /invalid/i.test(error.message) ? 'Email atau password salah.' : error.message; err.hidden = false; return; }
+  if (error) { err.querySelector('span').textContent = /invalid/i.test(error.message) ? 'NRP/email atau password salah.' : error.message; err.hidden = false; return; }
   $('#login').hidden = true; $('#preloader').classList.remove('done');
   await startApp(data.session);
 });
@@ -691,8 +769,8 @@ $('#burger').addEventListener('click', () => document.body.classList.add('menu')
 $('#scrim').addEventListener('click', () => document.body.classList.remove('menu'));
 
 async function startApp(session) {
-  const em = session.user.email || '';
-  $('#userEmail').textContent = em; $('#avatar').textContent = em.slice(0, 1).toUpperCase();
+  ST.user = session.user; const em = session.user.email || '', nm = (session.user.user_metadata || {}).nama || '';
+  $('#userEmail').textContent = nm || em; $('#avatar').textContent = (nm || em).slice(0, 1).toUpperCase();
   buildNav();
   $('#app').hidden = false;
   await loadData(false);
@@ -703,7 +781,7 @@ async function startApp(session) {
 /* ---------- NAV ---------- */
 function buildNav() {
   $('#nav').innerHTML = MENU.map((g, i) => `<div class="grp"><button class="grp-h" data-g="${i}">${g.g}<i data-lucide="chevron-down"></i></button><div class="grp-b"><div>` +
-    g.items.map(it => `<button class="nl" data-p="${it[0]}"><i data-lucide="${it[1]}"></i><span>${it[2]}</span>${it[3] ? `<span class="tag ${it[3] === 'KPI' ? 'k' : ''}">${it[3]}</span>` : ''}</button>`).join('') + '</div></div></div>').join('');
+    g.items.map(it => it[0] === null ? `<div class="nl-p"><i data-lucide="${it[1]}"></i><span>${it[2]}</span></div>` : `<button class="nl${it[4] ? ' sub' : ''}" data-p="${it[0]}"><i data-lucide="${it[1]}"></i><span>${it[2]}</span>${it[3] ? `<span class="tag ${it[3] === 'KPI' ? 'k' : ''}">${it[3]}</span>` : ''}</button>`).join('') + '</div></div></div>').join('');
   $('#nav').onclick = e => {
     const h = e.target.closest('.grp-h'); if (h) { h.parentElement.classList.toggle('closed'); return; }
     const b = e.target.closest('.nl'); if (b) { go(b.dataset.p); document.body.classList.remove('menu'); }
@@ -711,9 +789,10 @@ function buildNav() {
   icons();
 }
 function go(p) {
-  ST.page = PAGES[p] ? p : 'harian';
+  const inp0 = /^input-(transfer|terima)$/.exec(p || ''); if (inp0) { p = 'terima'; setTimeout(() => openForm(inp0[1]), 60); }
+  p = ALIAS[p] || p; ST.page = PAGES[p] ? p : 'harian'; const sg0 = (SUB.find(x => x.includes(ST.page)) || [ST.page])[0];
   if (location.hash !== '#' + ST.page) history.replaceState(null, '', '#' + ST.page);
-  document.querySelectorAll('.nl,.bnav button').forEach(b => b.classList.toggle('on', b.dataset.p === ST.page));
+  document.querySelectorAll('.nl,.bnav button').forEach(b => b.classList.toggle('on', b.dataset.p === (b.classList.contains('nl') ? sg0 : ST.page)));
   $('#pTitle').textContent = PAGES[ST.page][0]; $('#pSub').textContent = PAGES[ST.page][1];
   render();
 }
@@ -758,6 +837,13 @@ function normalize() {
   D.sap = (R.fuel_sap || []).map(r => ({ date: parseD(r.posting_date), sloc: r.storage_location || '-', mvt: String(r.movement_type || ''), qty: -(toNum(r.qty_in_un_of_entry) || 0), amt: -(toNum(r.amount_in_lc) || 0), cc: r.cost_center || '', order: r.order || '', unit: r.no_unit || r.order || r.document_header_text || '-', text: r.movement_type_text || '' })).filter(r => r.date);
   D.recv = (R.fuel_receiving || []).map(r => ({ date: parseD(r.tanggal), jenis: r.jenis_solar || '', ba: r.berita_acara || '', no: r.no_do || '', nopol: r.no_polisi || '', start: r.start_bongkar, end: r.selesai_bongkar, dur: r.durasi_bongkar, ontime: String(r.ketepatan_waktu_kedatangan || ''), storage: r.storage_in || '', po: r.no_po || '', doQty: toNum(r.do_qty), fm: toNum(r.hasil_flowmeter), selisih: toNum(r.selisih), sond: toNum(r.total) })).filter(r => r.date && !/^TF\b/i.test(r.no) && r.doQty);
   D.trf = (R.fuel_transfer || []).map(r => ({ date: parseD(r.tanggal), shift: r.shift, from: r.storage || '-', to: r.fuel_truck_skid || '-', fa: toNum(r.flow_awal), fb: toNum(r.flow_akhir), total: toNum(r.total) || 0, dev: toNum(r.deviasi), disc: toNum(r.disc_fm) })).filter(r => r.date && r.total);
+  // gabung input form; yang sudah ada di spreadsheet tidak dihitung dua kali
+  const noDo = new Set(D.recv.map(r => String(r.no).trim().toUpperCase())), tid = r => [tkCode(r.from), Math.round(r.fa), Math.round(r.fb)].join('|');
+  // disc = deviasi tangki tujuan, dev = deviasi tangki asal (aktual dikurangi flowmeter, liter). Disc FM di spreadsheet berupa persen, tidak dipakai
+  D.trf = (R.fuel_transfer || []).map(r => { const t = toNum(r.total) || 0, m = toNum(r.masuk_by_aktual), k = toNum(r.keluar_by_aktual); return { date: parseD(r.tanggal), shift: r.shift, from: r.storage || '-', to: r.fuel_truck_skid || '-', fa: toNum(r.flow_awal), fb: toNum(r.flow_akhir), total: t, disc: m ? m - t : toNum(r.deviasi), dev: k ? k - t : null }; }).filter(r => r.date && r.total);
+  D.recv = D.recv.concat((R.form_terima || []).map(r => ({ date: parseD(r.tanggal), jenis: '', ba: baNo('TR', r), no: r.no_do || '', nopol: r.no_polisi || '', start: r.start_bongkar, end: r.selesai_bongkar, dur: null, ontime: String(r.ketepatan_waktu_kedatangan || ''), storage: r.storage_in || '', po: r.no_po || '', doQty: toNum(r.do_qty), fm: toNum(r.hasil_flowmeter), selisih: toNum(r.selisih), sond: null })).filter(r => r.date && r.doQty && !noDo.has(r.no.trim().toUpperCase())));
+  const ft = (R.form_transfer || []).map(r => ({ date: parseD(r.tanggal), shift: r.shift, from: r.storage, to: r.fuel_truck_skid, fa: toNum(r.flow_awal), fb: toNum(r.flow_akhir), total: toNum(r.total) || 0, dev: toNum(r.deviasi_out), disc: toNum(r.deviasi_in) })).filter(r => r.date && r.total), fset = new Set(ft.map(tid));
+  D.trf = D.trf.filter(r => !fset.has(tid(r))).concat(ft);
   D.unreg = (R.fuel_unregister || []).map(r => ({ date: parseD(r.tanggal), shift: r.shift, unit: r.kode_unit || '-', liter: toNum(r.jumlah_liter) || 0, ket: r.keterangan || '', cc: r.cost_center_sap || '' })).filter(r => r.date);
   // stok solar harian per tangki (tabel fuel_stock)
   D.fstock = (R.fuel_stock || []).map(r => {
@@ -765,6 +851,7 @@ function normalize() {
     const t = TANKS.find(t => [t.code, t.sloc, ...t.ss6].some(x => x.toUpperCase() === nm));
     return { date: parseD(r.tanggal ?? r.date), shift: toNum(r.shift) || 0, tank: t ? t.code : null, sap: toNum(r.stock_sap ?? r.sap), akt: toNum(r.stock_aktual ?? r.aktual) };
   }).filter(r => r.date && r.tank);
+  D.spip = (R.spip_alat || []).map(r => ({ nama: r.nama_alat || '-', kat: r.kategori || 'Lainnya', seri: r.no_seri, lok: r.lokasi, cert: r.no_sertifikat, kal: parseD(r.tgl_kalibrasi), exp: parseD(r.berlaku_sampai), err: toNum(r.error_persen), lim: toNum(r.batas_error), rem: r.remark }));
   D.flt = {};
   TANKS.forEach(t => {
     D.flt[t.code] = (R[t.table] || []).map(r => ({
@@ -804,13 +891,15 @@ $('#quick').addEventListener('click', e => { const b = e.target.closest('button'
 /* ---------- RENDER ---------- */
 function render() {
   killCharts();
-  const pg = $('#page'); pg.classList.remove('fade'); void pg.offsetWidth; pg.classList.add('fade');
-  const noRange = ['harian', 'sumber', 'peta'].includes(ST.page);
+  const pg = $('#page'); pg.onclick = null; pg.classList.remove('fade'); void pg.offsetWidth; pg.classList.add('fade');
+  const noRange = ['harian', 'sumber', 'peta', 'terima', 'transfer', 'kalib', 'cost', 'trefuel', 'reksolar', 'ogstok', 'rekoli', 'spip'].includes(ST.page);
   $('.range').style.display = noRange ? 'none' : '';
   $('#quick').style.display = noRange ? 'none' : '';
-  try { ({ peta: pPeta, harian: pHarian, kpi: pKpi, transfer: pTransfer, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber })[ST.page](pg); }
+  try { ({ peta: pPeta, harian: pHarian, kpi: pKpi, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber, cost: pCost, trefuel: pTrefuel, reksolar: pRekSolar, ogstok: pOgStok, rekoli: pRekOli, spip: pSpip })[ST.page](pg); }
   catch (e) { console.error(e); pg.innerHTML = `<div class="card panel"><div class="empty">Terjadi kesalahan saat menampilkan halaman: ${esc(e.message)}</div></div>`; }
   pg.insertAdjacentHTML('beforeend', '<footer>Fuel &amp; Lube Monitoring · SCM FAW AMM VIB · data Supabase (sync Apps Script tiap 10 menit)</footer>');
+  const sub = SUB.find(x => x.includes(ST.page));
+  if (sub) { const v = document.createElement('div'); v.className = 'subt'; v.innerHTML = sub.map(p => `<button class="${p === ST.page ? 'on' : ''}">${PAGES[p][0]}</button>`).join(''); [...v.children].forEach((b, i) => b.onclick = () => go(sub[i])); pg.prepend(v); }
   icons(); countUps();
 }
 function latestFilterRow(tank, upto) {
@@ -1356,36 +1445,358 @@ function rplChart(id, days) {
 }
 
 /* ===== PAGE: TRANSFER & SOLAR ===== */
-function pTransfer(pg) {
-  const t = D.trf.filter(r => inR(r.date));
-  const s = D.sap.filter(r => inR(r.date) && /^(201|202|261|262)$/.test(r.mvt));
-  const days = daysInRange();
-  const dests = uniq(t.map(r => r.to)).sort();
-  const pal = ['#0b3b5c', '#0ea5e9', '#0e9f8e', '#f59e0b', '#16a34a', '#64748b'];
-  pg.innerHTML = `
-    <div class="kpis">${[
-      { c: 'sky', i: 'arrow-left-right', l: 'Total Transfer', v: sum(t, r => r.total), u: 'L', f: `${t.length} kali transfer` },
-      { c: 'navy', i: 'gauge', l: 'Rata-rata per Transfer', v: t.length ? sum(t, r => r.total) / t.length : null, u: 'L', f: 'Volume per transfer' },
-      { c: 'teal', i: 'fuel', l: 'Solar GI SAP', v: sum(s, r => r.qty), u: 'L', f: `${s.length} dokumen · ${fmtRp(sum(s, r => r.amt))}` },
-      { c: 'amber', i: 'building-2', l: 'GI Cost Center', v: sum(s.filter(r => r.cc), r => r.qty), u: 'L', f: `${uniq(s.filter(r => r.cc).map(r => r.cc)).length} cost center (non-unit)` },
-    ].map(kpi).join('')}</div>
-    <div class="grid g21">
-      ${panel({ i: 'bar-chart-3', t: 'Transfer per Hari', s: 'Volume transfer berdasarkan tujuan (FT / SKID)', body: '<div class="cb"><canvas id="cTrf"></canvas></div>' })}
-      ${panel({ i: 'route', t: 'Rute Transfer', s: 'Asal → tujuan', body: '<div class="cb"><canvas id="cRoute"></canvas></div>', d: .25 })}
-    </div>
-    <div class="grid g11">
-      ${panel({ i: 'warehouse', t: 'Solar GI SAP per Storage Location', s: 'Movement 201/202/261/262', body: '<div class="cb sm"><canvas id="cSloc"></canvas></div>', d: .3 })}
-      ${panel({ i: 'building-2', t: 'Top Cost Center / Order', s: 'Penerima solar terbesar di SAP', body: '<div class="cb sm"><canvas id="cCC"></canvas></div>', d: .35 })}
-    </div>
-    ${panel({ i: 'list', t: 'Riwayat Transfer', s: 'Tab Transfer Stok', d: .4, body: tbl([
-      { h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Shift', f: r => esc(r.shift) }, { h: 'Dari', f: r => `<span class="bd info">${esc(r.from)}</span>` }, { h: 'Ke', f: r => `<span class="bd ok">${esc(r.to)}</span>` },
-      { h: 'Flow Awal', n: 1, f: r => fmtN(r.fa) }, { h: 'Flow Akhir', n: 1, f: r => fmtN(r.fb) }, { h: 'Total (L)', n: 1, f: r => `<b>${fmtN(r.total)}</b>` }, { h: 'Deviasi', n: 1, f: r => dev(r.dev, 0) }],
-      t.slice().sort((a, b) => b.date - a.date)) })}`;
-  stackBar('cTrf', days.map(lbl), dests.map((d, i) => ({ label: d, color: pal[i % pal.length], data: days.map(k => sum(t.filter(r => r.to === d && dkey(r.date) === k), r => r.total)) })));
-  hbar('cRoute', groupSum(t, r => r.from + ' → ' + r.to, r => r.total, 8), '#0ea5e9', 'L');
-  const sl = groupSum(s, r => r.sloc, r => r.qty);
-  donut('cSloc', sl.map(p => [`${p[0]} · ${(TANKS.find(t => t.sloc === p[0]) || {}).code || ''}`, p[1]]), sl.map(p => (TANKS.find(t => t.sloc === p[0]) || {}).color || '#64748b'));
-  hbar('cCC', groupSum(s, r => r.cc || (r.order ? 'Order ' + r.order : r.unit), r => r.qty, 10), '#0e9f8e', 'L');
+/* =====================================================
+ * POINT C — MONITORING
+ * ===================================================== */
+// ---- pemilih periode: harian (1 bulan), bulanan (1 tahun), tahunan
+function per() {
+  if (!ST.pg) ST.pg = 'hari';
+  if (!ST.pm) ST.pm = dkey(latestDate()).slice(0, 7);
+  const g = ST.pg, y = +ST.pm.slice(0, 4), m = +ST.pm.slice(5, 7), n = { hari: 10, bulan: 7, tahun: 4 }[g];
+  let keys;
+  if (g === 'hari') keys = [...Array(new Date(y, m, 0).getDate()).keys()].map(i => `${ST.pm}-${String(i + 1).padStart(2, '0')}`);
+  else if (g === 'bulan') keys = [...Array(12).keys()].map(i => `${y}-${String(i + 1).padStart(2, '0')}`);
+  else { const ys = [D.fuel, D.recv, D.trf, D.oli, D.sap].flat().map(r => r.date.getFullYear()).filter(v => v > 2000).concat(y); const a = ys.reduce((p, v) => Math.min(p, v), y), b = ys.reduce((p, v) => Math.max(p, v), y); keys = []; for (let i = a; i <= b; i++) keys.push(String(i)); }
+  const set = new Set(keys), keyOf = d => dkey(d).slice(0, n);
+  const lab = k => g === 'hari' ? String(+k.slice(8)) : g === 'bulan' ? new Date(y, +k.slice(5) - 1, 1).toLocaleDateString('id-ID', { month: 'short' }) : k;
+  const title = g === 'hari' ? new Date(y, m - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : g === 'bulan' ? 'Tahun ' + y : 'Semua tahun';
+  const full = k => g === 'hari' ? fmtD(fromKey(k)) : g === 'bulan' ? new Date(y, +k.slice(5) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : k;
+  const group = rows => { const o = new Map(keys.map(k => [k, []])); rows.forEach(r => { const a = o.get(keyOf(r.date)); if (a) a.push(r); }); return keys.map(k => o.get(k)); };
+  return { g, keys, keyOf, lab, title, full, group, labels: keys.map(lab), inP: r => set.has(keyOf(r.date)), unit: { hari: 'per hari', bulan: 'per bulan', tahun: 'per tahun' }[g] };
+}
+function perBar(P, extra) {
+  return `<div class="card pbar rv"><div class="tabs" id="pG">${[['hari', 'Harian'], ['bulan', 'Bulanan'], ['tahun', 'Tahunan']].map(x => `<button data-v="${x[0]}" class="${P.g === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+    ${P.g === 'tahun' ? '' : `<button class="btn btn-g" id="pPrev" aria-label="Sebelumnya"><i data-lucide="chevron-left"></i></button>`}<span class="pl">${P.title}</span>${P.g === 'tahun' ? '' : `<button class="btn btn-g" id="pNext" aria-label="Berikutnya"><i data-lucide="chevron-right"></i></button>`}
+    ${extra ? `<div class="xt">${extra}</div>` : ''}</div>`;
+}
+function perBind() {
+  $('#pG').onclick = e => { const b = e.target.closest('button'); if (b) { ST.pg = b.dataset.v; render(); } };
+  const mv = s => { const y = +ST.pm.slice(0, 4), m = +ST.pm.slice(5, 7); const d = ST.pg === 'bulan' ? new Date(y + s, m - 1, 1) : new Date(y, m - 1 + s, 1); ST.pm = dkey(d).slice(0, 7); render(); };
+  if ($('#pPrev')) { $('#pPrev').onclick = () => mv(-1); $('#pNext').onclick = () => mv(1); }
+}
+const tabs = (id, list, on) => `<div class="tabs" id="${id}">${list.map(x => `<button data-v="${x[0]}" class="${on === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
+const onTab = (id, key) => { const el = $('#' + id); if (el) el.onclick = e => { const b = e.target.closest('button'); if (b) { ST[key] = b.dataset.v; render(); } }; };
+const pctOf = (a, b) => b ? a / b * 100 : null;
+const sg = (v, d = 0) => v === null ? '-' : (v > 0 ? '+' : '') + fmtN(v, d);
+// analisa berbasis aturan (bukan AI): [tingkat, teks]
+function analisa(list, d) {
+  const ic = { b: 'alert-triangle', w: 'alert-circle', g: 'check-circle-2', i: 'info' };
+  return panel({ i: 'search-check', t: 'Analisa otomatis', s: 'Dihitung dari pola data', d: d || .3, body: `<div class="anl">${(list.length ? list : [['i', 'Belum cukup data di periode ini untuk dianalisa.']]).map(x => `<div class="${x[0]}"><i data-lucide="${ic[x[0]]}"></i><span>${x[1]}</span></div>`).join('')}</div>` });
+}
+// grafik deviasi %: batang hijau dalam toleransi, merah di luar
+function devChart(id, P, pct, lit, tol) {
+  const G = '#16a34a', Rd = '#e5484d', v = pct.filter(x => x !== null), raw = Math.max(tol * 2, ...v.map(Math.abs)) * 1.15, stp = [.1, .2, .25, .5, 1, 2, 5, 10, 20, 50, 100].find(x => raw / x <= 4) || raw / 3, mx = Math.ceil(raw / stp) * stp;
+  chart(id, { type: 'bar', data: { labels: P.labels, datasets: [{ label: 'Deviasi', data: pct, backgroundColor: pct.map(x => x !== null && Math.abs(x) <= tol ? G : Rd), borderRadius: 5, maxBarThickness: 26, minBarLength: 3 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => [`Deviasi: ${sg(it.raw, 2)}%`, `${sg(lit[it.dataIndex])} L`] } } },
+      scales: { y: { grid: GRID, border: { display: false }, min: -mx, max: mx, ticks: { stepSize: stp, callback: x => fmtN(x, 2) + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 8 } } } },
+    plugins: [{ id: 'tol', beforeDatasetsDraw(c) { const s = c.scales.y, a = c.chartArea; c.ctx.save(); c.ctx.fillStyle = 'rgba(22,163,74,.14)'; c.ctx.fillRect(a.left, s.getPixelForValue(tol), a.width, s.getPixelForValue(-tol) - s.getPixelForValue(tol)); c.ctx.restore(); } }] });
+}
+const lgTol = t => `<div class="lg"><span><i style="background:#16a34a"></i>Dalam toleransi ±${fmtN(t, 2)}%</span><span><i style="background:#e5484d"></i>Di luar toleransi</span></div>`;
+
+/* =====================================================
+ * C1. PENERIMAAN & TRANSFER — SATU HALAMAN PENUH
+ * ===================================================== */
+const tkCode = n => { const s = String(n || '').trim().toUpperCase(); const t = TANKS.find(t => [t.code, t.sloc, ...t.ss6].some(x => x.toUpperCase() === s)); return t ? t.code : (s || '-'); };
+const devS = (a, k, q) => { const x = a.filter(r => r[k] !== null && r[q]); const v = sum(x, r => r[q]); return { n: x.length, d: x.length ? sum(x, r => r[k]) : null, p: v ? sum(x, r => r[k]) / v * 100 : null }; };
+function perOf(g) { const o = ST.pg; ST.pg = g; const P = per(); ST.pg = o; return P; }
+// diagram alur: vendor → storage → tujuan, tebal garis = volume
+function flowSvg(rc, tr, tR, tT) {
+  const IN = groupSum(rc, r => tkCode(r.storage), r => r.fm ?? r.doQty), L = {};
+  tr.forEach(r => { const k = tkCode(r.from) + '|' + tkCode(r.to); (L[k] = L[k] || []).push(r); });
+  const links = Object.entries(L).map(([k, a]) => ({ a: k.split('|')[0], b: k.split('|')[1], v: sum(a, r => r.total), ...devS(a, 'disc', 'total') }));
+  const src = uniq([...IN.map(x => x[0]), ...links.map(l => l.a)]).sort(), dst = uniq(links.map(l => l.b)).sort(); if (!src.length) return '<div class="fx-e">Belum ada penerimaan atau transfer di bulan ini.</div>';
+  const H = Math.max(src.length, dst.length, 2) * 116 + 10, mx = Math.max(...IN.map(x => x[1]), ...links.map(l => l.v), 1), W = v => 4 + v / mx * 20, y = (i, n) => H / 2 + (i - (n - 1) / 2) * 116;
+  const col = t => (TANKS.find(x => x.code === t) || {}).color || '#64748b', node = (x, yy, w, t, s, c) => `<g><rect x="${x}" y="${yy - 32}" width="${w}" height="64" rx="16" fill="#fff" stroke="#d3dfe7"/><rect x="${x + 12}" y="${yy - 16}" width="6" height="32" rx="3" fill="${c}"/><text x="${x + 30}" y="${yy - 4}" font-size="15" font-weight="800" fill="#0b3b5c">${esc(t)}</text><text x="${x + 30}" y="${yy + 15}" font-size="12.5" font-weight="600" fill="#4d6476">${s}</text></g>`;
+  const path = (x1, y1, x2, y2, v, c) => { const m = (x1 + x2) / 2, d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="${W(v)}"/><path class="mv" d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; };
+  const tag = (x, yy, d, p, tol) => { const t = p === null ? 'tanpa deviasi' : `${sg(d)} L (${sg(p, 2)}%)`, w = t.length * 6.9 + 18, bad = p !== null && Math.abs(p) > tol; return `<g><rect x="${x - w / 2}" y="${yy - 13}" width="${w}" height="26" rx="13" fill="#fff" stroke="${bad ? '#e5484d' : '#b9cbd6'}"/><text x="${x}" y="${yy + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${p === null ? '#62778a' : bad ? '#b4282e' : '#12703a'}">${t}</text></g>`; };
+  let g = '', lb = '';
+  IN.forEach(([s, v]) => { const i = src.indexOf(s), yy = y(i, src.length), z = devS(rc.filter(r => tkCode(r.storage) === s), 'dv', 'doQty'); g += path(190, H / 2, 420, yy, v, '#f59e0b'); lb += tag(312, H / 2 + (yy - H / 2) * .62, z.d, z.p, tR); });
+  links.forEach(l => { const i = src.indexOf(l.a), j = dst.indexOf(l.b), y1 = y(i, src.length), y2 = y(j, dst.length), st = Math.abs(y2 - y1) < 2; g += path(610, y1, 870, y2, l.v, col(l.a)); lb += tag(st ? 802 : 674, st ? y1 : y1 + (y2 - y1) * .16, l.d, l.p, tT); });
+  return `<div class="fl-w"><svg viewBox="0 0 1070 ${H}" role="img" aria-label="Alur solar dari vendor ke storage dan fuel truck">${g}${rc.length ? node(10, H / 2, 180, 'Vendor', `DO ${fmtN(sum(rc, r => r.doQty))} L`, '#f59e0b') : ''}
+    ${src.map((s, i) => node(420, y(i, src.length), 190, s, `Masuk ${fmtN((IN.find(x => x[0] === s) || [0, 0])[1])} L`, col(s))).join('')}${dst.map((s, i) => node(870, y(i, dst.length), 190, s, `Terima ${fmtN(sum(links.filter(l => l.b === s), l => l.v))} L`, col(s))).join('')}${lb}</svg></div>`;
+}
+// batang deviasi dalam liter + label persen
+function litChart(id, P, sets, tol) {
+  const few = P.keys.length <= 12;
+  chart(id, { type: 'bar', data: { labels: P.labels, datasets: sets.map(s => ({ label: s.l, data: s.v.map(x => x.d), backgroundColor: s.v.map(x => sets.length > 1 ? s.c : x.p !== null && Math.abs(x.p) > tol ? '#e5484d' : s.c), borderRadius: 5, maxBarThickness: few ? 34 : 16, minBarLength: 2 })) },
+    options: { interaction: { mode: 'index', intersect: false }, layout: { padding: { top: 14, right: few ? 18 : 0 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => `${it.dataset.label}: ${sg(it.raw)} L (${sg(sets[it.datasetIndex].v[it.dataIndex].p, 2)}%)` } } },
+      scales: { y: { grace: '18%', grid: { color: c => c.tick.value === 0 ? '#9fb2c0' : '#eef2f5' }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: v => fmtN(v) } }, x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 6 } } } },
+    plugins: few && sets.length === 1 ? [{ id: 'pl', afterDatasetsDraw(c) { c.getDatasetMeta(0).data.forEach((b, i) => { const x = sets[0].v[i]; if (x.p !== null) pill(c.ctx, b.x, b.y + (x.d >= 0 ? -9 : 10), sg(x.p, 2) + '%', Math.abs(x.p) > tol ? '#b4282e' : '#0a6f63'); }); } }] : [] });
+}
+const three = (id, y) => `<div class="fx-3">${[['h', 'Harian'], ['b', 'Bulanan ' + y], ['t', 'Tahunan']].map(x => `<div><h4>${x[1]}</h4><div class="cb"><canvas id="${id}${x[0]}"></canvas></div></div>`).join('')}</div>`;
+const nums = a => `<div class="fx-n">${a.map(x => `<div>${x[0]}<b class="${x[2] || ''}">${x[1]}</b></div>`).join('')}</div>`;
+const mk = (p, tol) => p === null ? '' : Math.abs(p) <= tol ? 'k-ok' : 'k-bad';
+function problemTrf(t, tol) {
+  const A = [], s = devS(t, 'disc', 'total'); const kos = t.filter(r => r.disc === null).length; if (kos) A.push(['w', `${kos} dari ${t.length} transfer belum punya data aktual, jadi deviasinya belum bisa dihitung.`]); if (s.p === null) return A;
+  const bad = t.filter(r => r.disc !== null && Math.abs(r.disc / r.total * 100) > tol);
+  A.push(bad.length ? ['b', `${bad.length} dari ${s.n} transfer di luar toleransi ±${fmtN(tol, 2)}%.`] : ['g', `Semua transfer masih dalam toleransi ±${fmtN(tol, 2)}%.`]);
+  if (bad.length >= 3 && (bad.every(r => r.disc > 0) || bad.every(r => r.disc < 0))) A.push(['b', 'Arahnya selalu sama. Kemungkinan dari alat ukur: cek kalibrasi flowmeter dan tabel sounding.']);
+  const by = uniq(t.map(r => tkCode(r.from) + ' ke ' + tkCode(r.to))).map(k => ({ k, ...devS(t.filter(r => tkCode(r.from) + ' ke ' + tkCode(r.to) === k), 'disc', 'total') })).filter(x => x.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; if (by) A.push(['w', `Rute penyumbang terbesar: ${esc(by.k)}, ${sg(by.d)} L (${sg(by.p, 2)}%).`]);
+  const sh = [1, 2].map(n => devS(t.filter(r => +r.shift === n), 'disc', 'total')); if (sh.every(x => x.p !== null)) { const i = Math.abs(sh[0].p) > Math.abs(sh[1].p) ? 0 : 1; if (Math.abs(sh[i].p) - Math.abs(sh[1 - i].p) > tol / 2) A.push(['w', `Shift ${i + 1} lebih besar deviasinya (${sg(sh[i].p, 2)}%) dari Shift ${2 - i} (${sg(sh[1 - i].p, 2)}%). Samakan cara baca flowmeter dan waktu tunggu sebelum sounding.`]); }
+  const m = t.filter(r => r.fa !== null && r.fb !== null && Math.abs(r.fb - r.fa - r.total) > 1); if (m.length) A.push(['b', `${m.length} transfer salah hitung: total tidak sama dengan flow akhir dikurangi flow awal, contoh ${fmtD(m[0].date)} selisih ${sg(m[0].total - m[0].fb + m[0].fa)} L.`]);
+  return A;
+}
+function pTerima(pg) {
+  if (!ST.pm) ST.pm = dkey(latestDate()).slice(0, 7);
+  const H = perOf('hari'), B = perOf('bulan'), Y = perOf('tahun'), tR = 100 - TARGET.akurasiTerima, tT = TARGET.devTrf, yr = ST.pm.slice(0, 4);
+  D.recv.forEach(r => r.dv = r.fm === null ? null : r.fm - r.doQty);
+  const rc = D.recv.filter(H.inP).sort((a, b) => b.date - a.date), tr = D.trf.filter(H.inP).sort((a, b) => b.date - a.date), R = devS(rc, 'dv', 'doQty'), A = devS(tr, 'dev', 'total'), K = devS(tr, 'disc', 'total');
+  const po = uniq(rc.map(r => r.po || 'Tanpa PO')).map(k => { const a = rc.filter(r => (r.po || 'Tanpa PO') === k); return { k, a, q: sum(a, r => r.doQty), ...devS(a, 'dv', 'doQty') }; }), mxP = Math.max(1, ...po.map(p => p.q));
+  const fm = D.spip.filter(r => /flow/i.test(r.kat + ' ' + r.nama)), pr = problemTrf(tr, tT), ic = { b: 'alert-triangle', w: 'alert-circle', g: 'check-circle-2', i: 'info' };
+  const ba = [...window._RAW('form_transfer').map(r => ({ j: 'Transfer', d: parseD(r.tanggal), no: baNo('TF', r), ket: `${r.storage} ke ${r.fuel_truck_skid}, ${fmtN(toNum(r.total))} L`, sh: r.baris_sheet, w: 1, c: 'T' + r.row_id })), ...window._RAW('form_terima').map(r => ({ j: 'Penerimaan', d: parseD(r.tanggal), no: baNo('TR', r), ket: `DO ${r.no_do}, ${fmtN(toNum(r.hasil_flowmeter))} L`, c: 'R' + r.row_id })), ...window._RAW('ba_dokumen').map(r => ({ j: r.jenis, d: parseD(r.tanggal), no: r.no_ba || r.nama_file, ket: 'File: ' + r.nama_file, f: r.file_path }))].filter(r => r.d && H.inP({ date: r.d })).sort((a, b) => b.d - a.d);
+  pg.innerHTML = `<div class="fx-top"><button class="btn btn-g" id="mP" aria-label="Bulan sebelumnya"><i data-lucide="chevron-left"></i></button><span class="pl">${H.title}</span><button class="btn btn-g" id="mN" aria-label="Bulan berikutnya"><i data-lucide="chevron-right"></i></button>
+    <div class="fx-nav">${[['fxR', 'Penerimaan'], ['fxT', 'Transfer'], ['fxF', 'Flowmeter'], ['fxB', 'Berita acara']].map(x => `<button data-t="${x[0]}">${x[1]}</button>`).join('')}</div>
+    <div class="fx-act"><button class="btn btn-p" data-f="terima"><i data-lucide="plus"></i>Penerimaan</button><button class="btn btn-p" data-f="transfer"><i data-lucide="plus"></i>Transfer</button><button class="btn btn-g" data-f="upload"><i data-lucide="upload"></i>Upload BA</button></div></div>
+  <section class="fx flow rv"><div class="fx-h"><div><h2>Alur solar ${H.title}</h2><p>Tebal garis menunjukkan volume, label menunjukkan deviasi</p></div>${nums([['Diterima', fmtN(sum(rc, r => r.fm)) + ' L'], ['Ditransfer', fmtN(sum(tr, r => r.total)) + ' L'], ['Deviasi terima', sg(R.d) + ' L', mk(R.p, tR)], ['Deviasi transfer', sg(K.d) + ' L', mk(K.p, tT)]])}</div>${flowSvg(rc, tr, tR, tT)}</section>
+  <section class="fx rv" id="fxR"><div class="fx-h"><div><h2>Penerimaan solar</h2><p>Deviasi hasil flowmeter terhadap DO dalam liter, toleransi ±${fmtN(tR, 2)}%</p></div>${nums([['DO bulan ini', rc.length], ['Akurasi', R.p === null ? '-' : fmtN(100 + R.p, 2) + '%', mk(R.p, tR)], ['Belum flowmeter', rc.filter(r => r.fm === null).length + ' DO']])}</div>${three('fr', yr)}
+    <h3 class="fx-s">Rincian per PO</h3>${po.map(p => `<details class="po"><summary><div><b>${esc(p.k)}</b><small>${fmtDs(p.a[p.a.length - 1].date)} – ${fmtDs(p.a[0].date)}</small></div><div>${p.a.length} DO<small>${p.a.length - p.n ? p.a.length - p.n + ' belum flowmeter' : 'Lengkap'}</small></div><div>${fmtN(p.q)} L<div class="bar"><i data-w="${p.q / mxP * 100}%"></i></div></div><div>${p.p === null ? '<span class="bd mute">Belum ada</span>' : `<span class="bd ${Math.abs(p.p) <= tR ? 'ok' : 'bad'}">${sg(p.d)} L · ${sg(p.p, 2)}%</span>`}</div><i data-lucide="chevron-down"></i></summary>${tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'No DO', f: r => `<b>${esc(r.no)}</b>` }, { h: 'Nopol', f: r => esc(r.nopol || '-') }, { h: 'Storage', f: r => esc(tkCode(r.storage)) }, { h: 'Bongkar', f: r => hhmm(r.start) + ' – ' + hhmm(r.end) }, { h: 'DO (L)', n: 1, f: r => fmtN(r.doQty) }, { h: 'Flowmeter (L)', n: 1, f: r => fmtN(r.fm) }, { h: 'Deviasi', n: 1, f: r => r.dv === null ? '-' : dev(r.dv, 0) + ` <small>(${sg(r.dv / r.doQty * 100, 2)}%)</small>` }], p.a)}</details>`).join('') || '<div class="fx-e">Belum ada penerimaan di bulan ini.</div>'}</section>
+  <section class="fx rv" id="fxT"><div class="fx-h"><div><h2>Transfer stok SKID dan FT</h2><p>Deviasi aktual terhadap flowmeter dalam liter, toleransi ±${fmtN(tT, 2)}%</p></div>${nums([['Transfer', tr.length + ' kali'], ['Tangki asal', A.p === null ? '-' : sg(A.p, 2) + '%', mk(A.p, tT)], ['Tangki tujuan', K.p === null ? '-' : sg(K.p, 2) + '%', mk(K.p, tT)]])}</div>${three('ft', yr)}<div class="lg"><span><i style="background:#0b3b5c"></i>Tangki asal (keluar)</span><span><i style="background:#14b8a6"></i>Tangki tujuan (masuk)</span></div>
+    <div class="fx-2"><div><h3 class="fx-s">Transfer terakhir</h3>${tbl([{ h: 'Tanggal', f: r => fmtDs(r.date) + ' S' + esc(r.shift) }, { h: 'Dari', f: r => esc(tkCode(r.from)) }, { h: 'Ke', f: r => esc(tkCode(r.to)) }, { h: 'Total (L)', n: 1, f: r => `<b>${fmtN(r.total)}</b>` }, { h: 'Dev. asal', n: 1, f: r => dev(r.dev, 0) }, { h: 'Dev. tujuan', n: 1, f: r => dev(r.disc, 0) }], tr)}</div>
+    <div><h3 class="fx-s">Kemungkinan masalah</h3><div class="anl">${(pr.length ? pr : [['i', 'Belum cukup data transfer di bulan ini.']]).map(x => `<div class="${x[0]}"><i data-lucide="${ic[x[0]]}"></i><span>${x[1]}</span></div>`).join('')}</div></div></div></section>
+  <section class="fx rv" id="fxF"><div class="fx-h"><div><h2>Akurasi flowmeter</h2><p>Error dari sertifikat kalibrasi, area hijau adalah batas yang diizinkan</p></div></div>${fm.length ? `<div class="fm">${fm.map(r => { const s = alatSt(r), lim = Math.abs(r.lim || 0), mx = Math.max(lim * 2, Math.abs(r.err || 0) * 1.25, .1), pos = v => 50 + v / mx * 50, ok = r.err === null || r.lim === null ? null : Math.abs(r.err) <= lim; return `<div class="fm-r"><div><b>${esc(r.nama)}</b><small>${esc(r.cert || 'Tanpa nomor sertifikat')}</small></div><div class="fm-t" ${r.lim === null ? 'style="background:var(--bg)"' : ''}>${r.lim === null ? '' : `<i style="left:${pos(-lim)}%;right:${100 - pos(lim)}%"></i>`}<u></u>${r.err === null ? '' : `<em style="left:${pos(r.err)}%;background:${ok === false ? 'var(--red)' : 'var(--green)'}"></em>`}</div><div><b>${r.err === null ? 'Error belum diisi' : sg(r.err, 2) + '%'}</b>${r.lim === null ? '' : ` <span style="color:var(--muted)">batas ±${fmtN(lim, 2)}%</span>`}<small><span class="bd ${s[0]}">${s[1]}</span></small></div></div>`; }).join('')}</div>` : '<div class="fx-e">Belum ada data sertifikat. Isi tabel <b>spip_alat</b> di Supabase dengan kategori Flowmeter.</div>'}</section>
+  <section class="fx rv" id="fxB"><div class="fx-h"><div><h2>Berita acara</h2><p>BA dari form terbit otomatis, BA bertanda tangan bisa diunggah</p></div>${nums([['Bulan ini', ba.length + ' dokumen']])}</div>${ba.length ? tbl([{ h: 'Tanggal', f: r => fmtD(r.d) }, { h: 'Jenis', f: r => esc(r.j) }, { h: 'Nomor', f: r => `<b>${esc(r.no)}</b>` }, { h: 'Keterangan', w: 1, f: r => esc(r.ket) }, { h: 'Spreadsheet', f: r => !r.w ? '-' : r.sh ? `<span class="bd ok">Baris ${esc(r.sh)}</span>` : '<span class="bd warn">Menunggu</span>' }, { h: '', f: r => r.f ? `<button class="btn btn-g" data-o="${esc(r.f)}">Lihat file</button>` : `<button class="btn btn-g" data-c="${r.c}">Cetak BA</button>` }], ba) : `<div class="fx-e">${['form_transfer', 'form_terima', 'ba_dokumen'].some(t => window._ERR(t)) ? 'Tabel form belum ada di Supabase. Jalankan SQL-nya dulu supaya form dan upload bisa dipakai.' : 'Belum ada BA di bulan ini. Mulai dari tombol Penerimaan atau Transfer di atas.'}</div>`}</section>`;
+  const mv = s => { const d = new Date(+yr, +ST.pm.slice(5) - 1 + s, 1); ST.pm = dkey(d).slice(0, 7); render(); }; $('#mP').onclick = () => mv(-1); $('#mN').onclick = () => mv(1);
+  pg.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) $('#' + b.dataset.t).scrollIntoView({ behavior: 'smooth' }); if (b.dataset.f) openForm(b.dataset.f); if (b.dataset.o) openFile(b.dataset.o);
+    if (b.dataset.c) { const T = b.dataset.c[0] === 'T', r = window._RAW(T ? 'form_transfer' : 'form_terima').find(x => String(x.row_id) === b.dataset.c.slice(1)); if (r) cetakBA(T ? 'transfer' : 'terima', r); } };
+  [['h', H], ['b', B], ['t', Y]].forEach(([x, P]) => { litChart('fr' + x, P, [{ l: 'Deviasi', c: '#0e9f8e', v: P.group(D.recv).map(a => devS(a, 'dv', 'doQty')) }], tR); const g = P.group(D.trf); litChart('ft' + x, P, [{ l: 'Tangki asal', c: '#0b3b5c', v: g.map(a => devS(a, 'dev', 'total')) }, { l: 'Tangki tujuan', c: '#14b8a6', v: g.map(a => devS(a, 'disc', 'total')) }], tT); });
+}
+window._RAW = t => R[t] || []; window._ERR = t => R['_err_' + t];
+const baNo = (k, r) => `${k}-${String(r.tanggal).slice(0, 10).replace(/-/g, '')}-${String(r.row_id).padStart(3, '0')}`;
+
+/* ---- FORM INPUT ---- */
+const FORMS = {
+  transfer: { t: 'Input transfer stok', tb: 'form_transfer', f: [['tanggal', 'Tanggal', 'date', 1, 'h'], ['shift', 'Shift', ['1', '2'], 1, 'h'], ['storage', 'Dari', 'tank', 1, 'h'], ['fuel_truck_skid', 'Ke', 'tank', 1, 'h'], ['flow_awal', 'Flowmeter awal (L)', 'num', 1, 'h'], ['flow_akhir', 'Flowmeter akhir (L)', 'num', 1, 'h'], ['out', 'Tangki asal', 'head'], ['out_sounding_awal', 'Sounding sebelum', 'num', 1, 'h'], ['out_sounding_akhir', 'Sounding sesudah', 'num', 1, 'h'], ['out_aktual_awal', 'Aktual sebelum (L)', 'num', 1, 'h'], ['out_aktual_akhir', 'Aktual sesudah (L)', 'num', 1, 'h'], ['in', 'Tangki tujuan', 'head'], ['in_sounding_awal', 'Sounding sebelum', 'num', 1, 'h'], ['in_sounding_akhir', 'Sounding sesudah', 'num', 1, 'h'], ['in_aktual_awal', 'Aktual sebelum (L)', 'num', 1, 'h'], ['in_aktual_akhir', 'Aktual sesudah (L)', 'num', 1, 'h'], ['fuelman', 'Fuelman yang bertugas', 'crew'], ['perwakilan', 'Perwakilan fuelman', ['Pilih fuelman dulu'], 1, 'h'], ['pengawas', 'Pengawas', 'text', 1, 'h'], ['ttd_fuelman', 'Tanda tangan fuelman', 'sign', 1, 'h'], ['ttd_pengawas', 'Tanda tangan pengawas', 'sign', 0, 'h'], ['remark', 'Remark', 'area', 0, 'f']] },
+  terima: { t: 'Input penerimaan solar', tb: 'form_terima', f: [['tanggal', 'Tanggal', 'date', 1], ['no_po', 'No PO', 'text', 1], ['no_do', 'No DO', 'text', 1], ['vendor', 'Vendor', 'text'], ['no_polisi', 'No polisi', 'text', 1], ['storage_in', 'Masuk ke', 'tank', 1], ['do_qty', 'Qty DO (L)', 'num', 1], ['flow_awal', 'Flowmeter awal (L)', 'num', 1], ['flow_akhir', 'Flowmeter akhir (L)', 'num', 1], ['start_bongkar', 'Mulai bongkar', 'time'], ['selesai_bongkar', 'Selesai bongkar', 'time'], ['ketepatan_waktu_kedatangan', 'Kedatangan', ['Ontime', 'Late'], 1], ['yang_menyerahkan', 'Driver vendor', 'text', 1], ['yang_menerima', 'Yang menerima', 'text', 1], ['mengetahui', 'Mengetahui', 'text'], ['remark', 'Remark', 'area', 0, 'f']] },
+  upload: { t: 'Upload berita acara', tb: 'ba_dokumen', f: [['jenis', 'Jenis BA', ['Transfer', 'Penerimaan'], 1, 'h'], ['tanggal', 'Tanggal BA', 'date', 1, 'h'], ['no_ba', 'Nomor BA', 'text', 0, 'f'], ['file', 'File PDF atau foto, maksimal 10 MB', 'file', 1, 'f']] },
+};
+function hitung(k, o) {
+  const n = {}, N = x => o[x] === '' || o[x] === undefined ? null : +o[x]; const tot = N('flow_awal') !== null && N('flow_akhir') !== null ? Math.round((N('flow_akhir') - N('flow_awal')) * 100) / 100 : null;
+  if (k === 'transfer') { n.total = tot; const b = (x, y) => tot !== null && N(x) !== null && N(y) !== null ? Math.round((N(y) - N(x) - tot) * 100) / 100 : null; n.deviasi_in = b('in_aktual_awal', 'in_aktual_akhir'); n.deviasi_out = b('out_aktual_akhir', 'out_aktual_awal'); }
+  if (k === 'terima') { n.hasil_flowmeter = tot; n.selisih = tot !== null && N('do_qty') !== null ? tot - N('do_qty') : null; }
+  return n;
+}
+function openForm(k) {
+  const F = FORMS[k]; let d = $('#fdlg'); if (!d) { d = document.createElement('dialog'); d.id = 'fdlg'; d.className = 'fd'; document.body.append(d); }
+  const inp = ([n, l, t, q, c]) => { if (t === 'head') return `<h4 class="fg-h" data-h="${n}">${l}</h4>`;
+    if (t === 'crew') return `<h4 class="fg-h">${l}</h4><div class="crew"><input type="hidden" name="${n}"><div class="crew-l">${namaFuelman().map(v => `<button type="button" aria-pressed="${v === meNama()}" data-nm="${esc(v)}">${esc(v)}</button>`).join('')}</div>${(R.fuelman || []).length ? '' : '<div class="crew-a"><input type="text" placeholder="Nama belum ada? Ketik di sini" aria-label="Tambah nama fuelman" maxlength="60"><button type="button" class="btn btn-g">Tambah</button></div>'}</div>`;
+    if (t === 'sign') return `<div class="sig ${c || ''}"><span>${l}${q ? '' : ' (bisa menyusul di kertas)'}</span><input type="hidden" name="${n}"><canvas width="600" height="220" aria-label="${l}"></canvas><button type="button">Hapus</button></div>`; const a = `name="${n}" ${q ? 'required' : ''}`; return `<label class="${c || ''}">${l}${q ? '' : ' (opsional)'}${Array.isArray(t) ? `<select ${a}>${t.map(v => `<option>${v}</option>`).join('')}</select>` : t === 'tank' ? `<select ${a}><option value="">Pilih</option>${TANKS.slice().sort((x, y) => y.code.localeCompare(x.code)).map(v => `<option>${v.code}</option>`).join('')}</select>` : t === 'area' ? `<textarea ${a} rows="2"></textarea>` : t === 'file' ? `<input type="file" accept="application/pdf,image/*" ${a}>` : `<input type="${t === 'num' ? 'number' : t}" ${t === 'num' ? 'step="any" min="0" inputmode="decimal"' : ''} ${t === 'date' ? `value="${dkey(new Date())}"` : ''} ${a}>`}</label>`; };
+  d.innerHTML = `<form><div class="fd-h"><h3>${F.t}</h3><button type="button" class="btn btn-g" data-x aria-label="Tutup"><i data-lucide="x"></i></button></div><div class="fd-b"><div class="fg">${F.f.map(inp).join('')}</div>${k === 'upload' ? '<div style="height:16px"></div>' : '<div class="fd-r"></div>'}<p class="fd-m" role="alert"></p><button class="btn btn-p" type="submit">${k === 'upload' ? 'Upload BA' : 'Simpan dan buat BA'}</button></div></form>`;
+  pasangForm(d);
+  const fm = d.querySelector('form'), msg = d.querySelector('.fd-m'), val = () => Object.fromEntries(new FormData(fm)); let sure = false;
+  const calc = () => { if (k === 'upload') return; const o = val(), n = hitung(k, o), q = k === 'transfer' ? n.total : +o.do_qty, nm = (h, l, v) => { const e = d.querySelector(`[data-h=${h}]`); if (e) e.textContent = l + (v ? ': ' + v : ''); }, one = (l, v) => `<div>${l}<b>${v === null ? '-' : sg(v)} L${v !== null && q ? ` <small>(${sg(v / q * 100, 2)}%)</small>` : ''}</b></div>`;
+    nm('out', 'Tangki asal', o.storage); nm('in', 'Tangki tujuan', o.fuel_truck_skid);
+    d.querySelector('.fd-r').innerHTML = k === 'transfer' ? `<div>Total transfer<b>${fmtN(n.total)} L</b></div>${one('Deviasi tangki asal', n.deviasi_out)}${one('Deviasi tangki tujuan', n.deviasi_in)}` : `<div>Hasil flowmeter<b>${fmtN(n.hasil_flowmeter)} L</b></div>${one('Deviasi terhadap DO', n.selisih)}`; };
+  const say = (t, w) => { msg.textContent = t; msg.classList.toggle('w', !!w); };
+  fm.oninput = () => { sure = false; say(''); calc(); }; calc(); d.querySelector('[data-x]').onclick = () => d.close();
+  fm.onsubmit = async e => {
+    e.preventDefault(); const o = val(), n = hitung(k, o), b = fm.querySelector('[type=submit]');
+    const tot = n.total ?? n.hasil_flowmeter; if (k === 'transfer' && !o.fuelman) return say('Pilih minimal satu fuelman yang bertugas.');
+    if (k === 'transfer' && !o.ttd_fuelman) return say('Tanda tangan perwakilan fuelman belum diisi.');
+    if (k !== 'upload' && tot <= 0) return say('Flowmeter akhir harus lebih besar dari flowmeter awal.');
+    if (k === 'transfer' && o.storage === o.fuel_truck_skid) return say('Tangki asal dan tujuan tidak boleh sama.');
+    if (k === 'transfer' && +o.in_aktual_akhir <= +o.in_aktual_awal) return say('Aktual tangki tujuan sesudah transfer harus lebih besar dari sebelumnya.');
+    if (k === 'transfer' && +o.out_aktual_akhir >= +o.out_aktual_awal) return say('Aktual tangki asal sesudah transfer harus lebih kecil dari sebelumnya.');
+    if (k === 'transfer' && !sure) { const l = Math.max(0, ...D.trf.filter(x => tkCode(x.from) === o.storage && x.fb !== null).map(x => x.fb)); if (l && (+o.flow_awal < l || +o.flow_awal > l + 500000)) { sure = true; return say(`Flowmeter ${o.storage} terakhir tercatat ${fmtN(l)}, tapi flowmeter awal diisi ${fmtN(+o.flow_awal)}. Periksa angkanya, atau tekan simpan lagi kalau memang benar.`, 1); } }
+    if (k !== 'upload') { const t = TANKS.find(x => x.code === (o.fuel_truck_skid || o.storage_in)); if (t && tot > t.cap && !sure) { sure = true; return say(`Volume ${fmtN(tot)} L melebihi kapasitas ${t.code} (${fmtN(t.cap)} L). Periksa angkanya, atau tekan simpan lagi kalau memang benar.`, 1); } }
+    if (k === 'upload' && o.file.size > 10485760) return say('File lebih dari 10 MB. Perkecil dulu, lalu coba lagi.');
+    b.disabled = true; b.textContent = 'Menyimpan…';
+    try {
+      let row = Object.fromEntries(Object.entries(o).filter(([x, v]) => x !== 'file' && v !== '')); Object.assign(row, Object.fromEntries(Object.entries(n).filter(x => x[1] !== null)));
+      if (k === 'upload') { const p = `${o.jenis}/${o.tanggal}/${Date.now()}-${o.file.name.replace(/[^\w.\-]+/g, '_')}`; const u = await sb.storage.from('ba').upload(p, o.file); if (u.error) throw u.error; row.file_path = p; row.nama_file = o.file.name; }
+      const { data, error } = await sb.from(F.tb).insert(row).select().single(); if (error) throw error;
+      R[F.tb] = [...(R[F.tb] || []), data]; normalize(); ST.pm = String(data.tanggal).slice(0, 7); render();
+      d.querySelector('.fd-b').innerHTML = `<div class="fd-ok"><i data-lucide="check-circle-2"></i><h4>${k === 'upload' ? 'BA sudah tersimpan' : 'BA ' + baNo(k === 'transfer' ? 'TF' : 'TR', data) + ' sudah terbit'}</h4><p>${k === 'upload' ? esc(o.file.name) : 'Data sudah masuk ke dashboard.'}</p>${k === 'upload' ? '' : '<button type="button" class="btn btn-p" data-p><i data-lucide="printer"></i>Cetak atau simpan PDF</button> <button type="button" class="btn btn-g" data-n>Input lagi</button>'}</div>`; icons();
+      if (k !== 'upload') { d.querySelector('[data-p]').onclick = () => cetakBA(k, data); d.querySelector('[data-n]').onclick = () => { d.close(); openForm(k); }; }
+    } catch (x) { console.error(x); say(/does not exist|schema cache|bucket not found/i.test(x.message) ? 'Tabel atau penyimpanan BA belum ada di Supabase. Jalankan SQL-nya dulu.' : /row-level|permission/i.test(x.message) ? 'Akun ini belum punya izin menyimpan. Periksa policy di Supabase.' : 'Gagal menyimpan: ' + x.message); b.disabled = false; b.textContent = 'Coba simpan lagi'; }
+  };
+  icons(); if (!d.open) d.showModal();
+}
+// daftar nama dari kolom FM di SS6 (60 hari terakhir data) + nama yang pernah diinput lewat form
+function namaFuelman() {
+  const T = (R.fuelman || []).filter(r => r.aktif !== false).map(r => String(r.nama || '').replace(/\s+/g, ' ').trim().toUpperCase()).filter(Boolean);
+  if (T.length) return uniq(T);
+  const m = new Map(), add = v => { const n = String(v || '').replace(/\s+/g, ' ').trim(); if (n.length > 1) m.set(n.toUpperCase(), n.toUpperCase()); }, mx = dkey(new Date(latestDate().getTime() - 60 * 864e5));
+  [...(R.fuel_ss6 || []), ...(R.fuel_ss6_live || [])].forEach(r => { if (r.fm && dkey(parseD(r.date)) >= mx) add(r.fm); });
+  (R.form_transfer || []).forEach(r => String(r.fuelman || '').split(',').forEach(add));
+  return [...m.values()].sort();
+}
+const meNama = () => String((ST.user && ST.user.user_metadata && ST.user.user_metadata.nama) || '').trim().toUpperCase();
+// pilihan nama & papan tanda tangan (disimpan sebagai garis, bukan gambar, supaya ringan)
+function pasangForm(d) {
+  const crew = d.querySelector('.crew');
+  if (crew) {
+    const h = crew.querySelector('[type=hidden]'), L = crew.querySelector('.crew-l'), A = crew.querySelector('.crew-a input'), P = d.querySelector('[name=perwakilan]');
+    const sync = () => { const v = [...L.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.nm), old = P.value; h.value = v.join(', '); P.innerHTML = v.length ? v.map(x => `<option>${esc(x)}</option>`).join('') : '<option value="">Pilih fuelman dulu</option>'; if (v.includes(old)) P.value = old; else if (v.includes(meNama())) P.value = meNama(); };
+    L.onclick = e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); sync(); } };
+    const plus = () => { const n = A.value.replace(/,/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase(); if (n.length < 2) return; let b = [...L.children].find(x => x.dataset.nm === n); if (!b) { b = document.createElement('button'); b.type = 'button'; b.dataset.nm = n; b.textContent = n; L.append(b); } b.setAttribute('aria-pressed', 'true'); A.value = ''; sync(); };
+    if (A) { crew.querySelector('.crew-a button').onclick = plus; A.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); plus(); } }; } sync();
+  }
+  d.querySelectorAll('.sig').forEach(g => {
+    const c = g.querySelector('canvas'), h = g.querySelector('input'), x = c.getContext('2d'); let on = false, p = null; x.lineWidth = 4; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#0b2a3c';
+    const at = e => { const b = c.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / b.width * 600), Math.round((e.clientY - b.top) / b.height * 220)]; };
+    c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); on = true; p = at(e); h.value += `M${p[0]} ${p[1]}`; };
+    c.onpointermove = e => { if (!on) return; const q = at(e); if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 4) return; x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.stroke(); h.value += `L${q[0]} ${q[1]}`; p = q; };
+    c.onpointerup = c.onpointercancel = () => { on = false; if (h.value.length < 20) { h.value = ''; x.clearRect(0, 0, 600, 220); } };
+    g.querySelector('button').onclick = () => { h.value = ''; x.clearRect(0, 0, 600, 220); };
+  });
+}
+const ttdSvg = v => /^[ML\d. -]+$/.test(v || '') ? `<svg viewBox="0 0 600 220"><path d="${v}" fill="none" stroke="#0b2a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>` : '';
+async function openFile(p) { const w = window.open('', '_blank'); const { data, error } = await sb.storage.from('ba').createSignedUrl(p, 300); if (error) { if (w) w.close(); toast('File tidak bisa dibuka: ' + error.message, true); return; } if (w) w.location = data.signedUrl; else location.href = data.signedUrl; }
+function cetakBA(k, r) {
+  const T = k === 'transfer', N = x => toNum(r[x]), L = v => v === null ? '-' : fmtN(v, 2) + ' L', two = (x, l) => N(x + '_awal') === null ? '-' : `${fmtN(N(x + '_awal'), 2)}${l ? ' L' : ''} / ${fmtN(N(x + '_akhir'), 2)}${l ? ' L' : ''}`, no = baNo(T ? 'TF' : 'TR', r), tg = parseD(r.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), P = (v, q) => v === null ? '-' : `${sg(v, 2)} L (${sg(v / q * 100, 2)}%)`;
+  const rows = T ? [['Fuelman bertugas', r.fuelman], ['Dari', r.storage], ['Ke', r.fuel_truck_skid], ['Shift', r.shift], ['Flowmeter awal', L(N('flow_awal'))], ['Flowmeter akhir', L(N('flow_akhir'))], ['Total transfer', L(N('total')), 1], ['Sounding asal, sebelum / sesudah', two('out_sounding')], ['Aktual asal, sebelum / sesudah', two('out_aktual', 1)], ['Sounding tujuan, sebelum / sesudah', two('in_sounding')], ['Aktual tujuan, sebelum / sesudah', two('in_aktual', 1)], ['Deviasi tangki asal', P(N('deviasi_out'), N('total'))], ['Deviasi tangki tujuan', P(N('deviasi_in'), N('total'))]]
+    : [['Vendor', r.vendor], ['No PO', r.no_po], ['No DO', r.no_do], ['No polisi', r.no_polisi], ['Masuk ke', r.storage_in], ['Bongkar', `${hhmm(r.start_bongkar)} sampai ${hhmm(r.selesai_bongkar)}`], ['Kedatangan', r.ketepatan_waktu_kedatangan], ['Qty DO', L(N('do_qty'))], ['Flowmeter awal', L(N('flow_awal'))], ['Flowmeter akhir', L(N('flow_akhir'))], ['Hasil flowmeter', L(N('hasil_flowmeter')), 1], ['Deviasi terhadap DO', P(N('selisih'), N('do_qty'))]];
+  const w = window.open('', '_blank'); if (!w) return toast('Izinkan pop-up di browser untuk mencetak BA', true);
+  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${no}</title><style>@page{size:A4;margin:20mm}body{font:11.5pt/1.5 Arial,sans-serif;color:#111;max-width:170mm;margin:10mm auto}header{border-bottom:2px solid #0b3b5c;padding-bottom:8px;margin-bottom:22px}header b{font-size:13pt;color:#0b3b5c}h1{font-size:15pt;text-align:center;margin:0}.n{text-align:center;margin:2px 0 20px}table{width:100%;border-collapse:collapse;margin:14px 0}td{border:1px solid #9aa8b3;padding:6px 10px}td:first-child{width:42%;background:#f3f6f8}.s{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:36px;break-inside:avoid}.s span{display:block;height:76px}.s svg{height:76px;max-width:100%}.s u{text-decoration:none;display:block;border-top:1px solid #111;padding-top:4px}button{position:fixed;top:12px;right:12px;padding:10px 16px;font:bold 11pt Arial;background:#0b3b5c;color:#fff;border:0;border-radius:8px;cursor:pointer}@media print{button{display:none}body{margin:0}}</style></head><body><button onclick="print()">Cetak / simpan PDF</button><header><b>PT Antareja Mahada Makmur</b><br>SCM FAW, Site Vale Indonesia</header><h1>BERITA ACARA ${T ? 'TRANSFER STOK' : 'PENERIMAAN'} SOLAR</h1><p class="n">Nomor: ${no}</p><p>Pada hari ${tg} telah dilakukan ${T ? 'transfer stok' : 'penerimaan'} solar dengan rincian sebagai berikut:</p><table>${rows.map(x => `<tr><td>${x[0]}</td><td>${x[2] ? '<b>' : ''}${esc(x[1] || '-')}${x[2] ? '</b>' : ''}</td></tr>`).join('')}</table>${r.remark ? `<p>Remark: ${esc(r.remark)}</p>` : ''}<p>Berita acara ini dibuat sesuai dengan kondisi sebenarnya.</p><div class="s" ${T ? 'style="grid-template-columns:1fr 1fr"' : ''}>${(T ? [['Perwakilan fuelman', r.perwakilan, r.ttd_fuelman], ['Pengawas', r.pengawas, r.ttd_pengawas]] : [['Driver vendor', r.yang_menyerahkan], ['Yang menerima', r.yang_menerima], ['Mengetahui', r.mengetahui]]).map(x => `<div>${x[0]}<span>${ttdSvg(x[2])}</span><u>${esc(x[1] || ' ')}</u></div>`).join('')}</div></body></html>`); w.document.close();
+}
+
+/* ===== C1 & C5. FLOWMETER DAN SPIP ===== */
+const noTable = (t, tb, isi) => `<div class="card nodata rv"><h3>${t} belum ada data</h3><p>${R['_err_' + tb] ? `Tabel <b>${tb}</b> belum ada atau belum bisa dibaca di Supabase.` : `Tabel <b>${tb}</b> sudah ada, tapi isinya kosong.`}</p><p>${isi}</p></div>`;
+function alatSt(r) {
+  if (!r.exp) return ['mute', 'Belum ada tanggal', 3, null];
+  const n = Math.round((r.exp - fromKey(dkey(new Date()))) / 864e5);
+  return n < 0 ? ['bad', `Habis ${-n} hari lalu`, 0, n] : n <= SPIP_WARN ? ['warn', n === 0 ? 'Habis hari ini' : `Sisa ${n} hari`, 1, n] : ['ok', `Sisa ${fmtN(n)} hari`, 2, n];
+}
+function pSpip(pg) {
+  if (!D.spip.length) { pg.innerHTML = noTable('SPIP tim fuel', 'spip_alat', 'Isi daftar alat, tanggal kalibrasi, dan masa berlakunya, lalu status dan sisa hari dihitung otomatis.'); return; }
+  const a = D.spip.map(r => ({ ...r, s: alatSt(r) })).sort((x, y) => x.s[2] - y.s[2] || (x.s[3] ?? 0) - (y.s[3] ?? 0)), n = i => a.filter(r => r.s[2] === i).length;
+  pg.innerHTML = `<div class="kpis">${[
+    { c: 'navy', i: 'wrench', l: 'Total alat', v: a.length, u: 'alat', f: `${uniq(a.map(r => r.kat)).length} kategori` },
+    { c: 'green', i: 'shield-check', l: 'Kalibrasi aktif', v: n(2), u: 'alat', f: `Lebih dari ${SPIP_WARN} hari` },
+    { c: 'amber', i: 'clock', l: 'Segera habis', v: n(1), u: 'alat', f: `Dalam ${SPIP_WARN} hari` },
+    { c: n(0) ? 'red' : 'green', i: 'calendar-x', l: 'Sudah habis', v: n(0), u: 'alat', f: 'Perlu kalibrasi ulang' }].map(kpi).join('')}</div>
+  ${panel({ i: 'shield-check', t: 'Masa kalibrasi alat', s: 'Yang paling mendesak di atas', d: .2, style: 'margin-bottom:14px', body: tbl([{ h: 'Alat', f: r => `<b>${esc(r.nama)}</b>` }, { h: 'Kategori', f: r => esc(r.kat) }, { h: 'No seri', f: r => esc(r.seri || '-') }, { h: 'Lokasi', f: r => esc(r.lok || '-') }, { h: 'Kalibrasi', f: r => fmtD(r.kal) }, { h: 'Berlaku sampai', f: r => fmtD(r.exp) }, { h: 'Status', f: r => `<span class="bd ${r.s[0]}">${r.s[1]}</span>` }, { h: 'Remark', w: 1, f: r => esc(r.rem || (r.s[2] === 0 ? 'Jangan dipakai sebelum dikalibrasi ulang' : r.s[2] === 1 ? 'Jadwalkan kalibrasi' : '-')) }], a) })}
+  ${panel({ i: 'layers', t: 'Jumlah alat per kategori', d: .25, body: '<div class="cb sm"><canvas id="cKat"></canvas></div>' })}`;
+  hbar('cKat', groupSum(a, r => r.kat, () => 1), '#0e9f8e', 'alat'); ST.charts.cKat.options.scales.x.ticks.precision = 0; ST.charts.cKat.update('none');
+}
+
+/* ===== C2. COST FILTER & PENGGANTIAN ===== */
+function pCost(pg) {
+  const P = per(), fl = TANKS.map(t => D.flt[t.code].filter(r => P.inP(r) && r.rpl));
+  // nominal: kolom replacement bila berupa rupiah penuh, selain itu harga filter di baris yang sama
+  const reps = TANKS.flatMap(t => D.flt[t.code].filter(r => r.rep).map(r => ({ tank: t.code, date: r.rep.repl || r.rep.inst, inst: r.rep.inst, repl: r.rep.repl, days: r.rep.days, remark: r.rep.remark, nom: [r.rep.price, r.price].find(v => v >= 100000) ?? null }))).filter(r => r.date && P.inP(r)).sort((a, b) => b.date - a.date);
+  const cost = TANKS.map((t, i) => P.group(fl[i]).map(a => avg(a.map(r => r.rpl)))), all = avg(cost.flat()), nom = reps.filter(r => r.nom !== null), life = avg(reps.map(r => r.days));
+  pg.innerHTML = perBar(P) + `<div class="kpis">${[
+    { c: all === null || all <= TARGET.costFilter ? 'green' : 'red', i: 'filter', l: 'Rata-rata cost filter', v: all, u: 'Rp/L', f: `Target ≤ ${TARGET.costFilter} Rp/L` },
+    { c: 'navy', i: 'replace', l: 'Penggantian filter', v: reps.length, u: 'kali', f: P.title },
+    { c: 'amber', i: 'banknote', l: 'Nominal filter', v: nom.length ? sum(nom, r => r.nom) : null, u: 'Rp', f: `${nom.length} dari ${reps.length} punya harga` },
+    { c: 'teal', i: 'timer', l: 'Rata-rata lifetime', v: life, dec: 1, u: 'hari', f: 'Dari pasang sampai ganti' }].map(kpi).join('')}</div>
+  ${panel({ i: 'trending-down', t: 'Cost filter per tangki', s: `Rp/L ${P.unit}, garis hijau = target ${TARGET.costFilter} (skala logaritmik)`, style: 'margin-bottom:14px', body: '<div class="cb lg"><canvas id="cCost"></canvas></div>' })}
+  <div class="grid g12">${panel({ i: 'bar-chart-3', t: 'Jumlah penggantian', s: P.unit, d: .25, body: '<div class="cb"><canvas id="cRep"></canvas></div>' })}
+  ${panel({ i: 'replace', t: 'Rincian penggantian filter', s: 'Terbaru di atas', d: .3, body: tbl([{ h: 'Tangki', f: r => `<b>${esc(r.tank)}</b>` }, { h: 'Pasang', f: r => fmtD(r.inst) }, { h: 'Ganti', f: r => fmtD(r.repl) }, { h: 'Lifetime', n: 1, f: r => r.days === null ? '-' : fmtN(r.days) + ' hari' }, { h: 'Nominal', n: 1, f: r => r.nom === null ? '-' : fmtRp(r.nom) }, { h: 'Catatan', w: 1, f: r => esc(r.remark || '-') }], reps, 'Belum ada penggantian filter di periode ini') })}</div>`;
+  perBind();
+  chart('cCost', { type: 'line', data: { labels: P.labels, datasets: [...TANKS.map((t, i) => ({ label: t.code, data: cost[i], borderColor: t.color, backgroundColor: t.color, tension: .3, pointRadius: 3, borderWidth: 2.5, spanGaps: true })), { label: 'Target', data: P.keys.map(() => TARGET.costFilter), borderColor: '#16a34a', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => `${it.dataset.label}: ${fmtN(it.raw)} Rp/L` } } }, scales: { y: { type: 'logarithmic', grid: GRID, border: { display: false }, ticks: { callback: v => [5, 10, 20, 36, 50, 100, 200, 500, 1000, 5000, 10000].includes(v) ? fmtN(v) : '' } }, x: { grid: { display: false }, ticks: { maxRotation: 0 } } } } });
+  stackBar('cRep', P.labels, TANKS.map(t => ({ label: t.code, color: t.color, data: P.group(reps.filter(r => r.tank === t.code)).map(a => a.length) }))); ST.charts.cRep.options.scales.y.ticks.precision = 0; ST.charts.cRep.update('none');
+}
+// tabel cleanliness bulanan (dipakai di halaman Cleanliness)
+function isoBulanan() {
+  const y = +dkey(latestDate()).slice(0, 4), rows = [];
+  for (let m = 1; m <= 12; m++) { const k = `${y}-${String(m).padStart(2, '0')}`; const c = TANKS.map(t => { const a = D.flt[t.code].filter(r => dkey(r.date).startsWith(k)); return [0, 1, 2].map(i => avg(a.map(r => r.af[i]))); }); if (c.some(v => v.some(x => x !== null))) rows.push({ m: new Date(y, m - 1, 1).toLocaleDateString('id-ID', { month: 'long' }), c }); }
+  return panel({ i: 'calendar-days', t: 'Hasil cleanliness per bulan ' + y, s: `Rata-rata 4µ / 6µ / 14µ after filter, target ≤ ${TARGET.iso.join('/')}`, d: .4, body: tbl([{ h: 'Bulan', f: r => `<b>${r.m}</b>` }, ...TANKS.map((t, i) => ({ h: t.code, f: r => r.c[i].map((v, j) => isoTd(v, j)).join(' / ') }))], rows, 'Belum ada hasil cleanliness tahun ini') });
+}
+
+/* ===== C3. TREN REFUELING ===== */
+const katOf = ty => Object.keys(KATEGORI).find(k => KATEGORI[k].includes(ty)) || 'Unit Non Support';
+function refStat(k, sh) {
+  const X = hmIndex(), id = 'r' + k + sh; if (X.cache.has(id)) return X.cache.get(id);
+  const fuel = X.fuel.get(k) || []; if (!fuel.length) { X.cache.set(id, null); return null; }
+  const done = new Set(fuel.filter(r => +r.shift === sh).map(r => normUnit(r.unit))), T = new Map(), stale = dkey(new Date(fromKey(k).getTime() - FMS_STALE_DAYS * 864e5));
+  X.fmsBase.forEach(f => { if (!f.upd || f.upd >= stale) T.set(f.key, f.type); });
+  for (let i = 0; i < 7; i++) (X.fuel.get(dkey(new Date(fromKey(k).getTime() - i * 864e5))) || []).forEach(r => { const kk = normUnit(r.unit); if (!T.has(kk)) T.set(kk, typeOf(r.unit, null)[0]); });
+  const o = { kat: {}, miss: [] }; Object.keys(KATEGORI).forEach(c => o.kat[c] = { d: 0, t: 0 });
+  T.forEach((ty, kk) => { const c = o.kat[katOf(ty)]; c.t++; if (done.has(kk)) c.d++; else o.miss.push({ unit: kk, type: ty, kat: katOf(ty) }); });
+  X.cache.set(id, o); return o;
+}
+function pTrefuel(pg) {
+  const P = per(), days = uniq(D.fuel.filter(P.inP).map(r => dkey(r.date))).sort(), kat = Object.keys(KATEGORI), by = {}, K = {};
+  P.keys.forEach(k => by[k] = [{ d: 0, t: 0 }, { d: 0, t: 0 }]); kat.forEach(c => K[c] = { d: 0, t: 0 });
+  days.forEach(d => { const h = hmDay(d), b = by[P.keyOf(fromKey(d))]; [0, 1].forEach(s => { if (h.shf[s]) { b[s].d += h.shf[s].done; b[s].t += h.shf[s].tgt; } const r = refStat(d, s + 1); if (r) kat.forEach(c => { K[c].d += r.kat[c].d; K[c].t += r.kat[c].t; }); }); });
+  const tot = Object.values(by).flat(), sla = pctOf(sum(tot, x => x.d), sum(tot, x => x.t)), ld = days[days.length - 1], f = D.fuel.filter(P.inP);
+  const miss = ld ? [1, 2].flatMap(s => { const r = refStat(ld, s); return r ? r.miss.map(m => ({ ...m, s })) : []; }).filter(m => !ST.kat || ST.kat === 'ALL' || m.kat === ST.kat) : [];
+  const hr = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5], hc = hr.map(h => f.filter(r => hourOf(r.time) === h).length), nd = days.length || 1;
+  pg.innerHTML = perBar(P) + `<div class="kpis">${[
+    { c: okSla(sla) === false ? 'red' : 'green', i: 'target', l: 'SLA refueling', v: sla, dec: 1, u: '%', f: `Target ≥ ${TARGET.sla}%, 1x per shift` },
+    { c: 'teal', i: 'check-circle-2', l: 'Pengisian tercapai', v: sum(tot, x => x.d), u: 'kali', f: `dari ${fmtN(sum(tot, x => x.t))} kesempatan` },
+    { c: 'navy', i: 'fuel', l: 'Solar ke unit', v: sum(f, r => r.vol), u: 'L', f: `${fmtN(f.length)} transaksi SS6` },
+    { c: 'sky', i: 'truck', l: 'Unit dilayani', v: uniq(f.map(r => normUnit(r.unit))).length, u: 'unit', f: P.title }].map(kpi).join('')}</div>
+  <div class="katg">${kat.map((c, i) => { const p = pctOf(K[c].d, K[c].t); return `<div class="card kt rv" style="animation-delay:${.1 + i * .05}s"><h4>${c}</h4><div class="n">${p === null ? '-' : fmtN(p, 1) + '%'}<small>${fmtN(K[c].d)} dari ${fmtN(K[c].t)}</small></div><div class="bar"><i data-w="${p || 0}%"></i></div><p>${KATEGORI[c].join(', ')}${KATEGORI[c].some(t => SLA_EXCLUDE.includes(t)) ? ' · sebagian tidak masuk SLA KPI' : ''}</p></div>`; }).join('')}</div>
+  <div class="grid g21">${panel({ i: 'trending-up', t: 'Tren pencapaian refueling', s: `Unit terisi dari total unit, ${P.unit}`, body: '<div class="cb"><canvas id="cSla"></canvas></div>' })}
+  ${panel({ i: 'clock', t: 'Pengisian per jam', s: 'Rata-rata transaksi per hari, mulai jam 06', d: .25, body: '<div class="cb"><canvas id="cJam"></canvas></div><div class="lg"><span><i style="background:#f59e0b"></i>Shift 1</span><span><i style="background:#0b3b5c"></i>Shift 2</span></div>' })}</div>
+  ${panel({ i: 'x-circle', t: 'Unit belum terisi', s: ld ? 'Hari terakhir yang ada datanya: ' + fmtD(fromKey(ld)) : '', d: .3, act: tabs('kT', [['ALL', 'Semua'], ...kat.map(c => [c, c])], ST.kat || 'ALL'), body: tbl([{ h: 'Unit', f: r => `<b>${esc(r.unit)}</b>` }, { h: 'Jenis', f: r => esc(r.type) }, { h: 'Kategori', f: r => r.kat }, { h: 'Shift', f: r => r.s }, { h: 'Masuk SLA', f: r => SLA_EXCLUDE.includes(r.type) ? '<span class="bd mute">Tidak</span>' : '<span class="bd bad">Ya</span>' }], miss, 'Semua unit sudah terisi') })}`;
+  perBind(); onTab('kT', 'kat');
+  chart('cSla', { data: { labels: P.labels, datasets: [...[0, 1].map(s => ({ type: 'bar', label: 'Shift ' + (s + 1), data: P.keys.map(k => pctOf(by[k][s].d, by[k][s].t)), backgroundColor: ['#f59e0b', '#0b3b5c'][s], borderRadius: 4, maxBarThickness: 18 })), { type: 'line', label: `Target ${TARGET.sla}%`, data: P.keys.map(() => TARGET.sla), borderColor: '#16a34a', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => it.datasetIndex > 1 ? it.dataset.label : `${it.dataset.label}: ${fmtN(it.raw, 1)}% (${by[P.keys[it.dataIndex]][it.datasetIndex].d} dari ${by[P.keys[it.dataIndex]][it.datasetIndex].t})` } } }, scales: { y: { grid: GRID, border: { display: false }, min: 0, max: 100, ticks: { callback: v => v + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 0 } } } } });
+  chart('cJam', { type: 'bar', data: { labels: hr.map(h => String(h).padStart(2, '0')), datasets: [{ data: hc.map(v => v / nd), backgroundColor: hr.map(h => h >= SHIFT_START[1] && h < SHIFT_START[2] ? '#f59e0b' : '#0b3b5c'), borderRadius: 4 }] }, options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => 'Jam ' + it[0].label + '.00', label: it => fmtN(it.raw, 1) + ' transaksi per hari' } } }, scales: { y: { grid: GRID, border: { display: false }, beginAtZero: true }, x: { grid: { display: false }, ticks: { maxRotation: 0 } } } } });
+}
+
+/* ===== C3. SAP VS SS6 REFUELING ===== */
+function rekSolar(P) {
+  const m = new Map(), add = (r, u, k, v) => { const d = dkey(r.date), id = d + '|' + normUnit(u); if (!m.has(id)) m.set(id, { d, date: r.date, unit: u, s: 0, p: 0 }); m.get(id)[k] += v || 0; };
+  const sap = D.sap.filter(r => P.inP(r) && /^(201|202|261|262)$/.test(r.mvt)), posted = new Set(sap.map(r => dkey(r.date)));
+  D.fuel.filter(P.inP).forEach(r => add(r, r.unit, 's', r.vol)); sap.forEach(r => add(r, r.unit, 'p', r.qty));
+  const a = [...m.values()]; a.forEach(r => { r.dv = r.s - r.p; r.st = !posted.has(r.d) ? 'tunggu' : !r.p ? 'nosap' : !r.s ? 'noss6' : Math.abs(r.dv) <= 1 ? 'ok' : 'qty'; });
+  // salah unit: qty sama persis di hari yang sama, satu hanya di SS6 dan satu hanya di SAP, tanpa kandidat lain
+  const g = {}; a.filter(r => r.st === 'nosap' || r.st === 'noss6').forEach(r => { const k = r.d + '|' + Math.round((r.s || r.p) * 10); (g[k] = g[k] || []).push(r); });
+  Object.values(g).forEach(v => { const x = v.filter(r => r.st === 'nosap'), y = v.filter(r => r.st === 'noss6'); if (x.length === 1 && y.length === 1) { x[0].st = 'unit'; x[0].al = y[0].unit; x[0].p = y[0].p; x[0].dv = 0; y[0].skip = 1; } });
+  return a.filter(r => !r.skip);
+}
+const RS = { ok: ['ok', 'Cocok'], qty: ['bad', 'Qty beda'], nosap: ['warn', 'Belum di SAP'], noss6: ['warn', 'Tidak ada di SS6'], unit: ['bad', 'Kemungkinan salah unit'], tunggu: ['mute', 'SAP belum diposting'] };
+function pRekSolar(pg) {
+  const P = per(), a = rekSolar(P), ck = a.filter(r => r.st !== 'tunggu'), n = s => a.filter(r => r.st === s).length, G = P.group(ck), f = ST.rkF || 'ALL';
+  const ach = ck.length ? n('ok') / ck.length * 100 : null, wait = uniq(a.filter(r => r.st === 'tunggu').map(r => r.d));
+  const list = ck.filter(r => r.st !== 'ok' && (f === 'ALL' || r.st === f)).sort((x, y) => y.date - x.date || Math.abs(y.dv) - Math.abs(x.dv));
+  pg.innerHTML = perBar(P) + `<div class="kpis">${[
+    { c: ach === null || ach >= 99 ? 'green' : 'red', i: 'git-compare', l: 'Ketercapaian input', v: ach, dec: 1, u: '%', f: `${fmtN(n('ok'))} dari ${fmtN(ck.length)} unit-hari cocok` },
+    { c: 'navy', i: 'scale', l: 'Selisih SS6 terhadap SAP', v: ck.length ? sum(ck, r => r.dv) : null, u: 'L', f: `SS6 ${fmtN(sum(ck, r => r.s))} · SAP ${fmtN(sum(ck, r => r.p))}` },
+    { c: n('unit') ? 'red' : 'green', i: 'shuffle', l: 'Kemungkinan salah unit', v: n('unit'), u: 'kasus', f: 'Qty sama, nomor unit beda' },
+    { c: n('qty') ? 'red' : 'green', i: 'alert-triangle', l: 'Qty beda', v: n('qty'), u: 'kasus', f: 'Lebih dari 1 L' },
+    { c: 'amber', i: 'clock', l: 'Belum diposting SAP', v: wait.length, u: 'hari', f: 'Tidak dihitung di ketercapaian' }].map(kpi).join('')}</div>
+  ${panel({ i: 'trending-up', t: 'Tren ketercapaian input', s: `Unit-hari yang cocok antara SS6 dan SAP, ${P.unit}`, style: 'margin-bottom:14px', body: '<div class="cb"><canvas id="cRk"></canvas></div>' })}
+  ${panel({ i: 'list-checks', t: 'Yang perlu diperbaiki', s: `${fmtN(list.length)} baris, maksimal 300 ditampilkan`, d: .25, act: tabs('rkT', [['ALL', 'Semua'], ['unit', 'Salah unit'], ['qty', 'Qty beda'], ['nosap', 'Belum di SAP'], ['noss6', 'Tidak ada di SS6']], f), body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Unit SS6', f: r => r.st === 'noss6' ? '-' : `<b>${esc(r.unit)}</b>` }, { h: 'Unit SAP', f: r => r.st === 'nosap' ? '-' : esc(r.al || r.unit) }, { h: 'SS6 (L)', n: 1, f: r => fmtN(r.s, 1) }, { h: 'SAP (L)', n: 1, f: r => fmtN(r.p, 1) }, { h: 'Selisih', n: 1, f: r => dev(r.dv, 1) }, { h: 'Temuan', f: r => `<span class="bd ${RS[r.st][0]}">${RS[r.st][1]}</span>` }], list.slice(0, 300), 'Tidak ada temuan di periode ini') })}`;
+  perBind(); onTab('rkT', 'rkF'); achChart('cRk', P, G.map(x => x.length ? x.filter(r => r.st === 'ok').length / x.length * 100 : null), G.map(x => `${x.filter(r => r.st === 'ok').length} dari ${x.length} cocok`));
+}
+function achChart(id, P, v, note) {
+  chart(id, { type: 'line', data: { labels: P.labels, datasets: [{ data: v, borderColor: '#0e9f8e', backgroundColor: 'rgba(14,159,142,.12)', fill: true, tension: .3, borderWidth: 3, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2.5, spanGaps: true }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => [fmtN(it.raw, 1) + '%', note[it.dataIndex]] } } }, scales: { y: { grid: GRID, border: { display: false }, min: 0, max: 100, ticks: { callback: x => x + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 0 } } } } });
+}
+
+/* ===== C4. OGDC: STOK & DEVIASI ===== */
+function pOgStok(pg) {
+  const P = per(), today = dkey(new Date()), LC = ST.ogStock, cl = {};
+  LOCS.forEach(l => { const m = new Map(); (D.stock[l.code] || []).filter(r => r.akt !== null && dkey(r.date) <= today).forEach(r => { const k = dkey(r.date) + '|' + r.shift; if (!m.has(k)) m.set(k, { k, date: r.date, shift: r.shift, rows: [] }); m.get(k).rows.push(r); }); cl[l.code] = [...m.values()].sort((a, b) => b.k.localeCompare(a.k)); });
+  const dv = r => r.dev ?? (r.sap === null ? 0 : r.akt - r.sap), pc = a => { const s = sum(a, r => Math.abs(r.sap || 0)); return s ? sum(a, r => Math.abs(dv(r))) / s * 100 : null; };
+  const tr = LOCS.map(l => P.group(cl[l.code]).map(c => avg(c.map(x => pc(x.rows)))));
+  const mine = cl[LC] || [], cur = mine.find(c => c.k === ST.clK) || mine[0], rows = cur ? cur.rows.slice().sort((a, b) => Math.abs(dv(b)) - Math.abs(dv(a))) : [], gr = D.gr.filter(P.inP).sort((a, b) => (a.status === 'OPEN' ? 0 : 1) - (b.status === 'OPEN' ? 0 : 1) || b.date - a.date);
+  const lastAll = LOCS.map(l => cl[l.code][0]).filter(Boolean).flatMap(c => c.rows), A = [];
+  LOCS.forEach(l => { const c = cl[l.code][0]; if (!c) { A.push(['i', `${l.name}: belum ada stok aktual.`]); return; } const w = c.rows.slice().sort((a, b) => Math.abs(dv(b)) - Math.abs(dv(a)))[0]; if (Math.round(dv(w))) { const run = cl[l.code].slice(0, 5).filter(x => { const y = x.rows.find(r => r.mat === w.mat); return y && Math.round(dv(y)) && Math.sign(dv(y)) === Math.sign(dv(w)); }).length; A.push([run >= 3 ? 'b' : 'w', `${l.name}: deviasi terbesar ${esc(w.desc || w.mat)} ${sg(dv(w), 1)}${run >= 3 ? `, searah di ${run} dari 5 closing terakhir. Cek transaksi yang belum diposting.` : '.'}`]); } else A.push(['g', `${l.name}: semua material sesuai pada closing terakhir.`]); });
+  pg.innerHTML = perBar(P, tabs('oS', LOCS.map(l => [l.code, l.name]), LC)) + `<div class="kpis">${[
+    { c: 'teal', i: 'target', l: 'Akurasi stok terkini', v: pc(lastAll) === null ? null : Math.max(0, 100 - pc(lastAll)), dec: 1, u: '%', f: `Target ≥ ${TARGET.akurasiOli}%, 4 lokasi` },
+    { c: 'navy', i: 'calendar-check', l: 'Closing dipilih', v: cur ? rows.length : null, u: 'material', f: cur ? `${fmtD(cur.date)} shift ${cur.shift}` : 'Belum ada closing' },
+    { c: rows.some(r => Math.round(dv(r))) ? 'red' : 'green', i: 'alert-triangle', l: 'Material deviasi', v: cur ? rows.filter(r => Math.round(dv(r))).length : null, u: 'item', f: (LOCS.find(l => l.code === LC) || {}).name },
+    { c: 'amber', i: 'folder-open', l: 'GR & transfer OPEN', v: gr.filter(r => r.status === 'OPEN').length, u: 'dokumen', f: P.title }].map(kpi).join('')}</div>
+  <div class="grid g21">${panel({ i: 'trending-up', t: 'Tren deviasi stok', s: `Deviasi absolut terhadap stok SAP, ${P.unit}`, body: '<div class="cb"><canvas id="cOd"></canvas></div>' })}${analisa(A, .25)}</div>
+  ${panel({ i: 'warehouse', t: 'Closing stok per shift', s: (LOCS.find(l => l.code === LC) || {}).name, d: .3, style: 'margin-bottom:14px', act: mine.length ? `<select class="sel" id="clS" aria-label="Pilih closing">${mine.slice(0, 60).map(c => `<option value="${c.k}" ${c === cur ? 'selected' : ''}>${fmtD(c.date)} shift ${c.shift}</option>`).join('')}</select>` : '', body: tbl([{ h: 'Material', f: r => esc(r.mat) }, { h: 'Deskripsi', w: 1, f: r => esc(r.desc) }, { h: 'Awal', n: 1, f: r => fmtN(r.awal) }, { h: 'GR', n: 1, f: r => fmtN(r.gr) }, { h: 'Transfer', n: 1, f: r => fmtN(r.tf) }, { h: 'Keluar', n: 1, f: r => fmtN(r.out) }, { h: 'SAP', n: 1, f: r => fmtN(r.sap) }, { h: 'Aktual', n: 1, f: r => `<b>${fmtN(r.akt)}</b>` }, { h: 'Deviasi', n: 1, f: r => dev(dv(r), 1) }], rows, 'Belum ada stok aktual yang diisi') })}
+  ${panel({ i: 'arrow-left-right', t: 'GR & transfer oli', s: 'Status OPEN di atas', d: .35, body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Jenis', f: r => `<span class="bd ${r.remark === 'GR' ? 'info' : 'warn'}">${esc(r.remark || '-')}</span>` }, { h: 'No dokumen', f: r => esc(r.doc || '-') }, { h: 'Oli', w: 1, f: r => esc(r.oil) }, { h: 'Dari', f: r => esc(r.from) }, { h: 'Ke', f: r => esc(r.to) }, { h: 'Qty', n: 1, f: r => fmtN(r.qty) }, { h: 'Status', f: r => `<span class="bd ${r.status === 'OPEN' ? 'bad' : 'ok'}">${esc(r.status || '-')}</span>` }], gr.slice(0, 200)) })}`;
+  perBind(); $('#oS').onclick = e => { const b = e.target.closest('button'); if (b) { ST.ogStock = b.dataset.v; ST.clK = null; render(); } }; if ($('#clS')) $('#clS').onchange = e => { ST.clK = e.target.value; render(); };
+  chart('cOd', { type: 'line', data: { labels: P.labels, datasets: LOCS.map((l, i) => ({ label: l.name, data: tr[i], borderColor: l.color, backgroundColor: l.color, tension: .3, borderWidth: 2.5, pointRadius: 3, spanGaps: true })) }, options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { title: it => P.full(P.keys[it[0].dataIndex]), label: it => `${it.dataset.label}: ${fmtN(it.raw, 2)}%` } } }, scales: { y: { grid: GRID, border: { display: false }, beginAtZero: true, ticks: { callback: v => fmtN(v, 1) + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 0 } } } } });
+}
+
+/* ===== C4. SAP VS SS6 OGDC ===== */
+function pRekOli(pg) {
+  const P = per(), a = D.oli.filter(P.inP), seen = {}; a.forEach(r => { if (r.trx !== '-') seen[r.trx] = (seen[r.trx] || 0) + 1; });
+  const ty = r => { const s = r.ss6 ?? r.qty, p = Math.abs(r.sap || 0); return seen[r.trx] > 1 ? 'dup' : r.cek === 'DONE' ? 'ok' : !p ? 'nosap' : Math.abs(s - p) > .05 ? 'qty' : r.cek === 'CEK' ? 'cek' : 'ok'; };
+  const N = { nosap: ['warn', 'Belum di SAP'], qty: ['bad', 'Qty beda'], dup: ['bad', 'ID dobel'], cek: ['warn', 'Perlu dicek'] }, x = a.map(r => ({ ...r, st: ty(r) })), n = s => x.filter(r => r.st === s).length, f = ST.roF || 'ALL', G = P.group(x);
+  const list = x.filter(r => r.st !== 'ok' && (f === 'ALL' || r.st === f)).sort((p, q) => q.date - p.date), wo = x.filter(r => r.st !== 'ok' && !r.wo).length, ach = x.length ? n('ok') / x.length * 100 : null;
+  pg.innerHTML = perBar(P) + `<div class="kpis">${[
+    { c: ach === null || ach >= 99 ? 'green' : 'red', i: 'git-compare', l: 'Ketercapaian input', v: ach, dec: 1, u: '%', f: `${fmtN(n('ok'))} dari ${fmtN(x.length)} transaksi` },
+    { c: n('nosap') ? 'amber' : 'green', i: 'clock', l: 'Belum di SAP', v: n('nosap'), u: 'trx', f: 'Qty SAP masih 0' },
+    { c: n('qty') ? 'red' : 'green', i: 'alert-triangle', l: 'Qty beda', v: n('qty'), u: 'trx', f: 'SS6 tidak sama dengan SAP' },
+    { c: n('dup') ? 'red' : 'green', i: 'copy', l: 'ID dobel', v: n('dup'), u: 'baris', f: 'Transaction ID berulang' },
+    { c: wo ? 'red' : 'green', i: 'file-x', l: 'WO kosong', v: wo, u: 'trx', f: 'Dari yang belum cocok' }].map(kpi).join('')}</div>
+  ${panel({ i: 'trending-up', t: 'Tren ketercapaian input', s: `Transaksi oli yang sudah cocok, ${P.unit}`, style: 'margin-bottom:14px', body: '<div class="cb"><canvas id="cRo"></canvas></div>' })}
+  ${panel({ i: 'list-checks', t: 'Yang perlu diperbaiki', s: `${fmtN(list.length)} transaksi, maksimal 300 ditampilkan`, d: .25, act: tabs('roT', [['ALL', 'Semua'], ['nosap', 'Belum di SAP'], ['qty', 'Qty beda'], ['dup', 'ID dobel']], f), body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Transaction ID', f: r => esc(r.trx) }, { h: 'Unit', f: r => `<b>${esc(r.unit)}</b>` }, { h: 'Lokasi', f: r => esc(r.loc) }, { h: 'Oli', w: 1, f: r => esc(r.oil) }, { h: 'SS6', n: 1, f: r => fmtN(r.ss6 ?? r.qty, 1) }, { h: 'SAP', n: 1, f: r => fmtN(Math.abs(r.sap || 0), 1) }, { h: 'WO', f: r => r.wo ? esc(r.wo) : '<span class="bd bad">Kosong</span>' }, { h: 'Temuan', f: r => `<span class="bd ${N[r.st][0]}">${N[r.st][1]}</span>` }], list.slice(0, 300), 'Tidak ada temuan di periode ini') })}`;
+  perBind(); onTab('roT', 'roF'); achChart('cRo', P, G.map(g => g.length ? g.filter(r => r.st === 'ok').length / g.length * 100 : null), G.map(g => `${g.filter(r => r.st === 'ok').length} dari ${g.length} cocok`));
 }
 
 /* ===== PAGE: CLEANLINESS & FILTER ===== */
@@ -1394,17 +1805,15 @@ function pFilter(pg) {
   const filt = TANKS.map(t => latestFilterRow(t.code, lastK));
   const tk = ST.filterTab;
   const rows = D.flt[tk].filter(r => inR(r.date));
-  const reps = TANKS.flatMap(t => D.flt[t.code].filter(r => r.rep).map(r => ({ tank: t.code, ...r.rep })));
   pg.innerHTML = `
     <div class="grid g4" style="margin-bottom:16px">${TANKS.map((t, i) => tankCard(t, filt[i], i)).join('')}</div>
     <div class="grid g21">
       ${panel({ i: 'sparkles', t: 'Tren Cleanliness ' + tk, s: `Garis tebal = after filter · putus-putus = before filter · target ≤ ${TARGET.iso.join('/')}`, act: `<div class="tabs" id="fTabs">${TANKS.map(t => `<button data-v="${t.code}" class="${t.code === tk ? 'on' : ''}">${t.code}</button>`).join('')}</div>`, body: '<div class="cb lg"><canvas id="cIso"></canvas></div>' })}
       ${panel({ i: 'droplets', t: 'Fuel Pass per Shift', s: tk + ' · liter tersaring per shift', body: '<div class="cb lg"><canvas id="cPass"></canvas></div>', d: .25 })}
     </div>
-    ${panel({ i: 'filter', t: 'Cost Filter Rp/Liter per Tangki', s: `Garis merah putus-putus = target ${TARGET.costFilter} Rp/L`, body: '<div class="cb"><canvas id="cRpl"></canvas></div>', d: .3, style: 'margin-bottom:16px' })}
     <div class="grid g11">
       ${panel({ i: 'flask-conical', t: 'Cleanliness FT Supplier', s: 'Hasil cek solar dari FT supplier', d: .35, body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Shift', f: r => esc(r.shift) }, { h: 'FT', f: r => esc(r.ft) }, { h: '4 µ', n: 1, f: r => isoTd(r.c[0], 0) }, { h: '6 µ', n: 1, f: r => isoTd(r.c[1], 1) }, { h: '14 µ', n: 1, f: r => isoTd(r.c[2], 2) }, { h: 'Water Sat.', n: 1, f: r => fmtN(r.wsat, 1) }, { h: 'Status', f: r => isoBadge(r.c) }], D.supp.slice().sort((a, b) => b.date - a.date)) })}
-      ${panel({ i: 'replace', t: 'Riwayat Penggantian Filter', s: 'Kolom Replacement di sheet filter', d: .4, body: tbl([{ h: 'Tangki', f: r => `<b>${esc(r.tank)}</b>` }, { h: 'Instalasi', f: r => fmtD(r.inst) }, { h: 'Ganti', f: r => fmtD(r.repl) }, { h: 'Umur (hr)', n: 1, f: r => fmtN(r.days) }, { h: 'Rp/L', n: 1, f: r => fmtN(r.price, 1) }, { h: 'Catatan', w: 1, f: r => esc(r.remark) }], reps, 'Belum ada riwayat penggantian') })}
+      ${isoBulanan()}
     </div>
     ${panel({ i: 'list', t: 'Log Filter ' + tk, s: 'Per shift, terbaru di atas', d: .45, body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Shift', f: r => r.shift }, { h: 'Fuel Pass', n: 1, f: r => fmtN(r.pass) }, { h: 'Per Shift', n: 1, f: r => fmtN(r.passShift) }, { h: 'Umur (hr)', n: 1, f: r => fmtN(r.life) }, { h: 'Rp/L', n: 1, f: r => `<b>${fmtN(r.rpl)}</b>` }, { h: 'Before 4/6/14', f: r => r.bf.map(v => fmtN(v)).join(' / ') }, { h: 'After 4/6/14', f: r => r.af.map((v, i) => isoTd(v, i)).join(' / ') }, { h: 'Status', f: r => isoBadge(r.af) }], rows.slice().sort((a, b) => (dkey(b.date) + b.shift).localeCompare(dkey(a.date) + a.shift)).slice(0, 120)) })}`;
   $('#fTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.filterTab = b.dataset.v; render(); };
@@ -1415,7 +1824,6 @@ function pFilter(pg) {
     ...[0, 1, 2].map(i => ({ label: `Before ${['4', '6', '14'][i]}µ`, data: rows.map(r => r.bf[i]), borderColor: cl[i] + '88', borderDash: [5, 4], tension: .3, pointRadius: 0, borderWidth: 1.4, spanGaps: true }))] },
     options: { scales: { y: { grid: GRID }, x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } } }, plugins: { legend: { position: 'bottom' } } } });
   chart('cPass', { type: 'bar', data: { labels: lab, datasets: [{ data: rows.map(r => r.passShift), backgroundColor: (TANKS.find(t => t.code === tk) || {}).color, borderRadius: 4 }] }, options: { plugins: { legend: { display: false } }, scales: { y: { grid: GRID, beginAtZero: true }, x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } } } });
-  rplChart('cRpl', days);
 }
 function isoTd(v, i) { if (v === null || v === undefined) return '<span class="zero">-</span>'; return `<span class="${v > TARGET.iso[i] ? 'neg' : 'pos'}">${fmtN(v, 1)}</span>`; }
 
@@ -1449,33 +1857,6 @@ function pRefuel(pg) {
   hbar('cUnit', groupSum(f, r => r.unit, r => r.vol, 10), '#0b3b5c', 'L');
 }
 
-/* ===== PAGE: PENERIMAAN ===== */
-function pTerima(pg) {
-  const rc = D.recv.filter(r => inR(r.date)).sort((a, b) => a.date - b.date);
-  const doT = sum(rc, r => r.doQty), fmT = sum(rc, r => r.fm);
-  const durs = rc.map(r => { const m = String(r.dur || '').match(/(\d{1,2}):(\d{2})/) || String(r.dur || '').match(/T(\d{2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; });
-  const ontime = rc.filter(r => /on ?time/i.test(r.ontime)).length;
-  pg.innerHTML = `
-    <div class="kpis">${[
-      { c: 'navy', i: 'file-text', l: 'Jumlah DO', v: rc.length, u: 'DO', f: `${uniq(rc.map(r => r.po)).filter(Boolean).length} PO` },
-      { c: 'sky', i: 'package', l: 'Total Qty DO', v: doT, u: 'L', f: 'Sesuai dokumen vendor' },
-      { c: 'teal', i: 'gauge', l: 'Hasil Flowmeter', v: fmT, u: 'L', f: `Selisih ${fmtN(fmT - doT)} L` },
-      { c: doT && fmT / doT * 100 >= TARGET.akurasiTerima ? 'green' : 'red', i: 'target', l: 'Akurasi Penerimaan', v: doT ? fmT / doT * 100 : null, dec: 2, u: '%', f: `Target ≥ ${TARGET.akurasiTerima}%` },
-      { c: 'amber', i: 'timer', l: 'Rata-rata Bongkar', v: avg(durs), u: 'menit', f: `${ontime}/${rc.length} ontime` },
-    ].map(kpi).join('')}</div>
-    ${panel({ i: 'bar-chart-3', t: 'DO vs Flowmeter per Penerimaan', s: 'Batang = qty, garis = akurasi (%)', body: '<div class="cb"><canvas id="cRecv"></canvas></div>', style: 'margin-bottom:16px' })}
-    ${panel({ i: 'list', t: 'Detail Penerimaan Solar', s: 'Tab Fuel Receiving', d: .3, body: tbl([
-      { h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'BA', f: r => esc(r.ba) }, { h: 'No DO', f: r => esc(r.no) }, { h: 'Nopol', f: r => esc(r.nopol) }, { h: 'Storage', f: r => `<span class="bd info">${esc(r.storage)}</span>` },
-      { h: 'Bongkar', f: r => hhmm(r.start) + ' – ' + hhmm(r.end) }, { h: 'Durasi', f: r => hhmm(r.dur) }, { h: 'Kedatangan', f: r => `<span class="bd ${/on ?time/i.test(r.ontime) ? 'ok' : 'warn'}">${esc(r.ontime || '-')}</span>` },
-      { h: 'DO (L)', n: 1, f: r => fmtN(r.doQty) }, { h: 'Flowmeter (L)', n: 1, f: r => `<b>${fmtN(r.fm)}</b>` }, { h: 'Selisih', n: 1, f: r => dev(r.selisih, 0) }, { h: '%', n: 1, f: r => r.doQty ? fmtN(r.fm / r.doQty * 100, 2) + '%' : '-' }],
-      rc.slice().reverse()) })}`;
-  chart('cRecv', { data: { labels: rc.map(r => fmtDs(r.date) + ' · ' + r.ba), datasets: [
-    { type: 'bar', label: 'DO', data: rc.map(r => r.doQty), backgroundColor: '#cfe0ec', borderRadius: 5, yAxisID: 'y', maxBarThickness: 28 },
-    { type: 'bar', label: 'Flowmeter', data: rc.map(r => r.fm), backgroundColor: '#0e9f8e', borderRadius: 5, yAxisID: 'y', maxBarThickness: 28 },
-    { type: 'line', label: 'Akurasi %', data: rc.map(r => r.doQty ? r.fm / r.doQty * 100 : null), borderColor: '#f59e0b', backgroundColor: '#f59e0b', yAxisID: 'y2', tension: .3, pointRadius: 3 }] },
-    options: { scales: { y: { grid: GRID, beginAtZero: true }, y2: { position: 'right', grid: { display: false }, suggestedMin: 99, suggestedMax: 100.2 }, x: { grid: { display: false }, ticks: { maxTicksLimit: 14 } } }, plugins: { legend: { position: 'bottom' } } } });
-}
-
 /* ===== PAGE: OGDC ===== */
 function latestStock(list) {
   const today = dkey(new Date());
@@ -1492,10 +1873,6 @@ function pOgdc(pg) {
   const cek = rows.filter(r => r.cek === 'CEK');
   let devAbs = 0, sapTot = 0;
   (ST.ogLoc === 'ALL' ? LOCS.map(l => l.code) : [ST.ogLoc]).forEach(c => latestStock(D.stock[c] || []).rows.forEach(r => { if (r.akt !== null) { devAbs += Math.abs(r.dev || 0); sapTot += Math.abs(r.sap || 0); } }));
-  const snap = latestStock(D.stock[ST.ogStock] || []);
-  const srows = snap.rows.slice().sort((a, b) => Math.abs(b.dev || 0) - Math.abs(a.dev || 0));
-  let gr = D.gr.filter(r => inR(r.date)); if (ST.ogLoc !== 'ALL') gr = gr.filter(r => [LOC_ALIAS[r.from.toUpperCase()], LOC_ALIAS[r.to.toUpperCase()]].includes(ST.ogLoc));
-  gr.sort((a, b) => (a.status === 'OPEN' ? 0 : 1) - (b.status === 'OPEN' ? 0 : 1) || b.date - a.date);
   const days = daysInRange();
   pg.innerHTML = `
     <div class="card panel rv" style="margin-bottom:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="color:var(--muted);font-size:12.5px">Lokasi:</b>
@@ -1515,17 +1892,8 @@ function pOgdc(pg) {
       ${panel({ i: 'droplet', t: 'Top Jenis Oli / Grease', s: '8 material terbesar', body: '<div class="cb"><canvas id="oOil"></canvas></div>', d: .3 })}
       ${panel({ i: 'truck', t: 'Top 10 Unit', s: 'Pemakaian terbesar', body: '<div class="cb"><canvas id="oUnit"></canvas></div>', d: .35 })}
     </div>
-    ${panel({ i: 'warehouse', t: 'Stok Terkini per Lokasi', s: 'Snapshot terakhir yang stok aktualnya sudah diisi', d: .4, style: 'margin-bottom:16px',
-      act: `<div class="tabs" id="oStock">${LOCS.map(l => `<button data-v="${l.code}" class="${l.code === ST.ogStock ? 'on' : ''}">${l.name}</button>`).join('')}</div>`,
-      body: `<div class="snap">${snap.date ? `<span>Tanggal: <b>${fmtD(snap.date)}</b></span><span>Shift: <b>${snap.shift}</b></span><span>Material: <b>${srows.length}</b></span><span>Ada deviasi: <b style="color:${srows.filter(r => r.akt !== null && Math.round(r.dev || 0)).length ? 'var(--red)' : 'var(--green)'}">${srows.filter(r => r.akt !== null && Math.round(r.dev || 0)).length}</b></span>` : 'Belum ada data stok'}</div>` +
-        tbl([{ h: 'Material', f: r => esc(r.mat) }, { h: 'Deskripsi', w: 1, f: r => esc(r.desc) }, { h: 'Stok Awal', n: 1, f: r => fmtN(r.awal) }, { h: 'GR', n: 1, f: r => fmtN(r.gr) }, { h: 'Transfer', n: 1, f: r => fmtN(r.tf) }, { h: 'Out GI', n: 1, f: r => fmtN(r.out) }, { h: 'Stok SAP', n: 1, f: r => `<b>${fmtN(r.sap)}</b>` }, { h: 'Aktual', n: 1, f: r => `<b>${fmtN(r.akt)}</b>` }, { h: 'Deviasi', n: 1, f: r => r.akt === null ? '-' : dev(r.dev) },
-          { h: 'Status', f: r => { const p = r.sap ? Math.abs((r.dev || 0) / r.sap * 100) : 0; return r.akt === null ? '<span class="bd info">Belum input</span>' : !Math.round(r.dev || 0) ? '<span class="bd ok">Sesuai</span>' : p <= 5 ? '<span class="bd warn">Deviasi kecil</span>' : '<span class="bd bad">Deviasi</span>'; } }], srows) })}
-    <div class="grid g11">
-      ${panel({ i: 'alert-triangle', t: 'Transaksi Perlu Dicek', s: 'Status CEK — SS6 belum cocok dengan SAP', d: .45, body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Transaction ID', f: r => esc(r.trx) }, { h: 'Unit', f: r => `<b>${esc(r.unit)}</b>` }, { h: 'Lokasi', f: r => esc(r.loc) }, { h: 'Oli', w: 1, f: r => esc(r.oil) }, { h: 'Qty', n: 1, f: r => fmtN(r.qty, 1) + ' ' + esc(r.uom) }, { h: 'Dev', n: 1, f: r => dev(r.dev) }], cek.sort((a, b) => b.date - a.date), 'Tidak ada transaksi CEK 🎉') })}
-      ${panel({ i: 'arrow-left-right', t: 'GR & Transfer Oli', s: 'Status OPEN di atas', d: .5, body: tbl([{ h: 'Tanggal', f: r => fmtD(r.date) }, { h: 'Jenis', f: r => `<span class="bd ${r.remark === 'GR' ? 'info' : 'warn'}">${esc(r.remark || '-')}</span>` }, { h: 'Oli', w: 1, f: r => esc(r.oil) }, { h: 'Dari', f: r => esc(r.from) }, { h: 'Ke', f: r => esc(r.to) }, { h: 'Qty', n: 1, f: r => fmtN(r.qty) }, { h: 'Status', f: r => `<span class="bd ${r.status === 'OPEN' ? 'bad' : 'ok'}">${esc(r.status || '-')}</span>` }], gr.slice(0, 60)) })}
-    </div>`;
+`;
   $('#oLoc').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.ogLoc = b.dataset.v; if (ST.ogLoc !== 'ALL') ST.ogStock = ST.ogLoc; render(); };
-  $('#oStock').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.ogStock = b.dataset.v; render(); };
   const locs = ST.ogLoc === 'ALL' ? LOCS : LOCS.filter(l => l.code === ST.ogLoc);
   stackBar('oDaily', days.map(lbl), locs.map(l => ({ label: l.name, color: l.color, data: days.map(k => sum(rows.filter(r => r.loc === l.code && dkey(r.date) === k), r => r.qty)) })));
   donut('oComp', groupSum(rows, r => r.comp, r => r.qty, 8));

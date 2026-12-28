@@ -833,6 +833,38 @@ img,svg,canvas{max-width:100%}
 @media(max-width:1000px){.m10{grid-template-columns:1fr}.m10-side{position:static;max-height:none}.m10-map #map{height:60vh;min-height:380px}.m10-feed{max-height:420px}
   .m9-pip{position:static;width:auto;margin-top:12px}.m9-pip.big{width:auto}.m9-grid{padding-bottom:0}.m9-pip #map{height:320px}}
 @media(max-width:800px){.m8-kb{grid-template-columns:1fr}.m8-top{justify-content:center}.m9-big .n{font-size:40px}.play-old{width:100%;margin:4px 0 0}}
+
+/* ===== Tema warna ===== */
+:root{--hg:linear-gradient(115deg,#0a3a5a 0%,#0c5478 40%,#0d7fa3 72%,#1aa6b4 100%);--hglow:rgba(125,232,214,.55);--nav-on:linear-gradient(120deg,#0b3b5c,#0d5674 55%,#0e8a83)}
+body[data-theme="aqua"]{--navy:#0e4f6b;--navy-2:#0f6d8e;--teal:#0891b2;--teal-soft:#e0f6fb;--sky:#06b6d4;--hg:linear-gradient(115deg,#0e7490 0%,#0891b2 40%,#06b6d4 75%,#22d3ee 100%);--hglow:rgba(165,243,252,.6);--nav-on:linear-gradient(120deg,#0e7490,#0891b2 60%,#06b6d4)}
+body[data-theme="emerald"]{--navy:#064e3b;--navy-2:#065f46;--teal:#059669;--teal-soft:#dcfce9;--sky:#10b981;--hg:linear-gradient(115deg,#065f46 0%,#047857 38%,#059669 70%,#34d399 100%);--hglow:rgba(167,243,208,.6);--nav-on:linear-gradient(120deg,#065f46,#047857 55%,#10b981)}
+body[data-theme="royal"]{--navy:#1e3a8a;--navy-2:#1d4ed8;--teal:#2563eb;--teal-soft:#e3ecff;--sky:#3b82f6;--hg:linear-gradient(115deg,#1e3a8a 0%,#1d4ed8 40%,#2563eb 70%,#38bdf8 100%);--hglow:rgba(186,230,253,.55);--nav-on:linear-gradient(120deg,#1e3a8a,#1d4ed8 55%,#3b82f6)}
+body[data-theme="sunset"]{--navy:#7c2d12;--navy-2:#9a3412;--teal:#ea580c;--teal-soft:#ffedd5;--sky:#f59e0b;--hg:linear-gradient(115deg,#9a3412 0%,#c2410c 38%,#ea580c 68%,#f59e0b 100%);--hglow:rgba(254,215,170,.6);--nav-on:linear-gradient(120deg,#9a3412,#c2410c 55%,#f97316)}
+body[data-theme="slate"]{--navy:#1e293b;--navy-2:#334155;--teal:#0d9488;--teal-soft:#e0f2f1;--sky:#14b8a6;--hg:linear-gradient(115deg,#1e293b 0%,#334155 45%,#475569 75%,#0d9488 100%);--hglow:rgba(153,246,228,.4);--nav-on:linear-gradient(120deg,#1e293b,#334155 55%,#0d9488)}
+.hero2{background:radial-gradient(90% 160% at 100% 0%,var(--hglow) 0%,rgba(255,255,255,.08) 38%,transparent 62%),var(--hg);transition:background .4s}
+.nl.on{background:var(--nav-on)}
+.quick button.on,.ew-go{background:var(--nav-on)}
+.cd{background:var(--nav-on)}
+.m9-pip .m9-ph{background:var(--nav-on)}
+body[data-theme="sunset"] .h2-cta{background:linear-gradient(135deg,#0b3b5c,#11507a);box-shadow:0 8px 18px rgba(11,59,92,.35)}
+body[data-theme="sunset"] .h2-greet{color:#fff7ed}
+.thm{position:relative}
+.thm-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:900;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(10,40,60,.3);padding:12px;display:none;width:270px;color:var(--text)}
+.thm-pop.open{display:block;animation:ewin .25s}
+.thm-pop b{display:block;font-size:12.5px;margin:0 0 8px}
+.thm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.thm-o{border:2px solid var(--line);border-radius:12px;padding:6px;background:#fff;cursor:pointer;text-align:left;font:700 12px 'Plus Jakarta Sans',sans-serif;color:var(--text);display:flex;flex-direction:column;gap:5px;transition:.15s}
+.thm-o i{display:block;height:26px;border-radius:8px}
+.thm-o.on{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.thm-o:hover{transform:translateY(-1px)}
+/* mini peta layar penuh */
+.m9-pip.big{position:fixed;left:calc(var(--side) + 16px);right:16px;top:16px;bottom:16px;width:auto!important;z-index:950;display:flex;flex-direction:column}
+.m9-pip.big>.card{flex:1;display:flex;flex-direction:column}
+.m9-pip.big .mapwrap{flex:1;display:flex;flex-direction:column}
+.m9-pip.big #map{height:auto!important;flex:1}
+body.pipbig .side{z-index:20}
+body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(10,30,45,.35);z-index:940;backdrop-filter:blur(2px)}
+@media(max-width:1000px){.m9-pip.big{left:8px;right:8px;top:8px;bottom:8px;position:fixed}}
 </style>
 </head>
 <body>
@@ -893,6 +925,7 @@ img,svg,canvas{max-width:100%}
         <div class="h2-r">
           <div class="tvbar"><span id="tvLbl">Mode TV</span><div class="tvprog"><i id="tvProg"></i></div></div>
           <button class="btn h2-btn" id="refreshBtn" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span>Refresh</span></button>
+          <div class="thm"><button class="btn h2-btn" id="thmBtn" title="Ganti tema warna"><i data-lucide="palette"></i><span>Tema</span></button><div class="thm-pop" id="thmPop"></div></div>
           <button class="btn h2-btn" id="tvBtn" title="Mode TV (rotasi halaman otomatis)"><i data-lucide="tv"></i><span>Mode TV</span></button>
           <button class="btn h2-cta" id="h2Input" title="Form fuelman"><i data-lucide="clipboard-pen-line"></i><span>Input Fuelman</span></button>
         </div>
@@ -1625,7 +1658,7 @@ function pPeta(pg) {
   setTimeout(() => pg.querySelectorAll('[data-gg]').forEach(g => g.style.strokeDashoffset = g.dataset.gg), 80);
   if (LAY === '9') { let f9 = 'all'; const ap = () => { const q = ($('#p9q').value || '').toUpperCase(); pg.querySelectorAll('.f9-c').forEach(c => { c.style.display = (!q || c.dataset.q.includes(q)) && (f9 === 'all' || c.classList.contains(f9)) ? '' : 'none'; }); };
     $('#p9q').oninput = ap; $('#p9f').onclick = e => { const b = e.target.closest('button'); if (!b) return; f9 = b.dataset.v; $('#p9f').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); ap(); };
-    $('#p9x').onclick = () => { $('#p9pip').classList.toggle('big'); setTimeout(() => ST.map && ST.map.invalidateSize(), 320); }; }
+    $('#p9x').onclick = () => { const pp = $('#p9pip'); pp.classList.toggle('big'); $('#p9x').innerHTML = `<i data-lucide="${pp.classList.contains('big') ? 'minimize-2' : 'maximize-2'}"></i>`; if (window.lucide) lucide.createIcons(); setTimeout(() => ST.map && ST.map.invalidateSize(), 120); setTimeout(() => ST.map && ST.map.invalidateSize(), 400); }; }
   const drawList = () => {
     const q = ($('#pq').value || '').toUpperCase();
     const arr = (ST.pTab === 'no' ? no : ok).filter(t => !q || t.unit.toUpperCase().includes(q)).sort((a, b) => a.type.localeCompare(b.type) || a.unit.localeCompare(b.unit));
@@ -2787,6 +2820,21 @@ init();
   document.getElementById('h2Input')?.addEventListener('click', () => { if (typeof openPilihan === 'function') openPilihan(); });
   const _render = render;
   render = function(){ const r = _render.apply(this, arguments); Promise.resolve(r).then(() => setTimeout(heroUpdate, 30)); return r; };
+})();
+
+/* ===== Tema warna ===== */
+(function(){
+  const TH = [['slate','Slate Teal','linear-gradient(115deg,#1e293b,#475569,#0d9488)'],['ocean','Ocean Blue','linear-gradient(115deg,#0a3a5a,#0d7fa3,#1aa6b4)'],['aqua','Aqua Fresh','linear-gradient(115deg,#0e7490,#06b6d4,#22d3ee)'],['emerald','Emerald','linear-gradient(115deg,#065f46,#059669,#34d399)'],
+    ['royal','Royal Blue','linear-gradient(115deg,#1e3a8a,#2563eb,#38bdf8)'],['sunset','Sunset','linear-gradient(115deg,#9a3412,#ea580c,#f59e0b)']];
+  const get = () => { try { return localStorage.getItem('fmsTheme') || 'slate'; } catch (e) { return 'slate'; } };
+  const set = t => { document.body.dataset.theme = t; try { localStorage.setItem('fmsTheme', t); } catch (e) {} draw(); setTimeout(() => { try { if (typeof render === 'function' && document.getElementById('page').children.length) render(); } catch (e) {} }, 50); };
+  const pop = document.getElementById('thmPop');
+  const draw = () => { if (!pop) return; const c = get(); pop.innerHTML = '<b>Pilih tema warna</b><div class="thm-g">' + TH.map(t => `<button class="thm-o ${t[0] === c ? 'on' : ''}" data-t="${t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('') + '</div>'; };
+  document.body.dataset.theme = get(); draw();
+  document.getElementById('thmBtn')?.addEventListener('click', e => { e.stopPropagation(); pop.classList.toggle('open'); });
+  pop?.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-t]'); if (b) set(b.dataset.t); });
+  document.addEventListener('click', () => pop?.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const pp = document.getElementById('p9pip'); if (pp && pp.classList.contains('big')) { pp.classList.remove('big'); setTimeout(() => ST.map && ST.map.invalidateSize(), 320); } } });
 })();
 </script>
 </body>

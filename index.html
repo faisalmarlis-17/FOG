@@ -1283,14 +1283,36 @@ function go(p) {
 window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 
 /* ---------- LOAD DATA ---------- */
+const LIVE_HARI = 400;   // transaksi SS6 live yang dimuat dashboard (data di Supabase boleh lebih lama, mis. 2 tahun)
+// tanggal SS6 → Date, apa pun formatnya: 2026-12-28 · 12/28/2026 (form SS6) · 28-12-2026
+function tglSS6(v) {
+  const s = String(v || '').trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return new Date(+m[3], m[1] - 1, +m[2]);
+  if ((m = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/))) return new Date(+m[3], m[2] - 1, +m[1]);
+  const d = new Date(s); return isNaN(d) ? null : d;
+}
 async function fetchAll(table) {
   const out = [];
+  let iso = false;
+  const batas = new Date(Date.now() - LIVE_HARI * 864e5);
+  if (table === 'fuel_ss6_live') {
+    // cek 1 baris dulu: filter di server hanya dipakai kalau kolom date berformat YYYY-MM-DD
+    try {
+      const c = await sb.from(table).select('date').limit(1);
+      iso = !c.error && c.data && c.data[0] && /^\d{4}-\d{2}-\d{2}/.test(String(c.data[0].date));
+    } catch (e) { iso = false; }
+  }
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await sb.from(table).select('*').order(table === 'fuel_ss6_live' ? 'transaction_id' : 'row_id').range(from, from + 999);
+    let q = sb.from(table).select('*');
+    if (iso && q.gte) q = q.gte('date', batas.toISOString().slice(0, 10));
+    const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
     out.push(...data);
     if (data.length < 1000) break;
   }
+  // format lain: saring di browser (tetap hanya 400 hari terakhir yang dipakai)
+  if (table === 'fuel_ss6_live' && !iso) return out.filter(r => { const d = tglSS6(r.date); return !d || d >= batas; });
   return out;
 }
 async function loadData(silent) {
@@ -1316,7 +1338,7 @@ function normalize() {
 
   D.fuel = (R.fuel_ss6 || []).map(r => ({ date: parseD(r.date), shift: r.shift, unit: r.unit || '-', vol: toNum(r.vol) || 0, hm: toNum(r.hm_km), tank: tankOfSS6(r.ft), ft: r.ft, loc: r.location || '-', by: r.fm || r.input_by || '', time: r.time, trx: r.transaction_id })).filter(r => r.date);
   // gabung transaksi SS6 langsung (laptop) — yang belum ada di spreadsheet ditambahkan, yang sama diperbarui
-  const live = (R.fuel_ss6_live || []).map(r => ({ date: parseD(r.date), shift: r.shift, unit: r.unit || '-', vol: toNum(r.vol) || 0, hm: toNum(r.hm_km), tank: tankOfSS6(r.ft), ft: r.ft, loc: r.location || '-', by: r.fm || r.input_by || '', time: r.time, trx: r.transaction_id, live: true })).filter(r => r.date);
+  const live = (R.fuel_ss6_live || []).map(r => ({ date: parseD(r.date) || tglSS6(r.date), shift: r.shift, unit: r.unit || '-', vol: toNum(r.vol) || 0, hm: toNum(r.hm_km), tank: tankOfSS6(r.ft), ft: r.ft, loc: r.location || '-', by: r.fm || r.input_by || '', time: r.time, trx: r.transaction_id, live: true })).filter(r => r.date);
   if (live.length) { const ids = new Set(live.map(r => r.trx)); D.fuel = D.fuel.filter(r => !r.trx || !ids.has(r.trx)).concat(live); }
   D.sap = (R.fuel_sap || []).map(r => ({ date: parseD(r.posting_date), sloc: r.storage_location || '-', mvt: String(r.movement_type || ''), qty: -(toNum(r.qty_in_un_of_entry) || 0), amt: -(toNum(r.amount_in_lc) || 0), cc: r.cost_center || '', order: r.order || '', unit: r.no_unit || r.order || r.document_header_text || '-', text: r.movement_type_text || '' })).filter(r => r.date);
   D.recv = (R.fuel_receiving || []).map(r => ({ date: parseD(r.tanggal), jenis: r.jenis_solar || '', ba: r.berita_acara || '', no: r.no_do || '', nopol: r.no_polisi || '', start: r.start_bongkar, end: r.selesai_bongkar, dur: r.durasi_bongkar, ontime: String(r.ketepatan_waktu_kedatangan || ''), storage: r.storage_in || '', po: r.no_po || '', doQty: toNum(r.do_qty), fm: toNum(r.hasil_flowmeter), selisih: toNum(r.selisih), sond: toNum(r.total) })).filter(r => r.date && !/^TF\b/i.test(r.no) && r.doQty);

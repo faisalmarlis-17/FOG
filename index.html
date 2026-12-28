@@ -865,7 +865,36 @@ body[data-theme="sunset"] .h2-greet{color:#fff7ed}
 body.pipbig .side{z-index:20}
 body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(10,30,45,.35);z-index:940;backdrop-filter:blur(2px)}
 @media(max-width:1000px){.m9-pip.big{left:8px;right:8px;top:8px;bottom:8px;position:fixed}}
-</style>
+
+/* ===== Area site ===== */
+.ar-lbl{background:rgba(255,255,255,.92);border:0;border-radius:99px;padding:3px 10px;font:800 11.5px 'Plus Jakarta Sans',sans-serif;color:#0f2a3c;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.ar-lbl::before{display:none}
+.ar-pit{border-left:4px solid #f59e0b}.ar-rom{border-left:4px solid #b45309}.ar-disposal{border-left:4px solid #64748b}.ar-workshop{border-left:4px solid #0ea5e9}.ar-office{border-left:4px solid #16a34a}
+.ar-legend{background:rgba(255,255,255,.94);border-radius:10px;padding:6px 10px;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;gap:3px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ar-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ar-del{margin-top:8px;width:100%;border:0;border-radius:8px;padding:6px;background:var(--red-soft);color:var(--red);font-weight:700;cursor:pointer}
+.ar-bar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:800;background:#fff;border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font:600 12px 'Plus Jakarta Sans',sans-serif;flex-wrap:wrap;max-width:calc(100% - 120px)}
+.ar-bar .n{background:var(--teal-soft);color:var(--teal);border-radius:99px;padding:2px 9px;font-weight:800}.ar-bar .t{color:var(--muted)}
+.ar-bar button{border:0;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;background:var(--bg)}.ar-bar .ok{background:var(--teal);color:#fff}.ar-bar .x{background:var(--red-soft);color:var(--red)}
+.leaflet-bar a.on{background:var(--teal)!important;color:#fff!important}
+.ar-dlg{position:fixed;inset:0;z-index:2000;background:rgba(10,30,45,.45);display:grid;place-items:center;padding:16px;animation:ewin .2s}
+.ar-box{background:#fff;border-radius:20px;padding:20px;width:min(460px,100%);box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
+.ar-box h3{margin:0;display:flex;gap:8px;align-items:center}.ar-box h3 svg{color:var(--teal)}.ar-box p{margin:0 0 4px;color:var(--muted);font-size:13px}
+.ar-box>label{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.ar-kat{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ar-k input{display:none}.ar-k span{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:11px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:13px}
+.ar-k span svg{width:16px;height:16px;color:var(--ac)}.ar-k input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.ar-box #arNm{width:100%;padding:10px 12px}
+.ar-act{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.f9-ar{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,#fff)}
+.f9-ar svg{width:11px;height:11px}.f9-ar.out{--ac:#94a3b8}
+.m9-area{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-2px 0 12px}
+.m9-area .lb{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.m9-area .lb svg{width:15px;height:15px}
+.m9-area .hint{font-size:12.5px;color:var(--muted)}
+.m9-area button{--ac:var(--navy);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:var(--text);cursor:pointer;transition:.15s}
+.m9-area button svg{width:14px;height:14px;color:var(--ac)}.m9-area button b{font-weight:800;color:var(--ac)}.m9-area button em{font-style:normal;font-size:11px;color:var(--red);background:var(--red-soft);border-radius:99px;padding:1px 7px}
+.m9-area button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ac) 50%,transparent)}
+.wa-b{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#22c55e;border-radius:5px;padding:1px 5px;vertical-align:1px}</style>
 </head>
 <body>
 
@@ -1036,6 +1065,9 @@ const SOURCES = [
   ['form_terima', 'Form dashboard', 'Penerimaan', 'Input penerimaan solar & BA'],
   ['ba_dokumen', 'Form dashboard', 'Upload BA', 'File BA bertanda tangan'],
   ['spip_alat', 'Input Supabase', 'SPIP', 'Alat tim fuel, sertifikat & masa kalibrasi'],
+  ['refuel_wa', 'Foto WA (Fonnte + AI)', 'Rekap pengeluaran', 'Pengisian unit dari screenshot rekap yang dikirim ke grup WA'],
+  ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
+  ['area_site', 'Input dashboard', 'Area site', 'Batas area Pit, ROM, Disposal, Workshop, Office (digambar di Maps)'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
   ['filter_ft52524', 'Cost Filter & Cleanliness 2027', 'FT52524', 'Log filter & cleanliness'],
   ['filter_skid01', 'Cost Filter & Cleanliness 2027', 'SKID 01', 'Log filter & cleanliness'],
@@ -1382,20 +1414,23 @@ function currentShift() {
 function slaData(dateK, shift) {
   const done = new Map();
   D.fuel.filter(r => dkey(r.date) === dateK && +r.shift === shift).forEach(r => {
-    const k = normUnit(r.unit); const p = done.get(k) || { vol: 0, n: 0, last: null, tank: r.tank, by: r.by };
+    const k = normUnit(r.unit); const p = done.get(k) || { vol: 0, n: 0, last: null, tank: r.tank, by: r.by, wa: false }; if (r.src === 'WA') p.wa = true;
     p.vol += r.vol; p.n++; if (!p.last || tkey(r.time) > tkey(p.last)) { p.last = r.time; p.tank = r.tank; p.by = r.by; } done.set(k, p);
   });
   let targets, src;
   const from = dkey(new Date(fromKey(dateK).getTime() - 6 * 864e5));
   const ss6 = uniq(D.fuel.filter(r => { const k = dkey(r.date); return k >= from && k <= dateK; }).map(r => r.unit)).map(u => ({ unit: u, key: normUnit(u), jenis: null, lat: null, lng: null }));
+  const mst = (R.unit_master || []).filter(m => m.unit && m.aktif !== false && m.aktif !== 'false').map(m => ({ unit: String(m.unit).toUpperCase(), key: normUnit(m.unit), jenis: m.jenis || null, lat: null, lng: null }));
   if (D.fms.length) {
     src = 'fms'; const staleK = dkey(new Date(fromKey(dateK).getTime() - FMS_STALE_DAYS * 864e5));
     const fms = D.fms.map(f => ({ unit: f.unit, key: normUnit(f.unit), jenis: f.jenis, lat: f.lat, lng: f.lng, status: f.status, upd: f.upd }));
     const pos = new Map(fms.map(f => [f.key, f]));
     // target = unit FMS yang masih beroperasi + unit tanpa GPS yang aktif di SS6 (dozer, tower lamp, dll)
     targets = fms.filter(f => !FMS_SKIP_STATUS.test(f.status || '') && (!f.upd || String(f.upd).slice(0, 10) >= staleK))
-      .concat(ss6.map(u => pos.get(u.key) ? Object.assign({}, pos.get(u.key)) : u));
-  } else { src = 'ss6'; targets = ss6; }
+      .concat(ss6.map(u => pos.get(u.key) ? Object.assign({}, pos.get(u.key)) : u))
+      // + semua unit di daftar master (kecuali yang di OVAlet berstatus breakdown/down)
+      .concat(mst.filter(m => !FMS_SKIP_STATUS.test((pos.get(m.key) || {}).status || '')).map(m => pos.get(m.key) ? Object.assign({}, pos.get(m.key), { jenis: pos.get(m.key).jenis || m.jenis }) : m));
+  } else { src = 'ss6'; targets = ss6.concat(mst); }
   const seen = new Set(); targets = targets.filter(t => !seen.has(t.key) && seen.add(t.key));
   targets.forEach(t => { const ty = typeOf(t.unit, t.jenis); t.type = ty[0]; t.ab = ty[1]; t.col = ty[2]; t.done = done.get(t.key) || null; });
   targets = targets.filter(t => !SLA_EXCLUDE.includes(t.type));
@@ -1412,6 +1447,34 @@ function fmsAge() {
     ? `<span class="bd bad" style="font-size:11.5px">⚠ Posisi unit TIDAK update — terakhir masuk ${jam} (${umur}). Cek laptop / log.txt / Cookie OVAlet</span>`
     : `Posisi dari <b>OVAlet</b> (${fmtN(D.fms.length)} unit) · masuk ${jam} (<b style="color:var(--green)">${umur}</b>)`;
 }
+
+/* ---------- AREA SITE ---------- */
+const AREA_KAT = { PIT: ['Pit (Front)', '#f59e0b', 'pickaxe'], ROM: ['ROM (Stockpile)', '#b45309', 'mountain'], DISPOSAL: ['Disposal', '#64748b', 'trash-2'], WORKSHOP: ['Workshop', '#0ea5e9', 'wrench'], OFFICE: ['Office', '#16a34a', 'building-2'] };
+function areaList() { return (R.area_site || []).map(r => { let g = r.geom; try { if (typeof g === 'string') g = JSON.parse(g); } catch (e) { g = []; } return { id: r.row_id, nm: r.nama || '-', k: AREA_KAT[r.kategori] ? r.kategori : 'PIT', g: Array.isArray(g) ? g : [] }; }).filter(a => a.g.length >= 3); }
+function inPoly(lat, lng, g) { let c = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const yi = g[i][0], xi = g[i][1], yj = g[j][0], xj = g[j][1]; if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) c = !c; } return c; }
+function areaOf(lat, lng, A) { if (lat === null || lng === null) return null; return (A || areaList()).find(a => inPoly(lat, lng, a.g)) || null; }
+
+function areaDialog(pts) {
+  document.getElementById('arDlg')?.remove();
+  const d = document.createElement('div'); d.id = 'arDlg'; d.className = 'ar-dlg';
+  d.innerHTML = `<div class="ar-box"><h3><i data-lucide="map"></i>Simpan area baru</h3><p>${pts.length} titik batas sudah digambar.</p>
+    <label>Kategori</label><div class="ar-kat">${Object.keys(AREA_KAT).map((k, i) => `<label class="ar-k" style="--ac:${AREA_KAT[k][1]}"><input type="radio" name="ark" value="${k}" ${i ? '' : 'checked'}><span><i data-lucide="${AREA_KAT[k][2]}"></i>${AREA_KAT[k][0]}</span></label>`).join('')}</div>
+    <label for="arNm">Nama area</label><input id="arNm" class="sel" placeholder="contoh: Pit Front Blok A, ROM 2, Disposal Utara" maxlength="60">
+    <div class="ar-act"><button class="btn btn-g" data-x>Batal</button><button class="btn btn-p" data-ok><i data-lucide="save"></i>Simpan area</button></div></div>`;
+  document.body.appendChild(d); if (window.lucide) lucide.createIcons();
+  const nm = d.querySelector('#arNm'); setTimeout(() => nm.focus(), 50);
+  d.querySelectorAll('[name=ark]').forEach(r => r.onchange = () => { if (!nm.value || nm.dataset.auto) { nm.value = AREA_KAT[r.value][0].replace(/ \(.*\)/, '') + ' ' + (areaList().filter(a => a.k === r.value).length + 1); nm.dataset.auto = 1; } });
+  d.querySelector('[name=ark]').onchange();
+  nm.oninput = () => delete nm.dataset.auto;
+  d.querySelector('[data-x]').onclick = () => d.remove();
+  d.querySelector('[data-ok]').onclick = async e => {
+    const k = d.querySelector('[name=ark]:checked').value, n = nm.value.trim(); if (!n) return toast('Isi nama area dulu', true);
+    e.currentTarget.disabled = true;
+    const { error } = await sb.from('area_site').insert({ nama: n, kategori: k, geom: pts, dibuat_oleh: (ST.user && ST.user.email) || null });
+    if (error) { e.currentTarget.disabled = false; return toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Tabel area_site belum dibuat. Jalankan SQL area_site di Supabase dulu.' : 'Gagal menyimpan: ' + error.message, true); }
+    d.remove(); R.area_site = await fetchAll('area_site'); toast('Area "' + n + '" tersimpan'); render();
+  };
+}
 function pPeta(pg) {
   if (!ST.pDate) {
     const c = currentShift(); const dates = uniq(D.fuel.map(r => dkey(r.date))).sort();
@@ -1420,6 +1483,7 @@ function pPeta(pg) {
   }
   ST.pType = ST.pType || 'ALL'; ST.pTab = ST.pTab || 'no';
   const { targets, src } = slaData(ST.pDate, ST.pShift);
+  const AR = areaList(); targets.forEach(t => { t.ar = areaOf(t.lat, t.lng, AR); });
   const types = groupSum(targets, t => t.type, () => 1);
   const list = targets.filter(t => ST.pType === 'ALL' || t.type === ST.pType);
   const ok = list.filter(t => t.done), no = list.filter(t => !t.done);
@@ -1503,13 +1567,14 @@ function pPeta(pg) {
       <div class="m8-body"><div class="m8-kb">${col('Belum diisi', 'circle-alert', 'a', colA, 'Ada posisi GPS · klik untuk lihat di peta')}${col('Belum · tanpa GPS', 'satellite', 'b', colB, 'Cari manual di lapangan')}${col('Sudah diisi', 'circle-check', 'c', ok.slice().sort((x, y) => tkey(y.done.last) > tkey(x.done.last) ? 1 : -1), 'Terbaru di atas')}</div><div class="m8-map">${mapH}</div></div>${hidList}</div>`;
   } else if (LAY === '9') {
     const all = list.slice().sort((a, b) => (!!a.done - !!b.done) || a.type.localeCompare(b.type) || a.unit.localeCompare(b.unit));
-    const card = t => `<div class="f9-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}" data-q="${esc(t.unit.toUpperCase())}"><div class="f9-t"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="st">${t.done ? '<i data-lucide="check"></i>Sudah' : '<i data-lucide="clock-3"></i>Belum'}</span></div>
-      <b class="nm">${esc(t.unit)}</b><small class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</small>
-      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${fmtN(t.done.vol)} L</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div></div>`;
+    const card = t => `<div class="f9-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}" data-q="${esc(t.unit.toUpperCase())}" data-ak="${t.ar ? t.ar.k : (t.lat === null ? 'NOGPS' : 'OUT')}"><div class="f9-t"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="st">${t.done ? '<i data-lucide="check"></i>Sudah' : '<i data-lucide="clock-3"></i>Belum'}</span></div>
+      <b class="nm">${esc(t.unit)}</b><small class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</small>${t.ar ? `<span class="f9-ar" style="--ac:${AREA_KAT[t.ar.k][1]}"><i data-lucide="${AREA_KAT[t.ar.k][2]}"></i>${esc(t.ar.nm)}</span>` : (t.lat !== null && AR.length ? '<span class="f9-ar out"><i data-lucide="map-pin-off"></i>Di luar area</span>' : '')}
+      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${fmtN(t.done.vol)} L${t.done.wa ? ' <em class="wa-b">WA</em>' : ''}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div></div>`;
     pg.innerHTML = barTop + `<div class="m9">
       <div class="m9-hero rv"><div class="m9-big"><div class="m2-k">Armada · ${esc(tglH)}</div><div class="n">${ok.length}<small>/${list.length}</small></div><div class="s">unit sudah diisi · <b style="color:${colP(pct)}">${fmtN(pct, 1)}%</b></div><div class="m9-bar"><i style="width:${pct}%"></i><em style="left:${TARGET.sla}%"></em></div></div>
         ${cdH}<div class="m9-ctl">${ctrlH}${typeH}</div></div>
       <div class="m9-tools"><div class="search"><i data-lucide="search"></i><input id="p9q" placeholder="Cari nomor unit…"></div><div class="tabs" id="p9f"><button data-v="all" class="on">Semua · ${list.length}</button><button data-v="no">Belum · ${no.length}</button><button data-v="ok">Sudah · ${ok.length}</button></div></div>
+      <div class="m9-area" id="p9a">${AR.length ? `<span class="lb"><i data-lucide="map"></i>Area</span><button data-v="all" class="on">Semua</button>${Object.keys(AREA_KAT).filter(k => list.some(t => t.ar && t.ar.k === k)).map(k => { const a = list.filter(t => t.ar && t.ar.k === k), n = a.filter(t => !t.done).length; return `<button data-v="${k}" style="--ac:${AREA_KAT[k][1]}"><i data-lucide="${AREA_KAT[k][2]}"></i>${AREA_KAT[k][0]}<b>${a.length - n}/${a.length}</b>${n ? `<em>${n} belum</em>` : ''}</button>`; }).join('')}${list.some(t => t.lat !== null && !t.ar) ? `<button data-v="OUT"><i data-lucide="map-pin-off"></i>Di luar area<b>${list.filter(t => t.lat !== null && !t.ar).length}</b></button>` : ''}` : `<span class="lb"><i data-lucide="map"></i>Area belum dipetakan</span><span class="hint">Buka mini peta, tekan tombol <b>⬡</b> lalu gambar batas Pit, ROM, Disposal, Workshop dan Office.</span>`}</div>
       <div class="m9-grid" id="p9g">${all.map(card).join('') || '<div class="empty">Tidak ada unit</div>'}</div>
       <div class="m9-pip" id="p9pip"><div class="m9-ph"><b><i data-lucide="map"></i>Mini peta</b><button id="p9x" title="Perbesar / perkecil"><i data-lucide="maximize-2"></i></button></div>${mapH}</div>${hidList}</div>`;
   } else if (LAY === '10') {
@@ -1656,7 +1721,8 @@ function pPeta(pg) {
   const pl = $('#pLay'); if (pl) pl.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.pLay = b.dataset.v; try { localStorage.setItem('pLay3', ST.pLay); } catch (x) {} render(); };
   const plo = $('#pLayOld'); if (plo) { plo.onclick = e => e.stopPropagation(); plo.onchange = () => { if (!plo.value) return; ST.pLay = plo.value; try { localStorage.setItem('pLay3', ST.pLay); } catch (x) {} render(); }; }
   setTimeout(() => pg.querySelectorAll('[data-gg]').forEach(g => g.style.strokeDashoffset = g.dataset.gg), 80);
-  if (LAY === '9') { let f9 = 'all'; const ap = () => { const q = ($('#p9q').value || '').toUpperCase(); pg.querySelectorAll('.f9-c').forEach(c => { c.style.display = (!q || c.dataset.q.includes(q)) && (f9 === 'all' || c.classList.contains(f9)) ? '' : 'none'; }); };
+  if (LAY === '9') { let f9 = 'all', a9 = 'all'; const ap = () => { const q = ($('#p9q').value || '').toUpperCase(); pg.querySelectorAll('.f9-c').forEach(c => { c.style.display = (!q || c.dataset.q.includes(q)) && (f9 === 'all' || c.classList.contains(f9)) && (a9 === 'all' || c.dataset.ak === a9) ? '' : 'none'; }); };
+    const pa = $('#p9a'); if (pa) pa.onclick = e => { const b = e.target.closest('button'); if (!b) return; a9 = b.dataset.v; pa.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); ap(); };
     $('#p9q').oninput = ap; $('#p9f').onclick = e => { const b = e.target.closest('button'); if (!b) return; f9 = b.dataset.v; $('#p9f').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); ap(); };
     $('#p9x').onclick = () => { const pp = $('#p9pip'); pp.classList.toggle('big'); $('#p9x').innerHTML = `<i data-lucide="${pp.classList.contains('big') ? 'minimize-2' : 'maximize-2'}"></i>`; if (window.lucide) lucide.createIcons(); setTimeout(() => ST.map && ST.map.invalidateSize(), 120); setTimeout(() => ST.map && ST.map.invalidateSize(), 400); }; }
   const drawList = () => {
@@ -1695,7 +1761,7 @@ function pPeta(pg) {
         <div class="r"><span>Refueling</span><b style="color:${t.done ? 'var(--green)' : 'var(--red)'}">${t.done ? 'Sudah diisi' : 'Belum diisi'}</b></div>
         ${t.done ? `<div class="r"><span>Volume</span><b>${fmtN(t.done.vol)} L (${t.done.n}x)</b></div><div class="r"><span>Jam / tangki</span><b>${hhmm(t.done.last)} · ${esc(t.done.tank)}</b></div><div class="r"><span>Fuelman</span><b>${esc(t.done.by)}</b></div>` : ''}
         ${t.upd ? `<div class="r"><span>Update GPS</span><b>${esc(t.upd)}</b></div>` : ''}</div>`).addTo(map);
-    m.on('click', e => { if (ST.rul && ST.rul.on) { m.closePopup(); ST.rul.add(m.getLatLng(), t.unit); } });
+    m.on('click', e => { if (ST.draw && ST.draw.on) { m.closePopup(); ST.draw.add(m.getLatLng()); return; } if (ST.rul && ST.rul.on) { m.closePopup(); ST.rul.add(m.getLatLng(), t.unit); } });
     mk[t.key] = m;
   });
   ST.prevDone = nowDone;
@@ -1742,8 +1808,35 @@ function pPeta(pg) {
   rc.onAdd = () => { const d = L.DomUtil.create('div', 'leaflet-bar'); d.innerHTML = '<a href="#" title="Ukur jarak" class="rbtn">📏</a>'; rb = d.firstChild;
     L.DomEvent.disableClickPropagation(d); d.onclick = e => { e.preventDefault(); rul.set(!rul.on); }; return d; };
   rc.addTo(map);
-  map.on('click', e => { if (rul.on) rul.add(e.latlng, ''); });
+  map.on('click', e => { if (rul.on && !(ST.draw && ST.draw.on)) rul.add(e.latlng, ''); });
   map.on('contextmenu', () => { if (rul.on) rul.set(false); });
+  // ---- AREA SITE di peta
+  {
+    const canEdit = ((ST.user && ST.user.app_metadata && ST.user.app_metadata.role) || '') !== 'fuelman';
+    if (ST.draw) ST.draw.on = false;
+    const arL = L.layerGroup().addTo(map);
+    AR.forEach(a => { const c = AREA_KAT[a.k], inU = targets.filter(t => t.ar === a), bl = inU.filter(t => !t.done).length;
+      const pg2 = L.polygon(a.g, { color: c[1], weight: 2.5, dashArray: '6 4', fillColor: c[1], fillOpacity: .13 }).addTo(arL);
+      pg2.bindTooltip(`${esc(a.nm)}${inU.length ? ` · ${inU.length - bl}/${inU.length}` : ''}`, { permanent: true, direction: 'center', className: 'ar-lbl ar-' + a.k.toLowerCase() });
+      pg2.bindPopup(`<div class="pp"><h4>${esc(a.nm)}</h4><div class="r"><span>Kategori</span><b>${c[0]}</b></div><div class="r"><span>Unit di area</span><b>${inU.length}</b></div><div class="r"><span>Sudah / belum</span><b><span style="color:var(--green)">${inU.length - bl}</span> / <span style="color:var(--red)">${bl}</span></b></div>${canEdit ? `<button class="ar-del" data-ardel="${a.id}">Hapus area</button>` : ''}</div>`);
+      pg2.on('click', ev => { if (ST.draw && ST.draw.on) { L.DomEvent.stop(ev); setTimeout(() => pg2.closePopup(), 0); ST.draw.add(ev.latlng); } });
+      pg2.on('popupopen', ev => { if (ST.draw && ST.draw.on) return; const b = ev.popup.getElement().querySelector('[data-ardel]'); if (b) b.onclick = async () => { if (!confirm(`Hapus area "${a.nm}"? Tindakan ini tidak bisa dibatalkan.`)) return; const { error } = await sb.from('area_site').delete().eq('row_id', a.id); if (error) return toast('Gagal menghapus: ' + error.message, true); R.area_site = await fetchAll('area_site'); toast('Area dihapus'); render(); }; });
+    });
+    { const lgA = L.control({ position: 'bottomright' }); lgA.onAdd = () => { const d = L.DomUtil.create('div', 'ar-legend'); d.innerHTML = Object.keys(AREA_KAT).map(k => `<span><i style="background:${AREA_KAT[k][1]}"></i>${AREA_KAT[k][0]}</span>`).join(''); return d; }; if (AR.length) lgA.addTo(map); }
+    if (canEdit) {
+      const dr = ST.draw = { on: false, pts: [], lyr: L.layerGroup().addTo(map) };
+      let bar = null;
+      const redraw = () => { dr.lyr.clearLayers(); if (!dr.pts.length) return; L.polyline(dr.pts.concat(dr.pts.length > 2 ? [dr.pts[0]] : []), { color: '#0d9488', weight: 3, dashArray: '5 5' }).addTo(dr.lyr); dr.pts.forEach((p0, i) => L.circleMarker(p0, { radius: i ? 5 : 7, color: '#fff', weight: 2, fillColor: i ? '#0d9488' : '#f59e0b', fillOpacity: 1 }).addTo(dr.lyr).on('click', ev => { if (i === 0 && dr.pts.length > 2) { L.DomEvent.stop(ev); finish(); } })); if (bar) bar.querySelector('.n').textContent = dr.pts.length + ' titik'; };
+      const stop = () => { dr.on = false; dr.pts = []; redraw(); document.getElementById('map').classList.remove('measuring'); if (bar) { bar.remove(); bar = null; } ab && ab.classList.remove('on'); };
+      const finish = () => { if (dr.pts.length < 3) return toast('Minimal 3 titik untuk membuat area', true); const pts = dr.pts.map(p0 => [+p0.lat.toFixed(6), +p0.lng.toFixed(6)]); stop(); areaDialog(pts); };
+      const start = () => { if (ST.rul && ST.rul.on) ST.rul.set(false); dr.on = true; dr.pts = []; document.getElementById('map').classList.add('measuring'); ab.classList.add('on');
+        bar = L.DomUtil.create('div', 'ar-bar', document.getElementById('map')); bar.innerHTML = '<b>Gambar area</b><span class="n">0 titik</span><span class="t">Klik batas area satu per satu, klik titik pertama untuk menutup</span><button class="u">Batal titik</button><button class="ok">Simpan</button><button class="x">Keluar</button>';
+        L.DomEvent.disableClickPropagation(bar); bar.querySelector('.ok').onclick = finish; bar.querySelector('.x').onclick = stop; bar.querySelector('.u').onclick = () => { dr.pts.pop(); redraw(); }; };
+      dr.add = ll => { dr.pts.push(ll); redraw(); };
+      map.on('click', e => { if (dr.on) dr.add(e.latlng); });
+      let ab; const ac = L.control({ position: 'topleft' }); ac.onAdd = () => { const d = L.DomUtil.create('div', 'leaflet-bar'); d.innerHTML = '<a href="#" title="Gambar area (Pit, ROM, Disposal, Workshop, Office)" style="font-size:17px;font-weight:800">⬡</a>'; ab = d.firstChild; L.DomEvent.disableClickPropagation(d); d.onclick = e => { e.preventDefault(); dr.on ? stop() : start(); }; return d; }; ac.addTo(map);
+    }
+  }
   // ---- tambahan per tampilan
   if (LAY === '4' && RT) {
     RT.grp.forEach(g => {
@@ -2759,7 +2852,7 @@ init();
     ['Laporan Fuel', ['fuel_ss6','fuel_sap','fuel_receiving','fuel_transfer','fuel_stock'], 30],
     ['Cost Filter', ['filter_ft52519','filter_ft52524','filter_skid01','filter_skid02','filter_supplier'], 72],
     ['OGDC', ['ogdc_ss6','ogdc_sap','ogdc_gr_tf','ogdc_lt52512','ogdc_lt52505','ogdc_wh05','ogdc_lcar'], 30],
-    ['Form Fuelman', ['form_transfer','form_ganti_filter','form_terima'], 0],
+    ['Form Fuelman', ['form_transfer','form_ganti_filter','form_terima'], 0], ['Foto WA', ['refuel_wa'], 0],
   ];
   const fmtT = s => new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace('.',':');
   const umur = s => { const j = (Date.now() - new Date(s)) / 36e5; return j < 1 ? Math.max(1, Math.round(j*60)) + ' menit' : j < 48 ? j.toFixed(1).replace('.',',') + ' jam' : Math.round(j/24) + ' hari'; };
@@ -2835,6 +2928,25 @@ init();
   pop?.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-t]'); if (b) set(b.dataset.t); });
   document.addEventListener('click', () => pop?.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const pp = document.getElementById('p9pip'); if (pp && pp.classList.contains('big')) { pp.classList.remove('big'); setTimeout(() => ST.map && ST.map.invalidateSize(), 320); } } });
+})();
+
+/* ===== Pengisian dari foto WA ===== */
+(function(){
+  const _n = normalize;
+  normalize = function () {
+    const r0 = _n.apply(this, arguments);
+    try {
+      const have = new Set((D.fuel || []).map(r => dkey(r.date) + '|' + (+r.shift) + '|' + normUnit(r.unit)));
+      let add = 0;
+      (R.refuel_wa || []).forEach(r => {
+        const d = parseD(r.tanggal); if (!d || !r.unit) return;
+        const k = dkey(d) + '|' + (+r.shift) + '|' + normUnit(r.unit); if (have.has(k)) return; have.add(k);
+        D.fuel.push({ date: d, shift: +r.shift, unit: String(r.unit).toUpperCase(), vol: toNum(r.liter) || 0, hm: toNum(r.hm), tank: tankOfSS6(r.fuel_truck), ft: r.fuel_truck, loc: '-', by: r.pengirim || 'WA', time: r.jam || '', trx: 'WA-' + r.row_id, src: 'WA' }); add++;
+      });
+      ST.waAdd = add;
+    } catch (e) { console.warn('refuel_wa', e); }
+    return r0;
+  };
 })();
 </script>
 </body>

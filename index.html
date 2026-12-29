@@ -1591,12 +1591,16 @@ function cuacaH(date, shift) {
   const all = (R.cuaca_bmkg || []).filter(r => (r.kode || r.lokasi || '-') === lok)
     .map(r => Object.assign({}, r, { _t: new Date(r.waktu) })).filter(r => !isNaN(r._t)).sort((a, b) => a._t - b._t);
   const jam = d => String(d.getHours()).padStart(2, '0');
-  const now = Date.now(), today = new Date().toISOString().slice(0, 10) === date || dkey(new Date()) === date;
+  const now = Date.now(), today = dkey(new Date()) === date;
   const inSlot = r => now >= r._t.getTime() && now < r._t.getTime() + 3 * 3600e3;
-  // strip: hari ini → dari slot sekarang 24 jam ke depan; tanggal lain → slot shift yang dipilih
-  let sl = today ? all.filter(r => r._t.getTime() + 3 * 3600e3 > now).slice(0, 9) : cuacaShift(date, shift);
+  // per HARI (tidak ikut shift): hari ini → dari slot sekarang 24 jam ke depan;
+  // tanggal lain → seluruh slot tanggal itu (00–21); kalau tanggal itu belum ada datanya → tampilkan cuaca hari ini
+  const nowSl = () => all.filter(r => r._t.getTime() + 3 * 3600e3 > now).slice(0, 9);
+  let sl = today ? nowSl() : all.filter(r => dkey(r._t) === date);
+  let catat = '';
+  if (!today && !sl.length) { sl = nowSl(); catat = 'Cuaca hari ini'; }
   if (!sl.length) {
-    return `<div class="cx cx-empty"><div class="cx-top">${cwTabs()}</div><div class="cx-e"><i data-lucide="cloud-off"></i>${all.length ? 'Belum ada data cuaca BMKG untuk tanggal / shift ini — riwayat tersimpan sejak fitur dipasang.' : 'Data cuaca BMKG belum masuk — cek kode desa di tabel fog_cuaca_lokasi (Supabase).'}</div></div>`;
+    return `<div class="cx cx-empty"><div class="cx-top">${cwTabs()}</div><div class="cx-e"><i data-lucide="cloud-off"></i>${all.length ? 'Data cuaca BMKG sedang diperbarui — coba refresh beberapa menit lagi.' : 'Data cuaca BMKG belum masuk — cek kode desa di tabel fog_cuaca_lokasi (Supabase).'}</div></div>`;
   }
   const cur = sl.find(inSlot) || sl[0];
   const day = all.filter(r => dkey(r._t) === dkey(cur._t));
@@ -1648,7 +1652,7 @@ function cuacaH(date, shift) {
         <div class="cx-now">${kini}</div>
         <div class="cx-hr">${sl.map(r => `<div class="cx-h"><span>${inSlot(r) ? 'Sekarang' : jam(r._t)}</span><i data-lucide="${ic(r)}"></i><em>${+r.hujan_mm ? fmtN(+r.hujan_mm, 1) + ' mm' : (isNaN(+r.awan) ? '' : fmtN(+r.awan, 0) + '%')}</em><b>${fmtN(+r.suhu, 0)}°</b></div>`).join('')}</div>
       </div>
-      <div class="cx-src">BMKG${updT ? ' · ' + updT : ''}${today ? '' : ' · Shift ' + shift}</div>
+      <div class="cx-src">BMKG${updT ? ' · diperbarui ' + updT : ''}${!today && !catat ? ' · ' + new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : ''}${catat ? ' · ' + catat : ''}</div>
     </div>
   </div>`;
 }

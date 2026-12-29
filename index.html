@@ -2243,7 +2243,7 @@ const DroneImg = L.Layer.extend({
     this._m = map; const pane = map.getPane('dronePane') || map.createPane('dronePane'); pane.style.zIndex = 390; pane.style.pointerEvents = 'none';
     const im = this._i = L.DomUtil.create('img', 'drone-img' + (this.d.area.includes('SITE') ? ' site' : '') + (this.d._zi ? ' zi' : ''), pane); im.alt = ''; im.style.opacity = ST.droneOp;
     im.onload = () => { im.style.width = im.naturalWidth + 'px'; im.style.height = im.naturalHeight + 'px'; this._up(); };
-    im.onerror = () => { if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset moveend resize', this._up, this); map.on('zoomstart', this._hide, this); this._up();
+    im.onerror = () => { if (this.d.area.includes('SITE') && !ST.siteGagal) { ST.siteGagal = 1; toast('File ortofoto site belum ada di GitHub (drone/ortofoto-site.webp) — sementara foto per area ditampilkan', true); setTimeout(render, 50); return; } if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset moveend resize', this._up, this); map.on('zoomstart', this._hide, this); this._up();
     if (im.complete && im.naturalWidth) im.onload();
   },
   onRemove(map) { map.off('zoomend viewreset moveend resize', this._up, this); map.off('zoomstart', this._hide, this); if (this._i) this._i.remove(); this._i = null; },
@@ -2266,7 +2266,7 @@ function dronePeta(map, AR) {
   const grp = L.layerGroup(), imgs = [];
   // satu foto tegak per area (sesuai tanggal terpilih); foto yang sama untuk 2 area cukup sekali
   const dipakai = new Set();
-  const siteL = droneSaat(all.filter(x => x.area.includes('SITE') && x.t), ST.pDate);
+  const siteL = ST.siteGagal ? null : droneSaat(all.filter(x => x.area.includes('SITE') && x.t), ST.pDate);   // file ortofoto gagal dimuat → tampilkan foto per area seperti biasa
   if (siteL) { const l = new DroneImg(siteL); l._site = 1; imgs.push(l); grp.addLayer(l); }
   // foto di dalam cakupan ortofoto: yang tegak lurus muncul saat zoom dekat; yang miring hanya kalau tombol ▦ aktif
   const sb0 = siteL ? L.latLngBounds(siteL.t) : null;

@@ -922,7 +922,9 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 @media (prefers-reduced-motion:reduce){.mp-sun,.mp-ray,.mp-cloud,.mp-fog{animation:none}}
 
 .mp-wx{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);color:#0f172a;border-radius:12px;padding:6px 10px;font-size:12px;box-shadow:0 4px 14px -6px rgba(15,23,42,.45);margin-top:8px!important}
-.mp-wx svg{width:18px;height:18px;color:#0369a1}.mp-wx.rain,.mp-wx.heavy{background:#1d4ed8;color:#fff}.mp-wx.rain svg,.mp-wx.heavy svg{color:#bfdbfe}.mp-wx.storm{background:#b45309;color:#fff}.mp-wx.storm svg{color:#fde68a}
+.mp-wx svg{width:18px;height:18px;color:#0369a1}
+.mp-wx:has(.mp-wx-h){flex-direction:column;align-items:stretch;gap:3px}.mp-wx-h{display:flex;align-items:center;gap:7px}
+.mp-wx-r{display:flex;align-items:center;gap:5px;font-size:11px;background:rgba(255,255,255,.9);color:#334155;border-radius:7px;padding:2px 7px}.mp-wx-r svg{width:13px;height:13px;color:#0369a1}.mp-wx-r.wet{background:#dbeafe;color:#1e3a8a}.mp-wx.rain,.mp-wx.heavy{background:#1d4ed8;color:#fff}.mp-wx.rain svg,.mp-wx.heavy svg{color:#bfdbfe}.mp-wx.storm{background:#b45309;color:#fff}.mp-wx.storm svg{color:#fde68a}
 .mp-rain{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(30,58,95,.18),rgba(30,58,95,.05))}
 .mp-rain.heavy,.mp-rain.storm{background:linear-gradient(180deg,rgba(15,23,42,.30),rgba(15,23,42,.10))}
 .mp-rain i{position:absolute;top:-12%;width:1.6px;height:20px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(219,234,254,.85));transform:rotate(14deg);animation:mpRain .8s linear infinite}
@@ -1562,7 +1564,7 @@ function fmsAge() {
 
 /* ---------- AREA SITE ---------- */
 const AREA_KAT = { PIT: ['Pit (Front)', '#f59e0b', 'pickaxe'], ROM: ['ROM (Stockpile)', '#b45309', 'mountain'], DISPOSAL: ['Disposal', '#64748b', 'trash-2'], WORKSHOP: ['Workshop', '#0ea5e9', 'wrench'], OFFICE: ['Office', '#16a34a', 'building-2'] };
-function areaList() { return (R.area_site || []).map(r => { let g = r.geom; try { if (typeof g === 'string') g = JSON.parse(g); } catch (e) { g = []; } return { id: r.row_id, nm: r.nama || '-', k: AREA_KAT[r.kategori] ? r.kategori : 'PIT', g: Array.isArray(g) ? g : [] }; }).filter(a => a.g.length >= 3); }
+function areaList() { return (R.area_site || []).map(r => { let g = r.geom; try { if (typeof g === 'string') g = JSON.parse(g); } catch (e) { g = []; } return { id: r.row_id, nm: r.nama || '-', k: AREA_KAT[r.kategori] ? r.kategori : 'PIT', g: Array.isArray(g) ? g : [], lc: r.lokasi_cuaca || '' }; }).filter(a => a.g.length >= 3); }
 function inPoly(lat, lng, g) { let c = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const yi = g[i][0], xi = g[i][1], yj = g[j][0], xj = g[j][1]; if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) c = !c; } return c; }
 function areaOf(lat, lng, A) { if (lat === null || lng === null) return null; return (A || areaList()).find(a => inPoly(lat, lng, a.g)) || null; }
 
@@ -2109,7 +2111,16 @@ function cuacaPeta(map, units, mk) {
   const aktif = kini.find(r => r._k === cwAktif()) || kini[0];
   const dist = (a, b, c, d) => { const R6 = 6371, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180;
     const q = Math.sin(x / 2) ** 2 + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) ** 2; return 2 * R6 * Math.asin(Math.sqrt(q)); };
+  // 1) area site punya kolom lokasi_cuaca (mis. MYARA → Bahodopi, MINEHUB → Mahalona)
+  // 2) unit di luar area → ikut area terdekat yang sudah diberi lokasi cuaca (≤ 15 km)
+  // 3) selain itu → lokasi BMKG terdekat menurut koordinat desa
+  const byNama = nm => kini.find(r => String(r.lokasi || '').trim().toLowerCase() === String(nm || '').trim().toLowerCase());
+  const AR = areaList().filter(a => a.lc && byNama(a.lc)).map(a => Object.assign(a, {
+    cy: a.g.reduce((s, p) => s + p[0], 0) / a.g.length, cx: a.g.reduce((s, p) => s + p[1], 0) / a.g.length }));
   const cuacaUnit = t => {
+    if (t.ar && t.ar.lc && byNama(t.ar.lc)) return byNama(t.ar.lc);
+    if (AR.length) { let b = null, bd = 1e9; AR.forEach(a => { const d = dist(t.lat, t.lng, a.cy, a.cx); if (d < bd) { bd = d; b = a; } });
+      if (b && bd <= 15) return byNama(b.lc); }
     if (!geo.length) return aktif;
     let best = null, bd = 1e9; geo.forEach(r => { const d = dist(t.lat, t.lng, r.lat, r.lon); if (d < bd) { bd = d; best = r; } });
     return bd <= 35 ? best : aktif;
@@ -2119,10 +2130,14 @@ function cuacaPeta(map, units, mk) {
   const parah = kena.some(x => +x.c.kode_cuaca >= 95) ? 'storm' : kena.some(x => +x.c.kode_cuaca === 63 || +x.c.kode_cuaca === 65 || (+x.c.hujan_mm || 0) >= 15) ? 'heavy' : 'rain';
   // chip kondisi di peta
   const chip = L.control({ position: 'topright' });
+  // ringkasan per lokasi cuaca: kondisi + jumlah unit yang dinaungi (supaya terlihat Sulteng vs Sulsel)
+  const perLok = new Map(); units.forEach(t => { const c = cuacaUnit(t); if (!c) return; const o = perLok.get(c._k) || { c, n: 0 }; o.n++; perLok.set(c._k, o); });
+  const rinci = [...perLok.values()].map(o => `<div class="mp-wx-r ${+o.c.kode_cuaca >= 60 ? 'wet' : ''}"><i data-lucide="${CW_KODE(o.c.kode_cuaca)[0]}"></i>${esc(o.c.lokasi || '')}: <b>${esc(o.c.cuaca || '-')}</b> · ${o.n} unit</div>`).join('');
   chip.onAdd = () => { const d = L.DomUtil.create('div', 'mp-wx ' + (kena.length ? parah : 'dry'));
     d.innerHTML = kena.length
       ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b>${hari ? ' · ' + tglTxt : ''} · ${kena.length} unit kena hujan</span>`
       : `<i data-lucide="${CW_KODE(aktif.kode_cuaca)[0]}"></i><span><b>${esc(aktif.cuaca || '-')}</b>${hari ? ' · ' + tglTxt : ' · ' + fmtN(+aktif.suhu, 0) + '°'} · ${esc(aktif.lokasi || '')}</span>`;
+    if (perLok.size > 1) d.innerHTML = `<div class="mp-wx-h">${d.innerHTML}</div>${rinci}`;
     return d; };
   chip.addTo(map);
   if (window.lucide) setTimeout(() => lucide.createIcons(), 0);
@@ -2130,7 +2145,7 @@ function cuacaPeta(map, units, mk) {
   const hit = new Map(); units.forEach(t => { const c = cuacaUnit(t); if (c) hit.set(c._k, (hit.get(c._k) || 0) + 1); });
   const utama = kini.find(r => r._k === [...hit.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]) || aktif;
   const kc = +utama.kode_cuaca;
-  const fx = kena.length ? (parah === 'storm' ? 'petir' : 'hujan') : kc === 45 || kc === 5 || kc === 10 ? 'kabut' : kc === 4 ? 'mendung' : kc === 3 || kc === 2 ? 'berawan' : 'cerah';
+  const fx = kena.length >= units.length * 0.6 ? (parah === 'storm' ? 'petir' : 'hujan') : kc >= 60 ? 'mendung' : kc === 45 || kc === 5 || kc === 10 ? 'kabut' : kc === 4 ? 'mendung' : kc === 3 || kc === 2 ? 'berawan' : 'cerah';
   const jamNow = new Date().getHours(), malam = !hari && (jamNow >= 18 || jamNow < 6);
   const box0 = map.getContainer();
   box0.classList.add('wx-' + fx); if (malam) box0.classList.add('wx-malam');
@@ -2145,10 +2160,12 @@ function cuacaPeta(map, units, mk) {
   pane.appendChild(sky);
   if (!kena.length) return;
   // animasi rintik hujan di atas peta (tidak menghalangi klik)
+  // rintik layar penuh hanya kalau sebagian besar unit kena hujan; kalau sebagian saja, hujan cukup di zona awan
+  const penuh = kena.length >= units.length * 0.6;
   const lay = document.createElement('div'); lay.className = 'mp-rain ' + parah;
   lay.innerHTML = Array.from({ length: parah === 'rain' ? 45 : 80 }, (_, k) => `<i style="left:${(k * 2.37 + (k % 7) * 3.1) % 100}%;animation-delay:${((k * 0.29) % 1.6).toFixed(2)}s;animation-duration:${(0.55 + (k % 5) * 0.12).toFixed(2)}s"></i>`).join('')
     + (parah === 'storm' ? '<b class="mp-flash"></b>' : '');
-  pane.appendChild(lay); tempel();
+  if (penuh) { pane.appendChild(lay); tempel(); }
   // zona awan hujan: lingkaran yang menutupi unit-unit yang kena hujan, per lokasi cuaca
   const grup = new Map(); kena.forEach(x => { const g = grup.get(x.c._k) || []; g.push(x); grup.set(x.c._k, g); });
   grup.forEach(g => {

@@ -1064,6 +1064,14 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 @keyframes lvP{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
 .mp-live.pulse{animation:lvF .6s}
 @keyframes lvF{from{background:#dcfce7}to{background:rgba(255,255,255,.95)}}
+
+.dr-ctl .dr-mr.on,.dr-ctl .dr-ar.on{background:#ccfbf1;color:#0f766e}
+.dr-bar .ik.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.dr-bar .ik-info{flex-basis:100%;text-align:center;font-size:12px;color:#0f766e}
+.dr-bar .ik-info:empty{display:none}
+#map.dr-ikat{cursor:crosshair}
+#map.dr-ikat .dr-h{opacity:.35;pointer-events:none}
+.dr-ik{font:700 11px/1.2 system-ui;padding:2px 6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -2125,7 +2133,9 @@ function pPeta(pg) {
     if (ST.draw) ST.draw.on = false;
     const arL = L.layerGroup().addTo(map);
     AR.forEach(a => { const c = AREA_KAT[a.k], inU = targets.filter(t => t.ar === a), bl = inU.filter(t => !t.done).length;
-      const pg2 = L.polygon(a.g, { color: c[1], weight: 2.5, dashArray: '6 4', fillColor: c[1], fillOpacity: .13 }).addTo(arL);
+      const AR_ON = { color: c[1], weight: 2.5, opacity: 1, dashArray: '6 4', fillColor: c[1], fillOpacity: .13 }, AR_OFF = { color: c[1], weight: 2.5, opacity: 0, dashArray: '6 4', fillColor: c[1], fillOpacity: 0 };
+      const pg2 = L.polygon(a.g, ST.arShow ? AR_ON : AR_OFF).addTo(arL);   // garis area tersembunyi, muncul saat diklik
+      pg2.on('popupopen', () => pg2.setStyle(AR_ON)).on('popupclose', () => { if (!ST.arShow) pg2.setStyle(AR_OFF); });
       pg2.bindTooltip(`${esc(a.nm)}${inU.length ? ` · ${inU.length - bl}/${inU.length}` : ''}`, { permanent: true, direction: 'center', className: 'ar-lbl ar-' + a.k.toLowerCase() });
       pg2.bindPopup(`<div class="pp"><h4>${esc(a.nm)}</h4><div class="r"><span>Kategori</span><b>${c[0]}</b></div><div class="r"><span>Unit di area</span><b>${inU.length}</b></div><div class="r"><span>Sudah / belum</span><b><span style="color:var(--green)">${inU.length - bl}</span> / <span style="color:var(--red)">${bl}</span></b></div>${dronePop(a)}${canEdit ? `<button class="ar-del" data-ardel="${a.id}">Hapus area</button>` : ''}</div>`);
       pg2.on('click', ev => { if (ST.draw && ST.draw.on) { L.DomEvent.stop(ev); setTimeout(() => pg2.closePopup(), 0); ST.draw.add(ev.latlng); } });
@@ -2238,6 +2248,8 @@ const DroneImg = L.Layer.extend({
   setOp(o) { if (this._i) this._i.style.opacity = o; }
 });
 if (ST.droneOn === undefined) { let v = null; try { v = localStorage.getItem('fog_drone'); } catch (e) {} ST.droneOn = v !== '0'; }
+if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring'); } catch (e) {} ST.droneMiring = v === '1'; }
+if (ST.arShow === undefined) ST.arShow = false;
 if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_op'); } catch (e) {} ST.droneOp = v ? +v : .9; }
 function dronePeta(map, AR) {
   if (!('foto_drone' in R) && !('fog_setting' in R)) return;
@@ -2246,7 +2258,7 @@ function dronePeta(map, AR) {
   const grp = L.layerGroup(), imgs = [];
   // satu foto tegak per area (sesuai tanggal terpilih); foto yang sama untuk 2 area cukup sekali
   const dipakai = new Set();
-  const pilih = []; AR.forEach(a => { const d = droneSaat(droneOf(a.nm).filter(x => x.t), ST.pDate); if (d && !dipakai.has(d.id)) { dipakai.add(d.id); pilih.push(d); } });
+  const pilih = []; AR.forEach(a => { const d = droneSaat(droneOf(a.nm).filter(x => x.t && (ST.droneMiring || x.jenis === 'atas')), ST.pDate); if (d && !dipakai.has(d.id)) { dipakai.add(d.id); pilih.push(d); } });
   // foto miring di bawah, foto tegak lurus di atasnya
   pilih.sort((x, y) => (x.jenis === 'atas') - (y.jenis === 'atas')).forEach(d => { const l = new DroneImg(d); imgs.push(l); grp.addLayer(l); });
   if (ST.droneOn) grp.addTo(map);
@@ -2259,10 +2271,12 @@ function dronePeta(map, AR) {
   ctl.onAdd = () => { const d = L.DomUtil.create('div', 'dr-ctl' + (ST.droneOn ? ' on' : '')); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     d.innerHTML = `<button class="dr-tg" title="Tampilkan / sembunyikan foto drone"><i data-lucide="image"></i><span>Foto drone</span></button>
       <input class="dr-op" type="range" min="20" max="100" step="5" value="${Math.round(ST.droneOp * 100)}" title="Transparansi foto">
-      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
+      <button class="dr-mr${ST.droneMiring ? ' on' : ''}" title="Tampilkan juga foto miring di peta (perkiraan)"><i data-lucide="rotate-3d"></i></button><button class="dr-ar${ST.arShow ? ' on' : ''}" title="Tampilkan semua garis area"><i data-lucide="hexagon"></i></button>      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
     d.querySelector('.dr-tg').onclick = () => { ST.droneOn = !ST.droneOn; try { localStorage.setItem('fog_drone', ST.droneOn ? '1' : '0'); } catch (e) {} d.classList.toggle('on', ST.droneOn); if (ST.droneOn) grp.addTo(map); else map.removeLayer(grp); };
     d.querySelector('.dr-op').oninput = e => { ST.droneOp = e.target.value / 100; try { localStorage.setItem('fog_drone_op', ST.droneOp); } catch (e2) {} imgs.forEach(l => l.setOp(ST.droneOp)); };
     d.querySelector('.dr-gl').onclick = () => droneGaleri(null);
+    d.querySelector('.dr-mr').onclick = () => { ST.droneMiring = !ST.droneMiring; try { localStorage.setItem('fog_drone_miring', ST.droneMiring ? '1' : '0'); } catch (e) {} toast(ST.droneMiring ? 'Foto miring ikut ditampilkan di peta (posisi perkiraan)' : 'Foto miring hanya di galeri'); render(); };
+    d.querySelector('.dr-ar').onclick = () => { ST.arShow = !ST.arShow; render(); };
     const up = d.querySelector('.dr-up'); if (up) up.onclick = () => droneTambah(null);
     const ts = d.querySelector('.dr-ts'); if (ts) ts.onclick = () => droneTileAtur();
     return d; };
@@ -2334,15 +2348,50 @@ function droneAtur(d) {
     t = P.map(p0 => { const v = p0.subtract(C), r = L.point(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a)).add(C), ll = map.unproject(r, z); return [ll.lat, ll.lng]; }); sync(); };
   // selama mengatur: ikon unit & garis area dibuat transparan dan tidak bisa diklik supaya tidak menghalangi
   const mapEl = document.getElementById('map'); mapEl.classList.add('dr-edit'); lyr.setOp(.8);
+  // ---- TITIK IKAT: klik titik di foto, lalu klik titik yang sama di citra satelit (min 3 pasang) → posisi foto dihitung otomatis
+  const ikat = { on: false, pts: [], tmp: null, lyr: L.layerGroup().addTo(hl) };
+  const z0 = () => map.getZoom();
+  const matH = (src, dst0) => { // homografi 3x3 dari >=4 pasang (kuadrat terkecil) atau afin dari 3 pasang; titik tujuan digeser ke dekat 0 supaya presisi
+    const ox = dst0[0][0], oy = dst0[0][1], dst = dst0.map(q => [q[0] - ox, q[1] - oy]);
+    const M = matH0(src, dst); return [[M[0][0] + ox * M[2][0], M[0][1] + ox * M[2][1], M[0][2] + ox * M[2][2]], [M[1][0] + oy * M[2][0], M[1][1] + oy * M[2][1], M[1][2] + oy * M[2][2]], M[2]]; };
+  const matH0 = (src, dst) => { const n = src.length;
+    if (n === 3) { const A = [], b = []; for (let k = 0; k < 3; k++) { const [x, y] = src[k], [u, v] = dst[k]; A.push([x, y, 1, 0, 0, 0]); b.push(u); A.push([0, 0, 0, x, y, 1]); b.push(v); }
+      const s = solve(A, b); return [[s[0], s[1], s[2]], [s[3], s[4], s[5]], [0, 0, 1]]; }
+    const A = [], b = []; for (let k = 0; k < n; k++) { const [x, y] = src[k], [u, v] = dst[k]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    const At = A[0].map((_, j) => A.map(r => r[j])), AtA = At.map(r => At.map(c2 => r.reduce((s2, v, i) => s2 + v * c2[i], 0))), Atb = At.map(r => r.reduce((s2, v, i) => s2 + v * b[i], 0));
+    const s = solve(AtA, Atb); return [[s[0], s[1], s[2]], [s[3], s[4], s[5]], [s[6], s[7], 1]]; };
+  const solve = (A, b) => { A = A.map(r => r.slice()); b = b.slice(); const n = b.length;
+    for (let c2 = 0; c2 < n; c2++) { let p0 = c2; for (let r = c2 + 1; r < n; r++) if (Math.abs(A[r][c2]) > Math.abs(A[p0][c2])) p0 = r; [A[c2], A[p0]] = [A[p0], A[c2]]; [b[c2], b[p0]] = [b[p0], b[c2]];
+      for (let r = 0; r < n; r++) { if (r === c2) continue; const f = A[r][c2] / A[c2][c2]; for (let k = c2; k < n; k++) A[r][k] -= f * A[c2][k]; b[r] -= f * b[c2]; } }
+    return b.map((v, k) => v / A[k][k]); };
+  const app = (M, x, y) => { const w = M[2][0] * x + M[2][1] * y + M[2][2]; return [(M[0][0] * x + M[0][1] * y + M[0][2]) / w, (M[1][0] * x + M[1][1] * y + M[1][2]) / w]; };
+  const fotoKe = () => { const im = lyr._i, w = im.naturalWidth, hh = im.naturalHeight, z = z0(); // piksel foto -> piksel peta (posisi sekarang)
+    return matH([[0, 0], [w, 0], [w, hh], [0, hh]], t.map(q => { const P = map.project(q, z); return [P.x, P.y]; })); };
+  const inv = M => { const [[a1, b1, c1], [d1, e1, f1], [g1, h1, i1]] = M, A1 = e1 * i1 - f1 * h1, B1 = -(d1 * i1 - f1 * g1), C1 = d1 * h1 - e1 * g1, det = a1 * A1 + b1 * B1 + c1 * C1;
+    return [[A1 / det, -(b1 * i1 - c1 * h1) / det, (b1 * f1 - c1 * e1) / det], [B1 / det, (a1 * i1 - c1 * g1) / det, -(a1 * f1 - c1 * d1) / det], [C1 / det, -(a1 * h1 - b1 * g1) / det, (a1 * e1 - b1 * d1) / det]]; };
+  const ikatHitung = () => { if (ikat.pts.length < 3) return; const im = lyr._i, w = im.naturalWidth, hh = im.naturalHeight, z = z0();
+    const M = matH(ikat.pts.map(q => q.f), ikat.pts.map(q => { const P = map.project(q.ll, z); return [P.x, P.y]; }));
+    t = [[0, 0], [w, 0], [w, hh], [0, hh]].map(([x, y]) => { const [u, v] = app(M, x, y), ll = map.unproject(L.point(u, v), z); return [ll.lat, ll.lng]; }); sync(); };
+  const ikatKlik = e => { if (!ikat.on) return; L.DomEvent.stop(e);
+    if (!ikat.tmp) { const P = map.project(e.latlng, z0()), f = app(inv(fotoKe()), P.x, P.y); ikat.tmp = { f };
+      L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#f59e0b', fillOpacity: 1 }).addTo(ikat.lyr).bindTooltip(`${ikat.pts.length + 1}A · titik di foto`, { permanent: true, direction: 'right', className: 'dr-ik' });
+      ikatInfo(`Sekarang klik titik <b>yang sama</b> di citra satelit (${ikat.pts.length + 1}B)`); lyr.setOp(.35); }
+    else { ikat.pts.push({ f: ikat.tmp.f, ll: e.latlng }); ikat.tmp = null; lyr.setOp(.8);
+      L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#0d9488', fillOpacity: 1 }).addTo(ikat.lyr).bindTooltip(`${ikat.pts.length}B · posisi benar`, { permanent: true, direction: 'right', className: 'dr-ik' });
+      ikatHitung(); ikatInfo(ikat.pts.length < 3 ? `Pasangan ${ikat.pts.length} tersimpan. Butuh minimal 3 (lebih baik 4–6, menyebar di pojok foto).` : `${ikat.pts.length} pasang · foto sudah dihitung ulang. Tambah titik lagi atau Simpan posisi.`); } };
+  map.on('click', ikatKlik);
+  const ikatInfo = s => { const el = bar.querySelector('.ik-info'); if (el) el.innerHTML = s; };
   const bar = document.createElement('div'); bar.className = 'dr-bar';
   bar.innerHTML = `<b><i data-lucide="move"></i>Atur posisi: ${esc(d.judul)}</b><span>Tarik <strong>bulatan sudut</strong> atau <strong>kotak di tengah garis hijau</strong> · geser ✥ untuk memindah</span>
-    <button class="pas" title="Foto mengikuti luas area OVAlet">⬚ Pas ke area</button><button data-r="-90">⟲ 90°</button><button data-r="-5">⟲ 5°</button><button data-r="5">⟳ 5°</button><button data-r="90">⟳ 90°</button><button class="bt">Batal</button><button class="ok">Simpan posisi</button>`;
+    <button class="ik" title="Cocokkan foto dengan peta memakai titik-titik yang sama">📍 Titik ikat</button><button class="pas" title="Foto mengikuti luas area OVAlet">⬚ Pas ke area</button><span class="ik-info"></span><button data-r="-90">⟲ 90°</button><button data-r="-5">⟲ 5°</button><button data-r="5">⟳ 5°</button><button data-r="90">⟳ 90°</button><button class="bt">Batal</button><button class="ok">Simpan posisi</button>`;
   document.getElementById('map').appendChild(bar); L.DomEvent.disableClickPropagation(bar);
   bar.querySelectorAll('[data-r]').forEach(b => b.onclick = () => putar(+b.dataset.r));
+  bar.querySelector('.ik').onclick = e => { ikat.on = !ikat.on; e.currentTarget.classList.toggle('on', ikat.on); mapEl.classList.toggle('dr-ikat', ikat.on);
+    if (ikat.on) { ikat.pts = []; ikat.tmp = null; ikat.lyr.clearLayers(); ikatInfo('Klik satu titik jelas <b>di foto</b> (simpang jalan, ujung bangunan, pojok kolam) → lalu klik titik yang sama di satelit'); } else { ikatInfo(''); lyr.setOp(.8); } };
   bar.querySelector('.pas').onclick = () => { const A = areaList().filter(x => d.area.includes(x.nm.toUpperCase())); if (!A.length) return toast('Area foto ini tidak ditemukan di peta', true);
     const P = A.flatMap(x => x.g), la = P.map(q => q[0]), lo = P.map(q => q[1]), N = Math.max(...la), S = Math.min(...la), W = Math.min(...lo), E = Math.max(...lo);
     t = [[N, W], [N, E], [S, E], [S, W]]; sync(); map.fitBounds(L.latLngBounds(t), { padding: [40, 40] }); };
-  const selesai = () => { map.removeLayer(hl); bar.remove(); mapEl.classList.remove('dr-edit'); lyr.setOp(ST.droneOp); };
+  const selesai = () => { map.off('click', ikatKlik); map.removeLayer(hl); bar.remove(); mapEl.classList.remove('dr-edit', 'dr-ikat'); lyr.setOp(ST.droneOp); };
   bar.querySelector('.bt').onclick = () => { t = awal; lyr.setT(awal); selesai(); };
   bar.querySelector('.ok').onclick = async () => { const val = t.map(q => [+q[0].toFixed(7), +q[1].toFixed(7)]);
     const q = sb.from('foto_drone'); if (!q.update) return toast('Fitur simpan belum tersedia', true);

@@ -2086,19 +2086,23 @@ function pPeta(pg) {
 
 
 /* ---------- HUJAN DI PETA (live dari cuaca BMKG) ---------- */
-function cuacaKini() {
-  // kondisi slot 3 jam yang sedang berjalan per lokasi (+ koordinat desa dari BMKG kalau ada)
-  const now = Date.now(), per = new Map();
+function cuacaKini(date) {
+  // hari ini → slot 3 jam yang sedang berjalan; tanggal lain → kondisi terburuk tanggal itu (per HARI, tidak ikut shift)
+  const now = Date.now(), today = !date || dkey(new Date()) === date, per = new Map();
+  const skor = r => { const c = +r.kode_cuaca; return c >= 95 ? 6 : c >= 60 ? 5 : (c === 45 || c === 5 || c === 10) ? 4 : c === 4 ? 3 : (c === 3 || c === 2) ? 2 : 1; };
   (R.cuaca_bmkg || []).forEach(r => {
-    const t = new Date(r.waktu).getTime(); if (isNaN(t)) return;
+    const tt = new Date(r.waktu), t = tt.getTime(); if (isNaN(t)) return;
     const k = r.kode || r.lokasi || '-';
-    if (now >= t && now < t + 3 * 3600e3) per.set(k, Object.assign({}, r, { _k: k }));
+    if (today) { if (now >= t && now < t + 3 * 3600e3) per.set(k, Object.assign({}, r, { _k: k })); }
+    else if (dkey(tt) === date) { const o = per.get(k); if (!o || skor(r) > skor(o) || (skor(r) === skor(o) && (+r.hujan_mm || 0) > (+o.hujan_mm || 0))) per.set(k, Object.assign({}, r, { _k: k })); }
   });
-  return [...per.values()].map(r => Object.assign(r, { lat: r.lat != null ? +r.lat : null, lon: r.lon != null ? +r.lon : null }));
+  return [...per.values()].map(r => Object.assign(r, { lat: r.lat != null ? +r.lat : null, lon: r.lon != null ? +r.lon : null, _hari: !today }));
 }
 function cuacaPeta(map, units, mk) {
   if (!('cuaca_bmkg' in R)) return;   // posisi unit di peta selalu posisi terkini, jadi cuaca yang dipakai juga kondisi terkini
-  const kini = cuacaKini(); if (!kini.length) return;
+  const kini = cuacaKini(ST.pDate), hari = dkey(new Date()) !== ST.pDate;
+  const tglTxt = hari ? new Date(ST.pDate + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '';
+  if (!kini.length) { const c0 = L.control({ position: 'topright' }); c0.onAdd = () => { const d = L.DomUtil.create('div', 'mp-wx dry'); d.innerHTML = `<i data-lucide="cloud-off"></i><span>Belum ada data cuaca ${hari ? tglTxt : 'saat ini'}</span>`; return d; }; c0.addTo(map); if (window.lucide) setTimeout(() => lucide.createIcons(), 0); return; }
   const basah = r => +r.kode_cuaca >= 60;
   const geo = kini.filter(r => r.lat != null && r.lon != null && !isNaN(r.lat) && !isNaN(r.lon));
   // setiap unit memakai cuaca lokasi BMKG terdekat (≤ 35 km); tanpa koordinat → pakai lokasi yang dipilih di kartu cuaca
@@ -2117,8 +2121,8 @@ function cuacaPeta(map, units, mk) {
   const chip = L.control({ position: 'topright' });
   chip.onAdd = () => { const d = L.DomUtil.create('div', 'mp-wx ' + (kena.length ? parah : 'dry'));
     d.innerHTML = kena.length
-      ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b> · ${kena.length} unit kena hujan</span>`
-      : `<i data-lucide="${CW_KODE(aktif.kode_cuaca)[0]}"></i><span><b>${esc(aktif.cuaca || '-')}</b> · ${fmtN(+aktif.suhu, 0)}° · ${esc(aktif.lokasi || '')}</span>`;
+      ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b>${hari ? ' · ' + tglTxt : ''} · ${kena.length} unit kena hujan</span>`
+      : `<i data-lucide="${CW_KODE(aktif.kode_cuaca)[0]}"></i><span><b>${esc(aktif.cuaca || '-')}</b>${hari ? ' · ' + tglTxt : ' · ' + fmtN(+aktif.suhu, 0) + '°'} · ${esc(aktif.lokasi || '')}</span>`;
     return d; };
   chip.addTo(map);
   if (window.lucide) setTimeout(() => lucide.createIcons(), 0);
@@ -2127,7 +2131,7 @@ function cuacaPeta(map, units, mk) {
   const utama = kini.find(r => r._k === [...hit.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]) || aktif;
   const kc = +utama.kode_cuaca;
   const fx = kena.length ? (parah === 'storm' ? 'petir' : 'hujan') : kc === 45 || kc === 5 || kc === 10 ? 'kabut' : kc === 4 ? 'mendung' : kc === 3 || kc === 2 ? 'berawan' : 'cerah';
-  const jamNow = new Date().getHours(), malam = jamNow >= 18 || jamNow < 6;
+  const jamNow = new Date().getHours(), malam = !hari && (jamNow >= 18 || jamNow < 6);
   const box0 = map.getContainer();
   box0.classList.add('wx-' + fx); if (malam) box0.classList.add('wx-malam');
   const pane = map.getPane('wxPane') || map.createPane('wxPane'); pane.style.zIndex = 450; pane.style.pointerEvents = 'none';

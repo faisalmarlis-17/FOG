@@ -1072,6 +1072,13 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 #map.dr-ikat{cursor:crosshair}
 #map.dr-ikat .dr-h{opacity:.35;pointer-events:none}
 .dr-ik{font:700 11px/1.2 system-ui;padding:2px 6px;border-radius:6px}
+
+.drone-img.site{-webkit-mask-image:none;mask-image:none;filter:saturate(.92) contrast(.97);image-rendering:auto}
+.dr-ctl .dr-pa.on{background:#ccfbf1;color:#0f766e}
+
+/* foto per area di atas ortofoto: muncul halus mulai zoom 16 */
+.drone-img.zi{transition:opacity .5s ease}
+#map:not(.zdekat) .drone-img.zi{opacity:0!important}
 </style>
 </head>
 <body>
@@ -2234,7 +2241,7 @@ const DroneImg = L.Layer.extend({
   initialize(d) { this.d = d; },
   onAdd(map) {
     this._m = map; const pane = map.getPane('dronePane') || map.createPane('dronePane'); pane.style.zIndex = 390; pane.style.pointerEvents = 'none';
-    const im = this._i = L.DomUtil.create('img', 'drone-img', pane); im.alt = ''; im.style.opacity = ST.droneOp;
+    const im = this._i = L.DomUtil.create('img', 'drone-img' + (this.d.area.includes('SITE') ? ' site' : '') + (this.d._zi ? ' zi' : ''), pane); im.alt = ''; im.style.opacity = ST.droneOp;
     im.onload = () => { im.style.width = im.naturalWidth + 'px'; im.style.height = im.naturalHeight + 'px'; this._up(); };
     im.onerror = () => { if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset moveend resize', this._up, this); map.on('zoomstart', this._hide, this); this._up();
     if (im.complete && im.naturalWidth) im.onload();
@@ -2250,6 +2257,7 @@ const DroneImg = L.Layer.extend({
 if (ST.droneOn === undefined) { let v = null; try { v = localStorage.getItem('fog_drone'); } catch (e) {} ST.droneOn = v !== '0'; }
 if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring'); } catch (e) {} ST.droneMiring = v !== '0'; }
 if (ST.arShow === undefined) ST.arShow = false;
+if (ST.dronePerArea === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_perarea'); } catch (e) {} ST.dronePerArea = v === '1'; }
 if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_op'); } catch (e) {} ST.droneOp = v ? +v : .9; }
 function dronePeta(map, AR) {
   if (!('foto_drone' in R) && !('fog_setting' in R)) return;
@@ -2258,7 +2266,13 @@ function dronePeta(map, AR) {
   const grp = L.layerGroup(), imgs = [];
   // satu foto tegak per area (sesuai tanggal terpilih); foto yang sama untuk 2 area cukup sekali
   const dipakai = new Set();
-  const pilih = []; AR.forEach(a => { const d = droneSaat(droneOf(a.nm).filter(x => x.t && (ST.droneMiring || x.jenis === 'atas')), ST.pDate); if (d && !dipakai.has(d.id)) { dipakai.add(d.id); pilih.push(d); } });
+  const siteL = droneSaat(all.filter(x => x.area.includes('SITE') && x.t), ST.pDate);
+  if (siteL) { const l = new DroneImg(siteL); l._site = 1; imgs.push(l); grp.addLayer(l); }
+  // foto di dalam cakupan ortofoto: yang tegak lurus muncul saat zoom dekat; yang miring hanya kalau tombol ▦ aktif
+  const sb0 = siteL ? L.latLngBounds(siteL.t) : null;
+  const diSite = d => !!sb0 && sb0.contains(L.latLngBounds(d.t).getCenter());
+  const pilih = []; AR.forEach(a => { const d = droneSaat(droneOf(a.nm).filter(x => x.t && !x.area.includes('SITE') && (ST.droneMiring || x.jenis === 'atas') && (!diSite(x) || x.jenis === 'atas' || ST.dronePerArea)), ST.pDate); if (d && !dipakai.has(d.id)) { dipakai.add(d.id); d._zi = diSite(d) && !ST.dronePerArea; pilih.push(d); } });
+  if (siteL) { const zc = () => document.getElementById('map')?.classList.toggle('zdekat', map.getZoom() >= 16); map.on('zoomend', zc); zc(); }
   // foto miring di bawah, foto tegak lurus di atasnya
   pilih.sort((x, y) => (x.jenis === 'atas') - (y.jenis === 'atas')).forEach(d => { const l = new DroneImg(d); imgs.push(l); grp.addLayer(l); });
   if (ST.droneOn) grp.addTo(map);
@@ -2271,10 +2285,11 @@ function dronePeta(map, AR) {
   ctl.onAdd = () => { const d = L.DomUtil.create('div', 'dr-ctl' + (ST.droneOn ? ' on' : '')); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     d.innerHTML = `<button class="dr-tg" title="Tampilkan / sembunyikan foto drone"><i data-lucide="image"></i><span>Foto drone</span></button>
       <input class="dr-op" type="range" min="20" max="100" step="5" value="${Math.round(ST.droneOp * 100)}" title="Transparansi foto">
-      <button class="dr-mr${ST.droneMiring ? ' on' : ''}" title="Tampilkan juga foto miring di peta (perkiraan)"><i data-lucide="rotate-3d"></i></button><button class="dr-ar${ST.arShow ? ' on' : ''}" title="Tampilkan semua garis area"><i data-lucide="hexagon"></i></button>      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
+      ${droneList().some(x => x.area.includes('SITE')) ? `<button class="dr-pa${ST.dronePerArea ? ' on' : ''}" title="Tampilkan juga foto per area di atas ortofoto"><i data-lucide="layout-grid"></i></button>` : ''}<button class="dr-mr${ST.droneMiring ? ' on' : ''}" title="Tampilkan juga foto miring di peta (perkiraan)"><i data-lucide="rotate-3d"></i></button><button class="dr-ar${ST.arShow ? ' on' : ''}" title="Tampilkan semua garis area"><i data-lucide="hexagon"></i></button>      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
     d.querySelector('.dr-tg').onclick = () => { ST.droneOn = !ST.droneOn; try { localStorage.setItem('fog_drone', ST.droneOn ? '1' : '0'); } catch (e) {} d.classList.toggle('on', ST.droneOn); if (ST.droneOn) grp.addTo(map); else map.removeLayer(grp); };
     d.querySelector('.dr-op').oninput = e => { ST.droneOp = e.target.value / 100; try { localStorage.setItem('fog_drone_op', ST.droneOp); } catch (e2) {} imgs.forEach(l => l.setOp(ST.droneOp)); };
     d.querySelector('.dr-gl').onclick = () => droneGaleri(null);
+    const pa = d.querySelector('.dr-pa'); if (pa) pa.onclick = () => { ST.dronePerArea = !ST.dronePerArea; try { localStorage.setItem('fog_drone_perarea', ST.dronePerArea ? '1' : '0'); } catch (e) {} toast(ST.dronePerArea ? 'Foto per area ikut ditampilkan' : 'Hanya ortofoto site'); render(); };
     d.querySelector('.dr-mr').onclick = () => { ST.droneMiring = !ST.droneMiring; try { localStorage.setItem('fog_drone_miring', ST.droneMiring ? '1' : '0'); } catch (e) {} toast(ST.droneMiring ? 'Foto miring ikut ditampilkan di peta (posisi perkiraan)' : 'Foto miring hanya di galeri'); render(); };
     d.querySelector('.dr-ar').onclick = () => { ST.arShow = !ST.arShow; render(); };
     const up = d.querySelector('.dr-up'); if (up) up.onclick = () => droneTambah(null);

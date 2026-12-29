@@ -894,6 +894,24 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .m9-area button{--ac:var(--navy);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:var(--text);cursor:pointer;transition:.15s}
 .m9-area button svg{width:14px;height:14px;color:var(--ac)}.m9-area button b{font-weight:800;color:var(--ac)}.m9-area button em{font-style:normal;font-size:11px;color:var(--red);background:var(--red-soft);border-radius:99px;padding:1px 7px}
 .m9-area button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ac) 50%,transparent)}
+
+/* ---- cuaca BMKG ---- */
+.cw{display:flex;gap:14px;align-items:stretch;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
+.cw-now{display:flex;align-items:center;gap:12px;min-width:230px;padding-right:14px;border-right:1px dashed var(--line,#e5e7eb)}
+.cw-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);color:#0369a1}
+.cw-ic svg{width:30px;height:30px}.cw-ic.rain{background:linear-gradient(135deg,#dbeafe,#e0e7ff);color:#1d4ed8}.cw-ic.storm{background:linear-gradient(135deg,#fef3c7,#fee2e2);color:#b45309}.cw-ic.sun{background:linear-gradient(135deg,#fef9c3,#ffedd5);color:#d97706}
+.cw-k{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--teal,#0f766e);text-transform:uppercase}
+.cw-t{font-size:17px;font-weight:800;color:var(--ink,#0f172a);line-height:1.2}.cw-s{font-size:11.5px;color:var(--mut,#64748b)}
+.cw-stat{display:flex;gap:16px;align-items:center;padding:0 14px;border-right:1px dashed var(--line,#e5e7eb)}
+.cw-stat div{display:flex;flex-direction:column;gap:2px;min-width:62px}.cw-stat b{font-size:15px;color:var(--ink,#0f172a)}.cw-stat span{font-size:10.5px;color:var(--mut,#64748b);display:flex;align-items:center;gap:4px}.cw-stat svg{width:13px;height:13px}
+.cw-sl{display:flex;gap:8px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:thin}
+.cw-x{flex:none;width:66px;border-radius:12px;background:var(--bg2,#f8fafc);border:1px solid var(--line,#eef2f7);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;font-size:11px;color:var(--mut,#64748b)}
+.cw-x b{font-size:13px;color:var(--ink,#0f172a)}.cw-x svg{width:20px;height:20px;color:#0369a1}.cw-x.r{background:#eff6ff;border-color:#bfdbfe}.cw-x.r svg{color:#1d4ed8}.cw-x.p{background:#fffbeb;border-color:#fde68a}.cw-x.p svg{color:#b45309}.cw-x.now{outline:2px solid var(--teal,#0f766e);outline-offset:-2px}
+.cw-x i{font-style:normal;font-size:10px;color:#1d4ed8;font-weight:700}
+.cw-w{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:2px 7px}.cw-w svg{width:12px;height:12px}
+.cw-src{font-size:10px;color:var(--mut,#94a3b8);margin-top:3px}
+.cw-e{flex:1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut,#64748b)}.cw-e svg{width:16px;height:16px}
+@media (max-width:900px){.cw{flex-wrap:wrap}.cw-now{border-right:0;min-width:0;width:100%;padding:0}.cw-stat{border-right:0;padding:0;width:100%;justify-content:space-between}.cw-sl{width:100%;flex:none}}
 .wa-b{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#22c55e;border-radius:5px;padding:1px 5px;vertical-align:1px}</style>
 </head>
 <body>
@@ -1066,6 +1084,7 @@ const SOURCES = [
   ['ba_dokumen', 'Form dashboard', 'Upload BA', 'File BA bertanda tangan'],
   ['spip_alat', 'Input Supabase', 'SPIP', 'Alat tim fuel, sertifikat & masa kalibrasi'],
   ['refuel_wa', 'Foto WA (Fonnte + AI)', 'Rekap pengeluaran', 'Pengisian unit dari screenshot rekap yang dikirim ke grup WA'],
+  ['cuaca_bmkg', 'Cuaca BMKG', 'Prakiraan cuaca', 'Prakiraan cuaca BMKG per 3 jam, otomatis tiap jam dari Supabase (simpan 2 tahun)'],
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
   ['area_site', 'Input dashboard', 'Area site', 'Batas area Pit, ROM, Disposal, Workshop, Office (digambar di Maps)'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
@@ -1306,6 +1325,7 @@ async function fetchAll(table) {
   for (let from = 0; ; from += 1000) {
     let q = sb.from(table).select('*');
     if (iso && q.gte) q = q.gte('date', batas.toISOString().slice(0, 10));
+    if (table === 'cuaca_bmkg' && q.gte) q = q.gte('waktu', batas.toISOString());
     const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
     out.push(...data);
@@ -1497,6 +1517,69 @@ function areaDialog(pts) {
     d.remove(); R.area_site = await fetchAll('area_site'); toast('Area "' + n + '" tersimpan'); render();
   };
 }
+
+/* ---------- CUACA BMKG ---------- */
+const CW_KODE = c => { c = +c;
+  if (c >= 95) return ['cloud-lightning', 'p'];
+  if (c === 63 || c === 65) return ['cloud-rain-wind', 'r'];
+  if (c >= 60 && c < 95) return [c === 60 ? 'cloud-drizzle' : 'cloud-rain', 'r'];
+  if (c === 45) return ['cloud-fog', ''];
+  if (c === 5 || c === 10) return ['haze', ''];
+  if (c === 4) return ['cloudy', ''];
+  if (c === 3) return ['cloud', ''];
+  if (c === 2) return ['cloud-sun', ''];
+  return ['sun', 's'];
+};
+function cuacaShift(date, shift) {
+  const a = new Date(date + 'T' + String(SHIFT_START[shift]).padStart(2, '0') + ':00:00');
+  const b = new Date(a.getTime() + 12 * 3600e3);
+  // slot 3 jam yang beririsan dengan jam shift
+  return (R.cuaca_bmkg || []).map(r => Object.assign({}, r, { _t: new Date(r.waktu) }))
+    .filter(r => !isNaN(r._t) && r._t.getTime() + 3 * 3600e3 > a.getTime() && r._t < b)
+    .sort((x, y) => x._t - y._t);
+}
+function cuacaH(date, shift) {
+  if (!('cuaca_bmkg' in R)) return '';
+  const sl = cuacaShift(date, shift);
+  const jam = d => String(d.getHours()).padStart(2, '0') + ':00';
+  if (!sl.length) {
+    const ada = (R.cuaca_bmkg || []).length;
+    return `<div class="cw"><div class="cw-e"><i data-lucide="cloud-off"></i>${ada ? 'Belum ada data cuaca BMKG untuk shift ini (riwayat cuaca mulai tersimpan sejak fitur dipasang).' : 'Data cuaca BMKG belum masuk — cek kode desa di tabel fog_setting (Supabase).'}</div></div>`;
+  }
+  const now = Date.now();
+  const cur = sl.find(r => now >= r._t.getTime() && now < r._t.getTime() + 3 * 3600e3);
+  const hujan = sl.filter(r => +r.kode_cuaca >= 60);
+  const petir = sl.filter(r => +r.kode_cuaca >= 95);
+  // kondisi dominan: yang paling parah dulu (petir > hujan > lainnya terbanyak)
+  const dom = petir[0] || hujan.sort((x, y) => (+y.kode_cuaca) - (+x.kode_cuaca))[0] || (() => {
+    const cnt = {}; sl.forEach(r => { cnt[r.cuaca] = (cnt[r.cuaca] || 0) + 1; });
+    const top = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0]; return sl.find(r => r.cuaca === top);
+  })();
+  const k = CW_KODE(dom.kode_cuaca);
+  const cls = k[1] === 'p' ? 'storm' : k[1] === 'r' ? 'rain' : k[1] === 's' ? 'sun' : '';
+  const t = sl.map(r => +r.suhu).filter(v => !isNaN(v));
+  const hu = sl.map(r => +r.kelembapan).filter(v => !isNaN(v));
+  const ws = sl.map(r => +r.angin_kmh).filter(v => !isNaN(v));
+  const mm = sl.reduce((s, r) => s + (+r.hujan_mm || 0), 0);
+  const lok = sl[0].lokasi || 'Site';
+  const warn = petir.length ? `<span class="cw-w"><i data-lucide="triangle-alert"></i>Ada petir — refueling di area terbuka perlu ditunda saat petir</span>`
+    : hujan.length ? `<span class="cw-w"><i data-lucide="umbrella"></i>Hujan ${hujan.length * 3} jam — antisipasi refueling terlambat</span>` : '';
+  return `<div class="cw">
+    <div class="cw-now"><div class="cw-ic ${cls}"><i data-lucide="${k[0]}"></i></div><div>
+      <div class="cw-k">Cuaca shift ${shift} · ${esc(lok)}</div>
+      <div class="cw-t">${esc(dom.cuaca || '-')}</div>
+      <div class="cw-s">${cur ? 'Sekarang ' + esc(cur.cuaca || '') + ' · ' + fmtN(+cur.suhu, 0) + '°C' : 'Prakiraan BMKG per 3 jam'}</div>${warn}</div></div>
+    <div class="cw-stat">
+      <div><b>${t.length ? fmtN(Math.min(...t), 0) + '–' + fmtN(Math.max(...t), 0) + '°' : '-'}</b><span><i data-lucide="thermometer"></i>Suhu</span></div>
+      <div><b>${hu.length ? fmtN(hu.reduce((a, b) => a + b, 0) / hu.length, 0) + '%' : '-'}</b><span><i data-lucide="droplets"></i>Lembap</span></div>
+      <div><b>${ws.length ? fmtN(Math.max(...ws), 0) : '-'}</b><span><i data-lucide="wind"></i>Angin km/j</span></div>
+      <div><b>${fmtN(mm, 1)}</b><span><i data-lucide="cloud-rain"></i>Hujan mm</span></div>
+    </div>
+    <div style="flex:1;min-width:0"><div class="cw-sl">${sl.map(r => { const q = CW_KODE(r.kode_cuaca); const isNow = r === cur;
+      return `<div class="cw-x ${q[1] === 'p' ? 'p' : q[1] === 'r' ? 'r' : ''} ${isNow ? 'now' : ''}" title="${esc(r.cuaca || '')}">${jam(r._t)}<i data-lucide="${q[0]}"></i><b>${fmtN(+r.suhu, 0)}°</b>${+r.hujan_mm ? `<i>${fmtN(+r.hujan_mm, 1)} mm</i>` : ''}</div>`; }).join('')}</div>
+      <div class="cw-src">Sumber: BMKG · prakiraan diperbarui otomatis</div></div>
+  </div>`;
+}
 function pPeta(pg) {
   if (!ST.pDate) {
     const c = currentShift(); const dates = uniq(D.fuel.map(r => dkey(r.date))).sort();
@@ -1538,7 +1621,7 @@ function pPeta(pg) {
   const OLD = [['1', 'Command Center'], ['2', 'Papan Unit'], ['3', 'Pace Shift'], ['4', 'Rute Fuelman'], ['5', 'Zona Pit'], ['6', 'Shift 1 vs 2'], ['7', 'Kalender SLA']];
   const layH = `<div class="tabs play" id="pLay" title="Pilih tampilan">${[['8', 'kanban-square', 'Kanban Ops'], ['9', 'layout-grid', 'Kartu Armada'], ['10', 'radio-tower', 'Live Feed']].map(x => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><i data-lucide="${x[1]}"></i>${x[2]}</button>`).join('')}<select class="sel play-old" id="pLayOld"><option value="">Opsi sebelumnya…</option>${OLD.map(x => `<option value="${x[0]}" ${LAY === x[0] ? 'selected' : ''}>${x[0]}. ${x[1]}</option>`).join('')}</select></div>`;
   const barH = `<div class="pt-bars tabs" id="pType"><button data-v="ALL" class="ptb ${ST.pType === 'ALL' ? 'on' : ''}"><span class="n">Semua jenis</span><span class="v">${ok.length}/${list.length}</span><i style="--w:${pct}%;--c:${colP(pct)}"></i></button>${tStat.map(x => `<button data-v="${esc(x[0])}" class="ptb ${ST.pType === x[0] ? 'on' : ''}"><span class="n">${esc(x[0])}</span><span class="v">${x[2]}/${x[1]} · <b style="color:${colP(x[3])}">${fmtN(x[3], 0)}%</b></span><i style="--w:${x[3]}%;--c:${colP(x[3])}"></i></button>`).join('')}</div>`;
-  const barTop = `<div class="mr-bar"><span><i data-lucide="layout-template"></i>Tampilan</span>${layH}</div>`;
+  const barTop = `<div class="mr-bar"><span><i data-lucide="layout-template"></i>Tampilan</span>${layH}</div>` + cuacaH(ST.pDate, ST.pShift);
   const tglH = new Date(ST.pDate + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
   const sh0 = SHIFT_START[ST.pShift];
   const offOf = t => { const m = String(hhmm(t.done && t.done.last)).match(/(\d{1,2}):(\d{2})/); return m ? ((+m[1] - sh0 + 24) % 24) + (+m[2]) / 60 : null; };

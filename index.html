@@ -2255,7 +2255,7 @@ const DroneImg = L.Layer.extend({
   setOp(o) { if (this._i) this._i.style.opacity = o; }
 });
 if (ST.droneOn === undefined) { let v = null; try { v = localStorage.getItem('fog_drone'); } catch (e) {} ST.droneOn = v !== '0'; }
-if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring'); } catch (e) {} ST.droneMiring = v !== '0'; }
+if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring2'); } catch (e) {} ST.droneMiring = v === '1'; }
 if (ST.arShow === undefined) ST.arShow = false;
 if (ST.dronePerArea === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_perarea'); } catch (e) {} ST.dronePerArea = v === '1'; }
 if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_op'); } catch (e) {} ST.droneOp = v ? +v : .9; }
@@ -2290,7 +2290,7 @@ function dronePeta(map, AR) {
     d.querySelector('.dr-op').oninput = e => { ST.droneOp = e.target.value / 100; try { localStorage.setItem('fog_drone_op', ST.droneOp); } catch (e2) {} imgs.forEach(l => l.setOp(ST.droneOp)); };
     d.querySelector('.dr-gl').onclick = () => droneGaleri(null);
     const pa = d.querySelector('.dr-pa'); if (pa) pa.onclick = () => { ST.dronePerArea = !ST.dronePerArea; try { localStorage.setItem('fog_drone_perarea', ST.dronePerArea ? '1' : '0'); } catch (e) {} toast(ST.dronePerArea ? 'Foto per area ikut ditampilkan' : 'Hanya ortofoto site'); render(); };
-    d.querySelector('.dr-mr').onclick = () => { ST.droneMiring = !ST.droneMiring; try { localStorage.setItem('fog_drone_miring', ST.droneMiring ? '1' : '0'); } catch (e) {} toast(ST.droneMiring ? 'Foto miring ikut ditampilkan di peta (posisi perkiraan)' : 'Foto miring hanya di galeri'); render(); };
+    d.querySelector('.dr-mr').onclick = () => { ST.droneMiring = !ST.droneMiring; try { localStorage.setItem('fog_drone_miring2', ST.droneMiring ? '1' : '0'); } catch (e) {} toast(ST.droneMiring ? 'Foto miring ikut ditampilkan di peta (posisi perkiraan)' : 'Foto miring hanya di galeri'); render(); };
     d.querySelector('.dr-ar').onclick = () => { ST.arShow = !ST.arShow; render(); };
     const up = d.querySelector('.dr-up'); if (up) up.onclick = () => droneTambah(null);
     const ts = d.querySelector('.dr-ts'); if (ts) ts.onclick = () => droneTileAtur();

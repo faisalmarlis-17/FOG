@@ -2132,7 +2132,8 @@ function cuacaPeta(map, units, mk) {
   const chip = L.control({ position: 'topright' });
   // ringkasan per lokasi cuaca: kondisi + jumlah unit yang dinaungi (supaya terlihat Sulteng vs Sulsel)
   const perLok = new Map(); units.forEach(t => { const c = cuacaUnit(t); if (!c) return; const o = perLok.get(c._k) || { c, n: 0 }; o.n++; perLok.set(c._k, o); });
-  const rinci = [...perLok.values()].map(o => `<div class="mp-wx-r ${+o.c.kode_cuaca >= 60 ? 'wet' : ''}"><i data-lucide="${CW_KODE(o.c.kode_cuaca)[0]}"></i>${esc(o.c.lokasi || '')}: <b>${esc(o.c.cuaca || '-')}</b> · ${o.n} unit</div>`).join('');
+  kini.forEach(c => { if (!perLok.has(c._k)) perLok.set(c._k, { c, n: 0 }); });   // tampilkan semua lokasi, walau 0 unit
+  const rinci = [...perLok.values()].sort((a, b) => b.n - a.n).map(o => `<div class="mp-wx-r ${+o.c.kode_cuaca >= 60 ? 'wet' : ''}"><i data-lucide="${CW_KODE(o.c.kode_cuaca)[0]}"></i>${esc(o.c.lokasi || '')}: <b>${esc(o.c.cuaca || '-')}</b> · ${o.n} unit</div>`).join('');
   chip.onAdd = () => { const d = L.DomUtil.create('div', 'mp-wx ' + (kena.length ? parah : 'dry'));
     d.innerHTML = kena.length
       ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b>${hari ? ' · ' + tglTxt : ''} · ${kena.length} unit kena hujan</span>`

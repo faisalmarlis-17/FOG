@@ -2248,7 +2248,7 @@ const DroneImg = L.Layer.extend({
   setOp(o) { if (this._i) this._i.style.opacity = o; }
 });
 if (ST.droneOn === undefined) { let v = null; try { v = localStorage.getItem('fog_drone'); } catch (e) {} ST.droneOn = v !== '0'; }
-if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring'); } catch (e) {} ST.droneMiring = v === '1'; }
+if (ST.droneMiring === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_miring'); } catch (e) {} ST.droneMiring = v !== '0'; }
 if (ST.arShow === undefined) ST.arShow = false;
 if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_op'); } catch (e) {} ST.droneOp = v ? +v : .9; }
 function dronePeta(map, AR) {

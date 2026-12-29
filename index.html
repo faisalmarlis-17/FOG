@@ -895,6 +895,35 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .m9-area button svg{width:14px;height:14px;color:var(--ac)}.m9-area button b{font-weight:800;color:var(--ac)}.m9-area button em{font-style:normal;font-size:11px;color:var(--red);background:var(--red-soft);border-radius:99px;padding:1px 7px}
 .m9-area button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ac) 50%,transparent)}
 
+
+/* ---- kartu cuaca gaya weather app ---- */
+.cx{position:relative;overflow:hidden;border-radius:22px;margin:0 0 14px;color:#fff;display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:18px;padding:20px 22px;background:linear-gradient(180deg,#7d8ba1,#5f6e86);box-shadow:0 10px 30px -14px rgba(30,41,59,.55)}
+.cx-sun{background:linear-gradient(180deg,#3b9be0,#76c3ee)}.cx-cloud{background:linear-gradient(180deg,#6f8eb4,#9db4cf)}.cx-rain{}.cx-storm{background:linear-gradient(180deg,#465264,#66728a)}
+.cx-sun.cx-malam{background:linear-gradient(180deg,#1f3f68,#33618f)}.cx-cloud.cx-malam{background:linear-gradient(180deg,#30455f,#4d6684)}.cx-rain.cx-malam,.cx-cx.cx-malam{background:linear-gradient(180deg,#3d4a5e,#566479)}
+.cx-main{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1}
+.cx-top{display:flex;justify-content:center;width:100%;margin-bottom:4px}
+.cx .cw-tab button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff}.cx .cw-tab button.on{background:#fff;color:#334155;border-color:#fff}.cx .cw-s{color:#fff}
+.cx-lbl{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.85}
+.cx-lok{font-size:24px;font-weight:600;line-height:1.1}
+.cx-deg{font-size:84px;font-weight:300;line-height:.95;letter-spacing:-.03em;margin:4px 0 2px}
+.cx-kon{font-size:21px;font-weight:700}.cx-hl{font-size:15px;font-weight:700;opacity:.95}
+.cx-side{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cx-warn{border-radius:18px;padding:14px 16px;background:#d0302a;box-shadow:0 6px 18px -8px rgba(127,29,29,.6)}.cx-warn.amber{background:#c2650f}
+.cx-wk{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em}.cx-wk svg{width:15px;height:15px}
+.cx-wt{font-size:20px;font-weight:800;line-height:1.25;margin:6px 0 6px}.cx-wd{font-size:13.5px;line-height:1.45;opacity:.97;margin-top:3px}
+.cx-ok{display:flex;align-items:center;gap:8px;border-radius:16px;padding:11px 14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);font-size:13.5px;font-weight:600}.cx-ok svg{width:18px;height:18px}
+.cx-box{border-radius:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:12px 14px;backdrop-filter:blur(6px)}
+.cx-now{font-size:14px;line-height:1.45;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.25)}
+.cx-hr{display:flex;gap:6px;overflow-x:auto;padding-top:10px;scrollbar-width:none}.cx-hr::-webkit-scrollbar{display:none}
+.cx-h{flex:none;min-width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
+.cx-h span{font-weight:700}.cx-h svg{width:28px;height:28px;color:#a7f3e9}.cx-h em{font-style:normal;font-size:11px;font-weight:800;color:#a7f3e9;min-height:14px}.cx-h b{font-size:18px;font-weight:600}
+.cx-src{text-align:right;font-size:11px;opacity:.75}
+.cx-rain{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cx-rain i{position:absolute;top:-20%;width:2px;height:22px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55));transform:rotate(12deg);animation:cxRain 1.1s linear infinite}
+@keyframes cxRain{to{transform:translate(-26px,140%) rotate(12deg);top:110%}}
+@media (prefers-reduced-motion:reduce){.cx-rain{display:none}}
+.cx-empty{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}.cx-e{display:flex;align-items:center;gap:8px;font-size:13px}.cx-e svg{width:18px;height:18px}
+@media (max-width:900px){.cx{grid-template-columns:1fr;padding:18px 14px;gap:14px}.cx-deg{font-size:76px}.cx-wt{font-size:18px}}
 /* ---- cuaca BMKG ---- */
 .cw{display:flex;gap:14px;align-items:stretch;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
 .cw-now{display:flex;align-items:center;gap:12px;min-width:230px;padding-right:14px;border-right:1px dashed var(--line,#e5e7eb)}
@@ -910,6 +939,7 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .cw-x i{font-style:normal;font-size:10px;color:#1d4ed8;font-weight:700}
 .cw-w{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:2px 7px}.cw-w svg{width:12px;height:12px}
 .cw-src{font-size:10px;color:var(--mut,#94a3b8);margin-top:3px}
+.cw-tab{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 2px}.cw-tab button{border:1px solid var(--line,#e2e8f0);background:var(--bg2,#f8fafc);color:var(--mut,#475569);font:inherit;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px;cursor:pointer}.cw-tab button.on{background:var(--teal,#0f766e);border-color:var(--teal,#0f766e);color:#fff}
 .cw-e{flex:1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut,#64748b)}.cw-e svg{width:16px;height:16px}
 @media (max-width:900px){.cw{flex-wrap:wrap}.cw-now{border-right:0;min-width:0;width:100%;padding:0}.cw-stat{border-right:0;padding:0;width:100%;justify-content:space-between}.cw-sl{width:100%;flex:none}}
 .wa-b{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#22c55e;border-radius:5px;padding:1px 5px;vertical-align:1px}</style>
@@ -1530,54 +1560,96 @@ const CW_KODE = c => { c = +c;
   if (c === 2) return ['cloud-sun', ''];
   return ['sun', 's'];
 };
+// lokasi cuaca (Bahodopi / Bungku Tengah / Mahalona …) — dipilih lewat tab, diingat di browser
+function cwLokasi() {
+  const m = new Map();
+  (R.cuaca_bmkg || []).forEach(r => { const k = r.kode || r.lokasi || '-'; if (!m.has(k)) m.set(k, r.lokasi || k); });
+  return [...m.entries()];
+}
+function cwAktif() {
+  const L = cwLokasi(); if (!L.length) return null;
+  if (!ST.cwLok) { try { ST.cwLok = localStorage.getItem('cwLok'); } catch (e) {} }
+  return L.some(x => x[0] === ST.cwLok) ? ST.cwLok : L[0][0];
+}
+window.cwPilih = k => { ST.cwLok = k; try { localStorage.setItem('cwLok', k); } catch (e) {} render(); };
 function cuacaShift(date, shift) {
+  const lok = cwAktif();
   const a = new Date(date + 'T' + String(SHIFT_START[shift]).padStart(2, '0') + ':00:00');
   const b = new Date(a.getTime() + 12 * 3600e3);
   // slot 3 jam yang beririsan dengan jam shift
-  return (R.cuaca_bmkg || []).map(r => Object.assign({}, r, { _t: new Date(r.waktu) }))
+  return (R.cuaca_bmkg || []).filter(r => (r.kode || r.lokasi || '-') === lok).map(r => Object.assign({}, r, { _t: new Date(r.waktu) }))
     .filter(r => !isNaN(r._t) && r._t.getTime() + 3 * 3600e3 > a.getTime() && r._t < b)
     .sort((x, y) => x._t - y._t);
 }
+function cwTabs() {
+  const L = cwLokasi(), a = cwAktif();
+  return L.length > 1 ? `<div class="cw-tab">${L.map(x => `<button class="${x[0] === a ? 'on' : ''}" onclick="cwPilih('${esc(String(x[0])).replace(/'/g, '')}')">${esc(x[1])}</button>`).join('')}</div>` : `<div class="cw-s" style="font-weight:700">${esc((L[0] || ['', ''])[1])}</div>`;
+}
 function cuacaH(date, shift) {
   if (!('cuaca_bmkg' in R)) return '';
-  const sl = cuacaShift(date, shift);
-  const jam = d => String(d.getHours()).padStart(2, '0') + ':00';
+  const lok = cwAktif();
+  const all = (R.cuaca_bmkg || []).filter(r => (r.kode || r.lokasi || '-') === lok)
+    .map(r => Object.assign({}, r, { _t: new Date(r.waktu) })).filter(r => !isNaN(r._t)).sort((a, b) => a._t - b._t);
+  const jam = d => String(d.getHours()).padStart(2, '0');
+  const now = Date.now(), today = new Date().toISOString().slice(0, 10) === date || dkey(new Date()) === date;
+  const inSlot = r => now >= r._t.getTime() && now < r._t.getTime() + 3 * 3600e3;
+  // strip: hari ini → dari slot sekarang 24 jam ke depan; tanggal lain → slot shift yang dipilih
+  let sl = today ? all.filter(r => r._t.getTime() + 3 * 3600e3 > now).slice(0, 9) : cuacaShift(date, shift);
   if (!sl.length) {
-    const ada = (R.cuaca_bmkg || []).length;
-    return `<div class="cw"><div class="cw-e"><i data-lucide="cloud-off"></i>${ada ? 'Belum ada data cuaca BMKG untuk shift ini (riwayat cuaca mulai tersimpan sejak fitur dipasang).' : 'Data cuaca BMKG belum masuk — cek kode desa di tabel fog_setting (Supabase).'}</div></div>`;
+    return `<div class="cx cx-empty"><div class="cx-top">${cwTabs()}</div><div class="cx-e"><i data-lucide="cloud-off"></i>${all.length ? 'Belum ada data cuaca BMKG untuk tanggal / shift ini — riwayat tersimpan sejak fitur dipasang.' : 'Data cuaca BMKG belum masuk — cek kode desa di tabel fog_cuaca_lokasi (Supabase).'}</div></div>`;
   }
-  const now = Date.now();
-  const cur = sl.find(r => now >= r._t.getTime() && now < r._t.getTime() + 3 * 3600e3);
-  const hujan = sl.filter(r => +r.kode_cuaca >= 60);
-  const petir = sl.filter(r => +r.kode_cuaca >= 95);
-  // kondisi dominan: yang paling parah dulu (petir > hujan > lainnya terbanyak)
-  const dom = petir[0] || hujan.sort((x, y) => (+y.kode_cuaca) - (+x.kode_cuaca))[0] || (() => {
-    const cnt = {}; sl.forEach(r => { cnt[r.cuaca] = (cnt[r.cuaca] || 0) + 1; });
-    const top = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0]; return sl.find(r => r.cuaca === top);
-  })();
-  const k = CW_KODE(dom.kode_cuaca);
-  const cls = k[1] === 'p' ? 'storm' : k[1] === 'r' ? 'rain' : k[1] === 's' ? 'sun' : '';
-  const t = sl.map(r => +r.suhu).filter(v => !isNaN(v));
-  const hu = sl.map(r => +r.kelembapan).filter(v => !isNaN(v));
-  const ws = sl.map(r => +r.angin_kmh).filter(v => !isNaN(v));
-  const mm = sl.reduce((s, r) => s + (+r.hujan_mm || 0), 0);
-  const lok = sl[0].lokasi || 'Site';
-  const warn = petir.length ? `<span class="cw-w"><i data-lucide="triangle-alert"></i>Ada petir — refueling di area terbuka perlu ditunda saat petir</span>`
-    : hujan.length ? `<span class="cw-w"><i data-lucide="umbrella"></i>Hujan ${hujan.length * 3} jam — antisipasi refueling terlambat</span>` : '';
-  return `<div class="cw">
-    <div class="cw-now"><div class="cw-ic ${cls}"><i data-lucide="${k[0]}"></i></div><div>
-      <div class="cw-k">Cuaca shift ${shift} · ${esc(lok)}</div>
-      <div class="cw-t">${esc(dom.cuaca || '-')}</div>
-      <div class="cw-s">${cur ? 'Sekarang ' + esc(cur.cuaca || '') + ' · ' + fmtN(+cur.suhu, 0) + '°C' : 'Prakiraan BMKG per 3 jam'}</div>${warn}</div></div>
-    <div class="cw-stat">
-      <div><b>${t.length ? fmtN(Math.min(...t), 0) + '–' + fmtN(Math.max(...t), 0) + '°' : '-'}</b><span><i data-lucide="thermometer"></i>Suhu</span></div>
-      <div><b>${hu.length ? fmtN(hu.reduce((a, b) => a + b, 0) / hu.length, 0) + '%' : '-'}</b><span><i data-lucide="droplets"></i>Lembap</span></div>
-      <div><b>${ws.length ? fmtN(Math.max(...ws), 0) : '-'}</b><span><i data-lucide="wind"></i>Angin km/j</span></div>
-      <div><b>${fmtN(mm, 1)}</b><span><i data-lucide="cloud-rain"></i>Hujan mm</span></div>
+  const cur = sl.find(inSlot) || sl[0];
+  const day = all.filter(r => dkey(r._t) === dkey(cur._t));
+  const tt = day.map(r => +r.suhu).filter(v => !isNaN(v));
+  const kc = +cur.kode_cuaca;
+  const malam = cur._t.getHours() >= 18 || cur._t.getHours() < 6;
+  const tema = kc >= 95 ? 'storm' : kc >= 60 ? 'rain' : kc >= 3 || kc === 45 ? 'cloud' : 'sun';
+  const hujanAnim = kc >= 60;
+  // ---- peringatan: cari kejadian terburuk di strip ----
+  const mmJam = r => (+r.hujan_mm || 0) / 3;
+  const petir = sl.find(r => +r.kode_cuaca >= 95);
+  const lebat = sl.find(r => +r.kode_cuaca === 63 || +r.kode_cuaca === 65 || mmJam(r) >= 5);
+  const hujan = sl.find(r => +r.kode_cuaca >= 60);
+  const angin = sl.find(r => +r.angin_kmh >= 30);
+  const kabut = sl.find(r => +r.kode_cuaca === 45);
+  const pk = r => (inSlot(r) ? 'saat ini' : 'sekitar pukul ' + jam(r._t) + '.00');
+  let W = null;
+  if (petir) W = { c: 'red', t: `Potensi badai petir ${pk(petir)}`,
+    d: `${mmJam(petir) ? 'Curah hujan ±' + fmtN(mmJam(petir), 1) + ' mm/jam. ' : ''}Petir berbahaya untuk refueling di area terbuka; jalan tambang bisa licin.`,
+    s: 'Hentikan refueling di area terbuka saat petir, unit & fuel truck menjauh dari tiang/pohon tinggi, lanjutkan 30 menit setelah petir terakhir.' };
+  else if (lebat) W = { c: 'red', t: `Hujan lebat ${pk(lebat)}`,
+    d: `Curah hujan ±${fmtN(Math.max(mmJam(lebat), 1), 1)} mm/jam. Jalan tanah & tanjakan menuju site bisa licin; kurangi kecepatan.`,
+    s: 'Jaga jarak aman, nyalakan lampu, hindari menyeberang sungai/jalan tergenang. Antisipasi refueling terlambat.' };
+  else if (angin) W = { c: 'amber', t: `Angin kencang ${pk(angin)}`, d: `Embusan angin hingga ${fmtN(+angin.angin_kmh, 0)} km/j.`,
+    s: 'Waspadai percikan saat pengisian, pastikan nozzle & tutup tangki terpasang rapat.' };
+  else if (hujan) W = { c: 'amber', t: `Hujan ${pk(hujan)}`, d: `${esc(hujan.cuaca || 'Hujan')}${mmJam(hujan) ? ' · ±' + fmtN(mmJam(hujan), 1) + ' mm/jam' : ''}. Jalan bisa licin.`,
+    s: 'Kurangi kecepatan fuel truck, nyalakan lampu, cek area pengisian bebas genangan.' };
+  else if (kabut) W = { c: 'amber', t: `Kabut ${pk(kabut)}`, d: `Jarak pandang ${esc(kabut.jarak_pandang || 'terbatas')}.`, s: 'Nyalakan lampu & rotary, kurangi kecepatan.' };
+  const kini = `${esc(cur.cuaca || '-')} ${inSlot(cur) ? 'saat ini' : 'pukul ' + jam(cur._t) + '.00'}.` +
+    (isNaN(+cur.angin_kmh) ? '' : ` Embusan angin hingga ${fmtN(Math.max(...sl.slice(0, 3).map(r => +r.angin_kmh || 0)), 0)} km/j.`) +
+    (isNaN(+cur.kelembapan) ? '' : ` Kelembapan ${fmtN(+cur.kelembapan, 0)}%.`);
+  const ic = r => CW_KODE(r.kode_cuaca)[0];
+  const upd = all.reduce((m, r) => (r.diperbarui && r.diperbarui > m ? r.diperbarui : m), '');
+  const updT = upd ? new Date(upd).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+  return `<div class="cx cx-${tema} ${malam ? 'cx-malam' : ''}">
+    ${hujanAnim ? `<div class="cx-rain" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 4.6 + (k % 3) * 1.3) % 100}%;animation-delay:${(k * 0.37) % 2}s;animation-duration:${0.9 + (k % 5) * 0.15}s"></i>`).join('')}</div>` : ''}
+    <div class="cx-main">
+      <div class="cx-top">${cwTabs()}</div>
+      <div class="cx-lbl">SITE</div>
+      <div class="cx-lok">${esc(cur.lokasi || 'Site')}</div>
+      <div class="cx-deg">${fmtN(+cur.suhu, 0)}°</div>
+      <div class="cx-kon">${esc(cur.cuaca || '-')}</div>
+      <div class="cx-hl">${tt.length ? `T:${fmtN(Math.max(...tt), 0)}° R:${fmtN(Math.min(...tt), 0)}°` : ''}</div>
     </div>
-    <div style="flex:1;min-width:0"><div class="cw-sl">${sl.map(r => { const q = CW_KODE(r.kode_cuaca); const isNow = r === cur;
-      return `<div class="cw-x ${q[1] === 'p' ? 'p' : q[1] === 'r' ? 'r' : ''} ${isNow ? 'now' : ''}" title="${esc(r.cuaca || '')}">${jam(r._t)}<i data-lucide="${q[0]}"></i><b>${fmtN(+r.suhu, 0)}°</b>${+r.hujan_mm ? `<i>${fmtN(+r.hujan_mm, 1)} mm</i>` : ''}</div>`; }).join('')}</div>
-      <div class="cw-src">Sumber: BMKG · prakiraan diperbarui otomatis</div></div>
+    <div class="cx-side">
+      ${W ? `<div class="cx-warn ${W.c}"><div class="cx-wk"><i data-lucide="triangle-alert"></i>PERINGATAN CUACA</div><div class="cx-wt">${W.t}</div><div class="cx-wd">${W.d}</div><div class="cx-wd"><b>Saran:</b> ${W.s}</div></div>`
+        : `<div class="cx-ok"><i data-lucide="shield-check"></i>Tidak ada peringatan cuaca — aman untuk refueling.</div>`}
+      <div class="cx-box">
+        <div class="cx-now">${kini}</div>
+        <div class="cx-hr">${sl.map(r => `<div class="cx-h"><span>${inSlot(r) ? 'Sekarang' : jam(r._t)}</span><i data-lucide="${ic(r)}"></i><em>${+r.hujan_mm ? fmtN(+r.hujan_mm, 1) + ' mm' : (isNaN(+r.awan) ? '' : fmtN(+r.awan, 0) + '%')}</em><b>${fmtN(+r.suhu, 0)}°</b></div>`).join('')}</div>
+      </div>
+      <div class="cx-src">BMKG${updT ? ' · ' + updT : ''}${today ? '' : ' · Shift ' + shift}</div>
+    </div>
   </div>`;
 }
 function pPeta(pg) {

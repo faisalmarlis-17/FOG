@@ -1035,6 +1035,9 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .dr-h.m span{background:#0d9488;color:#fff;width:34px;height:34px;margin:-4px}
 .dr-h.e span{width:18px;height:18px;margin:4px;border-radius:5px;background:#0d9488;border-color:#fff;cursor:move}
 .dr-h{touch-action:none}
+#map.dr-edit .leaflet-marker-icon:not(.dr-h){opacity:.25;pointer-events:none!important}
+#map.dr-edit .leaflet-overlay-pane path{pointer-events:none!important}
+#map.dr-edit .leaflet-tooltip{opacity:.35!important}\n#map.dr-edit .dr-ctl{display:none}
 .dr-form{width:min(420px,100%);background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:11px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .dr-form h3{margin:0;display:flex;align-items:center;gap:7px;font-size:16px;color:#0f172a}.dr-form h3 svg{color:#0d9488}
 .dr-form>label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#475569}
@@ -1232,6 +1235,7 @@ const SOURCES = [
   ['refuel_wa', 'Foto WA (Fonnte + AI)', 'Rekap pengeluaran', 'Pengisian unit dari screenshot rekap yang dikirim ke grup WA'],
   ['cuaca_bmkg', 'Cuaca BMKG', 'Prakiraan cuaca', 'Prakiraan cuaca BMKG per 3 jam, otomatis tiap jam dari Supabase (simpan 2 tahun)'],
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
+  ['fog_setting', 'Pengaturan', 'Setting', 'Pengaturan dashboard (alamat lapisan foto drone, dll)'],
   ['foto_drone', 'Input dashboard', 'Foto drone', 'Foto drone per area (ditempel di Maps Refueling + galeri)'],
   ['area_site', 'Input dashboard', 'Area site', 'Batas area Pit, ROM, Disposal, Workshop, Office (digambar di Maps)'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
@@ -2039,16 +2043,18 @@ function pPeta(pg) {
 
   // ---- Leaflet map
   if (typeof L === 'undefined') return;
-  const map = L.map('map', { zoomControl: true, attributionControl: true }); ST.map = map;
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Esri World Imagery' });
-  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+  const map = L.map('map', { zoomControl: true, attributionControl: true, maxZoom: 22, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 }); ST.map = map;
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 22, maxNativeZoom: 19, attribution: 'Esri World Imagery' });
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 22, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
   const bases = { 'Satelit': sat, 'Peta jalan': osm };
   if (DRONE_TILE_URL) {
     const drone = L.tileLayer(DRONE_TILE_URL, { maxZoom: 22, maxNativeZoom: DRONE_MAX_ZOOM, attribution: 'Foto drone site' });
     bases['Foto drone'] = drone;
     sat.addTo(map); drone.addTo(map);          // satelit di bawah sebagai cadangan di luar area drone
   } else sat.addTo(map);
-  L.control.layers(bases, null, { position: 'topright' }).addTo(map);
+  const ovl = {};
+  try { const dt = droneTileLayer(); if (dt) { ovl['Foto drone (tile)'] = dt; dt.addTo(map); } } catch (e) { console.warn('droneTile', e); }
+  L.control.layers(bases, ovl, { position: 'topright' }).addTo(map);
   const prev = ST.prevDone || new Set(), nowDone = new Set();
   const mk = {};
   withPos.forEach(t => {
@@ -2217,10 +2223,11 @@ const DroneImg = L.Layer.extend({
     this._m = map; const pane = map.getPane('dronePane') || map.createPane('dronePane'); pane.style.zIndex = 390; pane.style.pointerEvents = 'none';
     const im = this._i = L.DomUtil.create('img', 'drone-img', pane); im.alt = ''; im.style.opacity = ST.droneOp;
     im.onload = () => { im.style.width = im.naturalWidth + 'px'; im.style.height = im.naturalHeight + 'px'; this._up(); };
-    im.onerror = () => { if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset', this._up, this); map.on('zoomstart', this._hide, this); this._up();
+    im.onerror = () => { if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset moveend resize', this._up, this); map.on('zoomstart', this._hide, this); this._up();
+    if (im.complete && im.naturalWidth) im.onload();
   },
-  onRemove(map) { map.off('zoomend viewreset', this._up, this); map.off('zoomstart', this._hide, this); if (this._i) this._i.remove(); this._i = null; },
-  _hide() { if (this._i) this._i.style.visibility = 'hidden'; },
+  onRemove(map) { map.off('zoomend viewreset moveend resize', this._up, this); map.off('zoomstart', this._hide, this); if (this._i) this._i.remove(); this._i = null; },
+  _hide() { if (!this._i) return; this._i.style.visibility = 'hidden'; clearTimeout(this._tm); this._tm = setTimeout(() => this._up(), 700); },
   _up() { const im = this._i, m = this._m; if (!im || !m || !im.naturalWidth || !this.d.t) return;
     const P = this.d.t.map(q => m.latLngToLayerPoint(q)), w = im.naturalWidth, hh = im.naturalHeight;
     const o = P[0]; im.style.transform = `translate(${o.x}px,${o.y}px) ` + droneH(w, hh, P.map(q => [q.x - o.x, q.y - o.y])); im.style.visibility = ''; },
@@ -2230,7 +2237,7 @@ const DroneImg = L.Layer.extend({
 if (ST.droneOn === undefined) { let v = null; try { v = localStorage.getItem('fog_drone'); } catch (e) {} ST.droneOn = v !== '0'; }
 if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fog_drone_op'); } catch (e) {} ST.droneOp = v ? +v : .9; }
 function dronePeta(map, AR) {
-  if (!('foto_drone' in R)) return;
+  if (!('foto_drone' in R) && !('fog_setting' in R)) return;
   const all = droneList(), boleh = droneBoleh(); if (!all.length && !boleh) return;
   if (R._err_foto_drone && !ST.droneErr) { ST.droneErr = 1; toast('Tabel foto_drone belum terbaca: jalankan SQL Foto Drone di Supabase', true); }
   const grp = L.layerGroup(), imgs = [];
@@ -2249,11 +2256,12 @@ function dronePeta(map, AR) {
   ctl.onAdd = () => { const d = L.DomUtil.create('div', 'dr-ctl' + (ST.droneOn ? ' on' : '')); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     d.innerHTML = `<button class="dr-tg" title="Tampilkan / sembunyikan foto drone"><i data-lucide="image"></i><span>Foto drone</span></button>
       <input class="dr-op" type="range" min="20" max="100" step="5" value="${Math.round(ST.droneOp * 100)}" title="Transparansi foto">
-      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button>` : ''}`;
+      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
     d.querySelector('.dr-tg').onclick = () => { ST.droneOn = !ST.droneOn; try { localStorage.setItem('fog_drone', ST.droneOn ? '1' : '0'); } catch (e) {} d.classList.toggle('on', ST.droneOn); if (ST.droneOn) grp.addTo(map); else map.removeLayer(grp); };
     d.querySelector('.dr-op').oninput = e => { ST.droneOp = e.target.value / 100; try { localStorage.setItem('fog_drone_op', ST.droneOp); } catch (e2) {} imgs.forEach(l => l.setOp(ST.droneOp)); };
     d.querySelector('.dr-gl').onclick = () => droneGaleri(null);
     const up = d.querySelector('.dr-up'); if (up) up.onclick = () => droneTambah(null);
+    const ts = d.querySelector('.dr-ts'); if (ts) ts.onclick = () => droneTileAtur();
     return d; };
   ctl.addTo(map);
   ST.droneMap = { map, grp, imgs };
@@ -2321,12 +2329,14 @@ function droneAtur(d) {
   let base = null; mv.addTo(hl).on('dragstart', () => { base = { c: ctr(), t: JSON.parse(JSON.stringify(t)) }; }).on('drag', e => { const q = e.target.getLatLng(), dy = q.lat - base.c[0], dx = q.lng - base.c[1]; t = base.t.map(p0 => [p0[0] + dy, p0[1] + dx]); lyr.setT(t); ulang(mv); });
   const putar = deg => { const z = map.getZoom(), P = t.map(q => map.project(q, z)), f = four().map(q => map.project(q, z)), C = f[0].add(f[1]).add(f[2]).add(f[3]).divideBy(4), a = deg * Math.PI / 180;
     t = P.map(p0 => { const v = p0.subtract(C), r = L.point(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a)).add(C), ll = map.unproject(r, z); return [ll.lat, ll.lng]; }); sync(); };
+  // selama mengatur: ikon unit & garis area dibuat transparan dan tidak bisa diklik supaya tidak menghalangi
+  const mapEl = document.getElementById('map'); mapEl.classList.add('dr-edit'); lyr.setOp(.8);
   const bar = document.createElement('div'); bar.className = 'dr-bar';
   bar.innerHTML = `<b><i data-lucide="move"></i>Atur posisi: ${esc(d.judul)}</b><span>Tarik <strong>bulatan sudut</strong> atau <strong>kotak di tengah garis hijau</strong> · geser ✥ untuk memindah</span>
     <button data-r="-90">⟲ 90°</button><button data-r="-5">⟲ 5°</button><button data-r="5">⟳ 5°</button><button data-r="90">⟳ 90°</button><button class="bt">Batal</button><button class="ok">Simpan posisi</button>`;
   document.getElementById('map').appendChild(bar); L.DomEvent.disableClickPropagation(bar);
   bar.querySelectorAll('[data-r]').forEach(b => b.onclick = () => putar(+b.dataset.r));
-  const selesai = () => { map.removeLayer(hl); bar.remove(); };
+  const selesai = () => { map.removeLayer(hl); bar.remove(); mapEl.classList.remove('dr-edit'); lyr.setOp(ST.droneOp); };
   bar.querySelector('.bt').onclick = () => { t = awal; lyr.setT(awal); selesai(); };
   bar.querySelector('.ok').onclick = async () => { const val = t.map(q => [+q[0].toFixed(7), +q[1].toFixed(7)]);
     const q = sb.from('foto_drone'); if (!q.update) return toast('Fitur simpan belum tersedia', true);
@@ -2404,6 +2414,39 @@ async function fmsLive() {
   } catch (e) { console.warn('fmsLive', e); } finally { fmsLiveJalan = false; }
 }
 setInterval(fmsLive, 5000);
+
+/* ---------- LAPISAN TILE FOTO DRONE (ortofoto) ---------- */
+function fogSet(k) { const r = (R.fog_setting || []).find(x => x.nama === k); return r ? String(r.nilai || '').trim() : ''; }
+function droneTileLayer() {
+  const url = fogSet('drone_tile_url'); if (!url || !/\{z\}/.test(url) || !/\{x\}/.test(url) || !/\{y\}/.test(url)) return null;
+  const mz = +fogSet('drone_tile_maxzoom') || 20;
+  const pane = 'droneTilePane';
+  return L.tileLayer(url, { maxZoom: 22, maxNativeZoom: mz, minZoom: 10, pane: 'tilePane', zIndex: 5, attribution: 'Foto drone site', crossOrigin: true, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' })
+    .on('tileerror', () => { if (!ST.dtErr) { ST.dtErr = 1; console.warn('tile foto drone gagal dimuat'); } });
+}
+async function droneTileAtur() {
+  if (!droneBoleh()) return toast('Hanya admin yang bisa mengubah pengaturan ini', true);
+  document.querySelector('.dr-dlg')?.remove();
+  const d = document.createElement('div'); d.className = 'dr-lb dr-dlg';
+  d.innerHTML = `<form class="dr-form"><h3><i data-lucide="layers"></i>Lapisan foto drone (tile)</h3>
+    <p style="margin:0;font-size:12px;color:#64748b">Alamat tile berformat <b>{z}/{x}/{y}</b>. Isi hanya kalau pemilik layanan peta sudah mengizinkan dipakai di dashboard ini. Alamat disimpan di Supabase (hanya bisa dibaca user yang login), bukan di file GitHub.</p>
+    <label>Alamat tile<input name="u" placeholder="https://…/{z}/{x}/{y}.webp?key=…" value="${esc(fogSet('drone_tile_url'))}"></label>
+    <label>Zoom maksimum asli<input name="z" type="number" min="14" max="22" value="${esc(fogSet('drone_tile_maxzoom') || '20')}"></label>
+    <div class="bt"><button type="button" class="hp" style="margin-right:auto;color:#dc2626;border-color:#fecaca">Kosongkan</button><button type="button" class="no">Batal</button><button class="ok">Simpan</button></div></form>`;
+  document.body.appendChild(d); if (window.lucide) lucide.createIcons();
+  const f = d.querySelector('form'); d.querySelector('.no').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
+  const simpan = async (u, z) => {
+    const rows = [{ nama: 'drone_tile_url', nilai: u }, { nama: 'drone_tile_maxzoom', nilai: String(z || 20) }];
+    const q = sb.from('fog_setting'); if (!q.upsert) return toast('Fitur simpan belum tersedia', true);
+    const { error } = await q.upsert(rows, { onConflict: 'nama' });
+    if (error) return toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Tabel fog_setting belum dibuat. Jalankan SQL Foto Drone Tile di Supabase.' : 'Gagal menyimpan: ' + error.message, true);
+    R.fog_setting = await fetchAll('fog_setting'); d.remove(); toast(u ? 'Lapisan foto drone tersimpan' : 'Lapisan foto drone dikosongkan'); render();
+  };
+  d.querySelector('.hp').onclick = () => simpan('', 20);
+  f.onsubmit = e => { e.preventDefault(); const u = f.u.value.trim();
+    if (u && !(/^https:\/\//.test(u) && /\{z\}/.test(u) && /\{x\}/.test(u) && /\{y\}/.test(u))) return toast('Alamat harus diawali https:// dan berisi {z}, {x}, {y}', true);
+    simpan(u, +f.z.value); };
+}
 function cuacaPeta(map, units, mk) {
   if (!('cuaca_bmkg' in R)) return;   // posisi unit di peta selalu posisi terkini, jadi cuaca yang dipakai juga kondisi terkini
   const kini = cuacaKini(ST.pDate), hari = dkey(new Date()) !== ST.pDate;

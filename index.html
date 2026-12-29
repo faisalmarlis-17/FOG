@@ -896,10 +896,27 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .m9-area button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ac) 50%,transparent)}
 
 
+
+/* ---- hujan di peta ---- */
+.mp-wx{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);color:#0f172a;border-radius:12px;padding:6px 10px;font-size:12px;box-shadow:0 4px 14px -6px rgba(15,23,42,.45);margin-top:8px!important}
+.mp-wx svg{width:18px;height:18px;color:#0369a1}.mp-wx.rain,.mp-wx.heavy{background:#1d4ed8;color:#fff}.mp-wx.rain svg,.mp-wx.heavy svg{color:#bfdbfe}.mp-wx.storm{background:#b45309;color:#fff}.mp-wx.storm svg{color:#fde68a}
+.mp-rain{position:absolute;inset:0;z-index:450;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(30,58,95,.18),rgba(30,58,95,.05))}
+.mp-rain.heavy,.mp-rain.storm{background:linear-gradient(180deg,rgba(15,23,42,.30),rgba(15,23,42,.10))}
+.mp-rain i{position:absolute;top:-12%;width:1.6px;height:20px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(219,234,254,.85));transform:rotate(14deg);animation:mpRain .8s linear infinite}
+.mp-rain.heavy i,.mp-rain.storm i{height:28px;width:2px}
+@keyframes mpRain{to{top:108%;margin-left:-40px}}
+.mp-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:mpFlash 7s infinite}
+@keyframes mpFlash{0%,92%,100%{opacity:0}93%{opacity:.55}94%{opacity:.05}95.5%{opacity:.4}97%{opacity:0}}
+.mp-zone{animation:mpZone 3.2s ease-in-out infinite}.mp-zone.storm{animation-duration:1.8s}
+@keyframes mpZone{0%,100%{fill-opacity:.12;stroke-opacity:.6}50%{fill-opacity:.26;stroke-opacity:1}}
+.mp-drop-w{background:none;border:0}
+.mp-drop{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#2563eb;color:#fff;font-size:8px;box-shadow:0 0 0 2px #fff;animation:mpDrop 1.4s ease-in-out infinite}.mp-drop.storm{background:#d97706}
+@keyframes mpDrop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.mp-rain i,.mp-flash,.mp-zone,.mp-drop{animation:none}.mp-rain i{display:none}}
 /* ---- kartu cuaca gaya weather app ---- */
 .cx{position:relative;overflow:hidden;border-radius:22px;margin:0 0 14px;color:#fff;display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:18px;padding:20px 22px;background:linear-gradient(180deg,#7d8ba1,#5f6e86);box-shadow:0 10px 30px -14px rgba(30,41,59,.55)}
-.cx-sun{background:linear-gradient(180deg,#3b9be0,#76c3ee)}.cx-cloud{background:linear-gradient(180deg,#6f8eb4,#9db4cf)}.cx-rain{}.cx-storm{background:linear-gradient(180deg,#465264,#66728a)}
-.cx-sun.cx-malam{background:linear-gradient(180deg,#1f3f68,#33618f)}.cx-cloud.cx-malam{background:linear-gradient(180deg,#30455f,#4d6684)}.cx-rain.cx-malam,.cx-cx.cx-malam{background:linear-gradient(180deg,#3d4a5e,#566479)}
+.cx-t-sun{background:linear-gradient(180deg,#3b9be0,#76c3ee)}.cx-t-cloud{background:linear-gradient(180deg,#6f8eb4,#9db4cf)}.cx-t-storm{background:linear-gradient(180deg,#465264,#66728a)}
+.cx-t-sun.cx-malam{background:linear-gradient(180deg,#1f3f68,#33618f)}.cx-t-cloud.cx-malam{background:linear-gradient(180deg,#30455f,#4d6684)}.cx-t-rain.cx-malam{background:linear-gradient(180deg,#3d4a5e,#566479)}
 .cx-main{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1}
 .cx-top{display:flex;justify-content:center;width:100%;margin-bottom:4px}
 .cx .cw-tab button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff}.cx .cw-tab button.on{background:#fff;color:#334155;border-color:#fff}.cx .cw-s{color:#fff}
@@ -1635,7 +1652,7 @@ function cuacaH(date, shift) {
   const ic = r => CW_KODE(r.kode_cuaca)[0];
   const upd = all.reduce((m, r) => (r.diperbarui && r.diperbarui > m ? r.diperbarui : m), '');
   const updT = upd ? new Date(upd).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
-  return `<div class="cx cx-${tema} ${malam ? 'cx-malam' : ''}">
+  return `<div class="cx cx-t-${tema} ${malam ? 'cx-malam' : ''}">
     ${hujanAnim ? `<div class="cx-rain" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 4.6 + (k % 3) * 1.3) % 100}%;animation-delay:${(k * 0.37) % 2}s;animation-duration:${0.9 + (k % 5) * 0.15}s"></i>`).join('')}</div>` : ''}
     <div class="cx-main">
       <div class="cx-top">${cwTabs()}</div>
@@ -2039,10 +2056,72 @@ function pPeta(pg) {
     const sync = () => m2.setView(map.getCenter(), map.getZoom(), { animate: false });
     map.on('move zoom', sync); setTimeout(() => { m2.invalidateSize(); sync(); }, 320);
   }
+  try { cuacaPeta(map, withPos, mk); } catch (e) { console.warn('cuacaPeta', e); }
   lblToggle();
   setTimeout(() => map.invalidateSize(), 300);
 }
 
+
+/* ---------- HUJAN DI PETA (live dari cuaca BMKG) ---------- */
+function cuacaKini() {
+  // kondisi slot 3 jam yang sedang berjalan per lokasi (+ koordinat desa dari BMKG kalau ada)
+  const now = Date.now(), per = new Map();
+  (R.cuaca_bmkg || []).forEach(r => {
+    const t = new Date(r.waktu).getTime(); if (isNaN(t)) return;
+    const k = r.kode || r.lokasi || '-';
+    if (now >= t && now < t + 3 * 3600e3) per.set(k, Object.assign({}, r, { _k: k }));
+  });
+  return [...per.values()].map(r => Object.assign(r, { lat: r.lat != null ? +r.lat : null, lon: r.lon != null ? +r.lon : null }));
+}
+function cuacaPeta(map, units, mk) {
+  if (!('cuaca_bmkg' in R) || dkey(new Date()) !== ST.pDate) return;   // hanya untuk hari ini (kondisi live)
+  const kini = cuacaKini(); if (!kini.length) return;
+  const basah = r => +r.kode_cuaca >= 60;
+  const geo = kini.filter(r => r.lat != null && r.lon != null && !isNaN(r.lat) && !isNaN(r.lon));
+  // setiap unit memakai cuaca lokasi BMKG terdekat (≤ 35 km); tanpa koordinat → pakai lokasi yang dipilih di kartu cuaca
+  const aktif = kini.find(r => r._k === cwAktif()) || kini[0];
+  const dist = (a, b, c, d) => { const R6 = 6371, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180;
+    const q = Math.sin(x / 2) ** 2 + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) ** 2; return 2 * R6 * Math.asin(Math.sqrt(q)); };
+  const cuacaUnit = t => {
+    if (!geo.length) return aktif;
+    let best = null, bd = 1e9; geo.forEach(r => { const d = dist(t.lat, t.lng, r.lat, r.lon); if (d < bd) { bd = d; best = r; } });
+    return bd <= 35 ? best : aktif;
+  };
+  const kena = [];
+  units.forEach(t => { const c = cuacaUnit(t); if (c && basah(c)) kena.push({ t, c }); });
+  const parah = kena.some(x => +x.c.kode_cuaca >= 95) ? 'storm' : kena.some(x => +x.c.kode_cuaca === 63 || +x.c.kode_cuaca === 65 || (+x.c.hujan_mm || 0) >= 15) ? 'heavy' : 'rain';
+  // chip kondisi di peta
+  const chip = L.control({ position: 'topright' });
+  chip.onAdd = () => { const d = L.DomUtil.create('div', 'mp-wx ' + (kena.length ? parah : 'dry'));
+    d.innerHTML = kena.length
+      ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b> · ${kena.length} unit kena hujan</span>`
+      : `<i data-lucide="${CW_KODE(aktif.kode_cuaca)[0]}"></i><span><b>${esc(aktif.cuaca || '-')}</b> · ${fmtN(+aktif.suhu, 0)}° · tidak hujan</span>`;
+    return d; };
+  chip.addTo(map);
+  if (window.lucide) setTimeout(() => lucide.createIcons(), 0);
+  if (!kena.length) return;
+  // animasi rintik hujan di atas peta (tidak menghalangi klik)
+  const box = map.getContainer();
+  const lay = document.createElement('div'); lay.className = 'mp-rain ' + parah;
+  lay.innerHTML = Array.from({ length: parah === 'rain' ? 45 : 80 }, (_, k) => `<i style="left:${(k * 2.37 + (k % 7) * 3.1) % 100}%;animation-delay:${((k * 0.29) % 1.6).toFixed(2)}s;animation-duration:${(0.55 + (k % 5) * 0.12).toFixed(2)}s"></i>`).join('')
+    + (parah === 'storm' ? '<b class="mp-flash"></b>' : '');
+  box.appendChild(lay);
+  // zona awan hujan: lingkaran yang menutupi unit-unit yang kena hujan, per lokasi cuaca
+  const grup = new Map(); kena.forEach(x => { const g = grup.get(x.c._k) || []; g.push(x); grup.set(x.c._k, g); });
+  grup.forEach(g => {
+    const lat = g.reduce((s, x) => s + x.t.lat, 0) / g.length, lng = g.reduce((s, x) => s + x.t.lng, 0) / g.length;
+    const rad = Math.max(700, ...g.map(x => dist(lat, lng, x.t.lat, x.t.lng) * 1000 + 450));
+    const st = +g[0].c.kode_cuaca >= 95;
+    L.circle([lat, lng], { radius: rad, interactive: false, className: 'mp-zone' + (st ? ' storm' : ''), color: st ? '#f59e0b' : '#60a5fa', weight: 1.5, fillColor: st ? '#475569' : '#3b82f6', fillOpacity: 0.18 }).addTo(map);
+  });
+  // tanda tetes hujan di setiap unit yang kena + keterangan di popup
+  kena.forEach(({ t, c }) => {
+    L.marker([t.lat, t.lng], { interactive: false, keyboard: false, zIndexOffset: 900,
+      icon: L.divIcon({ className: 'mp-drop-w', html: `<span class="mp-drop ${+c.kode_cuaca >= 95 ? 'storm' : ''}">${+c.kode_cuaca >= 95 ? '⚡' : '💧'}</span>`, iconSize: [14, 14], iconAnchor: [-8, 30] }) }).addTo(map);
+    const m = mk[t.key]; const pp = m && m.getPopup();
+    if (pp) pp.setContent(String(pp.getContent()).replace(/<\/div>\s*$/, `<div class="r"><span>Cuaca</span><b style="color:#2563eb">${esc(c.cuaca || 'Hujan')} · ${esc(c.lokasi || '')}</b></div></div>`));
+  });
+}
 /* ===== IKON ALAT BERAT (SVG buatan sendiri) ===== */
 const EQ_Y = '#f5b301', EQ_D = '#2f2f33', EQ_W = '#a5d8ff';
 const EQ_SVG = {

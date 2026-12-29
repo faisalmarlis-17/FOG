@@ -1031,8 +1031,10 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .dr-bar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:1200;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 120px);background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 8px 26px rgba(15,23,42,.28)}
 .dr-bar b{display:flex;align-items:center;gap:5px;font-size:13px;color:#0f766e}.dr-bar b svg{width:15px;height:15px}
 .dr-bar>span{font-size:11px;color:#64748b;margin-right:4px}
-.dr-h span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #0d9488;color:#0f766e;font:700 14px/1 system-ui;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
-.dr-h.m span{background:#0d9488;color:#fff;width:30px;height:30px;margin:-2px}
+.dr-h span{display:grid;place-items:center;width:30px;height:30px;margin:-2px;border-radius:50%;background:#fff;border:2px solid #0d9488;color:#0f766e;font:700 14px/1 system-ui;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:grab}
+.dr-h.m span{background:#0d9488;color:#fff;width:34px;height:34px;margin:-4px}
+.dr-h.e span{width:18px;height:18px;margin:4px;border-radius:5px;background:#0d9488;border-color:#fff;cursor:move}
+.dr-h{touch-action:none}
 .dr-form{width:min(420px,100%);background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:11px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .dr-form h3{margin:0;display:flex;align-items:center;gap:7px;font-size:16px;color:#0f172a}.dr-form h3 svg{color:#0d9488}
 .dr-form>label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#475569}
@@ -1043,6 +1045,19 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .dr-form .jn b{display:block;font-size:12px;color:#0f172a}
 .dr-form .bt{display:flex;justify-content:flex-end;gap:8px}
 @media (max-width:640px){.dr-ctl span{display:none}.dr-bar>span{display:none}.dr-bar{max-width:calc(100% - 20px);top:auto;bottom:10px}.dr-lb{padding:0}.dr-lb-in{border-radius:0;height:100%}.dr-lb-img img{max-height:52vh}}
+
+/* peta live: panah arah hadap unit */
+.eq .eqa{position:absolute;left:50%;top:17px;width:0;height:0;z-index:1;transform:rotate(var(--a));transition:transform .8s}
+.eq .eqa::before{content:'';position:absolute;left:-7px;top:-31px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid #0ea5e9;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.eq.mv .eqa::before{border-bottom-color:#22c55e;animation:eqMv 1s ease-in-out infinite}
+@keyframes eqMv{50%{transform:translateY(-3px)}}
+.eq.flip svg{transform:scaleX(-1)}
+.mp-live{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);border-radius:999px;padding:5px 11px 5px 9px;font:700 11px/1 inherit;color:#0f172a;box-shadow:0 2px 10px rgba(15,23,42,.2);margin-bottom:6px!important}
+.mp-live i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:lvP 2s infinite}
+.mp-live.lama i{background:#f59e0b;animation:none}
+@keyframes lvP{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.mp-live.pulse{animation:lvF .6s}
+@keyframes lvF{from{background:#dcfce7}to{background:rgba(255,255,255,.95)}}
 </style>
 </head>
 <body>
@@ -1522,7 +1537,7 @@ function normalize() {
       rep: r.instalation_date ? { inst: parseD(r.instalation_date), repl: parseD(r.replacement_date), days: toNum(r.lifetime_days), price: toNum(r.price_replacement_rupiah), remark: r.remark || '', av: [toNum(r.av_after_filter_4), toNum(r.av_after_filter_6), toNum(r.av_after_filter_14)] } : null
     })).filter(r => r.date);
   });
-  D.fms = (R.fms_units || []).map(r => ({ unit: r.unit || '', jenis: r.jenis || null, lat: toNum(r.lat), lng: toNum(r.lng), status: r.status || '', upd: r.updated || '', sync: r.synced_at || '' })).filter(r => r.unit);
+  D.fms = (R.fms_units || []).map(r => ({ unit: r.unit || '', jenis: r.jenis || null, lat: toNum(r.lat), lng: toNum(r.lng), status: r.status || '', upd: r.updated || '', sync: r.synced_at || '', arah: toNum(r.arah), spd: toNum(r.speed) })).filter(r => r.unit);
   D.supp = (R.filter_supplier || []).map(r => ({ date: parseD(r.date), time: r.time, shift: r.shift, ft: r.no_unit_fuel_truck || '-', c: [toNum(r.contaminant_4), toNum(r.contaminant_6), toNum(r.contaminant_14)].map(v => v || null), wsat: toNum(r.af_water_satiration), remarks: r.remarks || '' })).filter(r => r.date);
 
   D.oli = (R.ogdc_ss6 || []).map(r => ({ date: parseD(r.date), loc: LOC_ALIAS[String(r.lt || '').trim().toUpperCase()] || String(r.lt || '-'), unit: r.unit || '-', oil: r.oil_grease_type || '-', comp: r.component || r.componen || '-', qty: toNum(r.qty) || 0, uom: r.uom || '', cek: String(r.cek || '').toUpperCase(), trx: r.transaction_id || r.id || '-', sap: toNum(r.sap), ss6: toNum(r.ss6), dev: toNum(r.dev), wo: r.wo || '' })).filter(r => r.date);
@@ -1597,7 +1612,7 @@ function slaData(dateK, shift) {
   const mst = (R.unit_master || []).filter(m => m.unit && m.aktif !== false && m.aktif !== 'false').map(m => ({ unit: String(m.unit).toUpperCase(), key: normUnit(m.unit), jenis: m.jenis || null, lat: null, lng: null }));
   if (D.fms.length) {
     src = 'fms'; const staleK = dkey(new Date(fromKey(dateK).getTime() - FMS_STALE_DAYS * 864e5));
-    const fms = D.fms.map(f => ({ unit: f.unit, key: normUnit(f.unit), jenis: f.jenis, lat: f.lat, lng: f.lng, status: f.status, upd: f.upd }));
+    const fms = D.fms.map(f => ({ unit: f.unit, key: normUnit(f.unit), jenis: f.jenis, lat: f.lat, lng: f.lng, status: f.status, upd: f.upd, arah: f.arah, spd: f.spd }));
     const pos = new Map(fms.map(f => [f.key, f]));
     // target = unit FMS yang masih beroperasi + unit tanpa GPS yang aktif di SS6 (dozer, tower lamp, dll)
     targets = fms.filter(f => !FMS_SKIP_STATUS.test(f.status || '') && (!f.upd || String(f.upd).slice(0, 10) >= staleK))
@@ -2048,6 +2063,8 @@ function pPeta(pg) {
     mk[t.key] = m;
   });
   ST.prevDone = nowDone;
+  ST.live = { map, mk, t: Object.fromEntries(withPos.map(t => [t.key, t])) }; ST.fmsLast = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, '');
+  { const lv = L.control({ position: 'bottomleft' }); lv.onAdd = () => { const d = L.DomUtil.create('div', 'mp-live'); d.innerHTML = `<i></i><span>LIVE · posisi ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>`; return d; }; lv.addTo(map); }
   // legenda + sembunyikan label nomor lambung saat peta di-zoom jauh (biar tidak menumpuk)
   const lg = L.control({ position: 'bottomleft' });
   lg.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend'); d.innerHTML = '<span><i style="background:#e5484d"></i>Belum diisi</span><span><i style="background:#16a34a"></i>Sudah diisi</span>'; return d; };
@@ -2141,7 +2158,7 @@ function pPeta(pg) {
     const sync = () => m2.setView(map.getCenter(), map.getZoom(), { animate: false });
     map.on('move zoom', sync); setTimeout(() => { m2.invalidateSize(); sync(); }, 320);
   }
-  try { dronePeta(map, AR); } catch (e) { console.warn('dronePeta', e); }
+  try { dronePeta(map, AR); } catch (e) { console.warn('dronePeta', e); toast('Foto drone gagal tampil: ' + e.message, true); }
   try { cuacaPeta(map, withPos, mk); } catch (e) { console.warn('cuacaPeta', e); }
   lblToggle();
   setTimeout(() => map.invalidateSize(), 300);
@@ -2200,7 +2217,7 @@ const DroneImg = L.Layer.extend({
     this._m = map; const pane = map.getPane('dronePane') || map.createPane('dronePane'); pane.style.zIndex = 390; pane.style.pointerEvents = 'none';
     const im = this._i = L.DomUtil.create('img', 'drone-img', pane); im.alt = ''; im.style.opacity = ST.droneOp;
     im.onload = () => { im.style.width = im.naturalWidth + 'px'; im.style.height = im.naturalHeight + 'px'; this._up(); };
-    im.src = this.d.url; map.on('zoomend viewreset', this._up, this); map.on('zoomstart', this._hide, this); this._up();
+    im.onerror = () => { if (!ST.droneErr) { ST.droneErr = 1; toast('File foto drone tidak ditemukan: ' + this.d.url.split('/').slice(-2).join('/') + ' — cek folder drone di GitHub', true); } }; im.src = this.d.url; map.on('zoomend viewreset', this._up, this); map.on('zoomstart', this._hide, this); this._up();
   },
   onRemove(map) { map.off('zoomend viewreset', this._up, this); map.off('zoomstart', this._hide, this); if (this._i) this._i.remove(); this._i = null; },
   _hide() { if (this._i) this._i.style.visibility = 'hidden'; },
@@ -2215,6 +2232,7 @@ if (ST.droneOp === undefined) { let v = null; try { v = localStorage.getItem('fo
 function dronePeta(map, AR) {
   if (!('foto_drone' in R)) return;
   const all = droneList(), boleh = droneBoleh(); if (!all.length && !boleh) return;
+  if (R._err_foto_drone && !ST.droneErr) { ST.droneErr = 1; toast('Tabel foto_drone belum terbaca: jalankan SQL Foto Drone di Supabase', true); }
   const grp = L.layerGroup(), imgs = [];
   // satu foto tegak per area (sesuai tanggal terpilih); foto yang sama untuk 2 area cukup sekali
   const dipakai = new Set();
@@ -2288,16 +2306,23 @@ function droneAtur(d) {
   const four = () => t;
   map.fitBounds(L.latLngBounds(four()), { padding: [40, 40] });
   const hl = L.layerGroup().addTo(map), ico = (c, s) => L.divIcon({ className: 'dr-h ' + c, html: `<span>${s}</span>`, iconSize: [26, 26], iconAnchor: [13, 13] });
-  const hs = [L.marker(t[0], { draggable: true, icon: ico('k', '↖') }), L.marker(t[1], { draggable: true, icon: ico('k', '↗') }), L.marker(t[2], { draggable: true, icon: ico('k', '↘') }), L.marker(t[3], { draggable: true, icon: ico('k', '↙') })];
+  const hs = [L.marker(t[0], { draggable: true, zIndexOffset: 20000, icon: ico('k', '↖') }), L.marker(t[1], { draggable: true, zIndexOffset: 20000, icon: ico('k', '↗') }), L.marker(t[2], { draggable: true, zIndexOffset: 20000, icon: ico('k', '↘') }), L.marker(t[3], { draggable: true, zIndexOffset: 20000, icon: ico('k', '↙') })];
   const ctr = () => [t.reduce((a0, q) => a0 + q[0], 0) / 4, t.reduce((a0, q) => a0 + q[1], 0) / 4];
-  const mv = L.marker(ctr(), { draggable: true, icon: ico('m', '✥') });
-  const sync = () => { lyr.setT(t); hs.forEach((m0, k) => m0.setLatLng(t[k])); mv.setLatLng(ctr()); };
-  hs.forEach((m0, k) => { m0.addTo(hl).on('drag', e => { const q = e.target.getLatLng(); t[k] = [q.lat, q.lng]; lyr.setT(t); mv.setLatLng(ctr()); }); });
-  let base = null; mv.addTo(hl).on('dragstart', () => { base = { c: ctr(), t: JSON.parse(JSON.stringify(t)) }; }).on('drag', e => { const q = e.target.getLatLng(), dy = q.lat - base.c[0], dx = q.lng - base.c[1]; t = base.t.map(p0 => [p0[0] + dy, p0[1] + dx]); lyr.setT(t); hs.forEach((m0, k) => m0.setLatLng(t[k])); });
+  const mv = L.marker(ctr(), { draggable: true, zIndexOffset: 20000, icon: ico('m', '✥') });
+  // garis tepi foto (bisa ditarik) + titik tengah tiap sisi
+  const garis = L.polygon(t, { color: '#0d9488', weight: 3, fill: false, interactive: false }).addTo(hl);
+  const mid = k => { const q = t[k], r = t[(k + 1) % 4]; return [(q[0] + r[0]) / 2, (q[1] + r[1]) / 2]; };
+  const ms = [0, 1, 2, 3].map(k => L.marker(mid(k), { draggable: true, zIndexOffset: 20000, icon: ico('e', '') }).addTo(hl));
+  const ulang = (kecuali) => { garis.setLatLngs(t); hs.forEach((m0, k) => { if (m0 !== kecuali) m0.setLatLng(t[k]); }); ms.forEach((m0, k) => { if (m0 !== kecuali) m0.setLatLng(mid(k)); }); if (mv !== kecuali) mv.setLatLng(ctr()); };
+  ms.forEach((m0, k) => { let b0 = null; m0.on('dragstart', () => { b0 = { p: m0.getLatLng(), t: JSON.parse(JSON.stringify(t)) }; }).on('drag', e => { const q = e.target.getLatLng(), dy = q.lat - b0.p.lat, dx = q.lng - b0.p.lng;
+    [k, (k + 1) % 4].forEach(j => { t[j] = [b0.t[j][0] + dy, b0.t[j][1] + dx]; }); lyr.setT(t); ulang(m0); }); });
+  const sync = () => { lyr.setT(t); ulang(null); };
+  hs.forEach((m0, k) => { m0.addTo(hl).on('drag', e => { const q = e.target.getLatLng(); t[k] = [q.lat, q.lng]; lyr.setT(t); ulang(m0); }); });
+  let base = null; mv.addTo(hl).on('dragstart', () => { base = { c: ctr(), t: JSON.parse(JSON.stringify(t)) }; }).on('drag', e => { const q = e.target.getLatLng(), dy = q.lat - base.c[0], dx = q.lng - base.c[1]; t = base.t.map(p0 => [p0[0] + dy, p0[1] + dx]); lyr.setT(t); ulang(mv); });
   const putar = deg => { const z = map.getZoom(), P = t.map(q => map.project(q, z)), f = four().map(q => map.project(q, z)), C = f[0].add(f[1]).add(f[2]).add(f[3]).divideBy(4), a = deg * Math.PI / 180;
     t = P.map(p0 => { const v = p0.subtract(C), r = L.point(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a)).add(C), ll = map.unproject(r, z); return [ll.lat, ll.lng]; }); sync(); };
   const bar = document.createElement('div'); bar.className = 'dr-bar';
-  bar.innerHTML = `<b><i data-lucide="move"></i>Atur posisi: ${esc(d.judul)}</b><span>Geser ✥ untuk memindah, tarik 4 sudut ↖ ↗ ↘ ↙ sampai jalan &amp; tepi area di foto pas dengan peta</span>
+  bar.innerHTML = `<b><i data-lucide="move"></i>Atur posisi: ${esc(d.judul)}</b><span>Tarik <strong>bulatan sudut</strong> atau <strong>kotak di tengah garis hijau</strong> · geser ✥ untuk memindah</span>
     <button data-r="-90">⟲ 90°</button><button data-r="-5">⟲ 5°</button><button data-r="5">⟳ 5°</button><button data-r="90">⟳ 90°</button><button class="bt">Batal</button><button class="ok">Simpan posisi</button>`;
   document.getElementById('map').appendChild(bar); L.DomEvent.disableClickPropagation(bar);
   bar.querySelectorAll('[data-r]').forEach(b => b.onclick = () => putar(+b.dataset.r));
@@ -2338,6 +2363,47 @@ function droneTambah(nm) {
       if (ins.data) setTimeout(() => { const x = droneList().find(z => z.id === ins.data.row_id); if (x) droneAtur(x); }, 1500);
     } catch (err) { ok.disabled = false; ok.textContent = 'Upload'; toast('Gagal upload: ' + err.message, true); } };
 }
+
+/* ---------- PETA LIVE: posisi & arah unit dari OVAlet tiap 30 detik ---------- */
+function fmsGeser(m, to) {
+  const fr = m.getLatLng(), t0 = performance.now(), dur = 5200;   // meluncur ±5 detik = sampai data berikutnya, jadi terlihat jalan terus if (m._anim) cancelAnimationFrame(m._anim);
+  if (Math.abs(fr.lat - to[0]) > .03 || Math.abs(fr.lng - to[1]) > .03) { m.setLatLng(to); return; }   // lompat jauh: langsung pindah
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = k;
+    m.setLatLng([fr.lat + (to[0] - fr.lat) * e, fr.lng + (to[1] - fr.lng) * e]); if (k < 1) m._anim = requestAnimationFrame(step); else m._anim = null; };
+  m._anim = requestAnimationFrame(step);
+}
+let fmsLiveJalan = false;
+async function fmsLive() {
+  const LV = ST.live; if (fmsLiveJalan || !LV || !LV.map || ST.map !== LV.map || document.hidden || ST.page !== 'peta') return;
+  if (ST.draw && ST.draw.on) return; if (document.querySelector('.dr-bar')) return;   // jangan ganggu saat menggambar / atur foto
+  fmsLiveJalan = true;
+  try {
+    // ambil HANYA unit yang berubah sejak pengecekan terakhir (ringan, tiap 5 detik)
+    let rows = null;
+    const q0 = sb.from('fms_units');
+    if (ST.fmsLast && q0.select && q0.select('unit').gt) {
+      const r0 = await sb.from('fms_units').select('unit,jenis,lat,lng,status,updated,synced_at,arah,speed').gt('synced_at', ST.fmsLast).limit(1000);
+      if (!r0.error) rows = r0.data || [];
+    }
+    if (rows === null) { if (Date.now() - (ST.fmsFull || 0) < 30e3) return; ST.fmsFull = Date.now(); rows = await fetchAll('fms_units'); }
+    if (!rows || ST.live !== LV) return;
+    const fmsRow = r => ({ unit: r.unit || '', jenis: r.jenis || null, lat: toNum(r.lat), lng: toNum(r.lng), status: r.status || '', upd: r.updated || '', sync: r.synced_at || '', arah: toNum(r.arah), spd: toNum(r.speed) });
+    const baru = rows.map(fmsRow).filter(r => r.unit), byU = new Map(D.fms.map(f => [f.unit, f]));
+    baru.forEach(f => byU.set(f.unit, f)); D.fms = [...byU.values()];
+    const rb = new Map((R.fms_units || []).map(r => [r.unit, r])); rows.forEach(r => rb.set(r.unit, Object.assign(rb.get(r.unit) || {}, r))); R.fms_units = [...rb.values()];
+    ST.fmsLast = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, ST.fmsLast || '');
+    let gerak = 0;
+    baru.forEach(f => { const k = normUnit(f.unit), m = LV.mk[k], t = LV.t[k]; if (!m || !t) return;
+      const ikon = (f.arah !== null && f.arah !== t.arah) || ((f.spd > 3) !== (t.spd > 3));
+      t.arah = f.arah; t.spd = f.spd; t.upd = f.upd || t.upd;
+      if (ikon) { const op = m.isPopupOpen(); m.setIcon(eqIcon(t, '')); if (op) m.openPopup(); }
+      if (f.lat !== null && f.lng !== null && (Math.abs(f.lat - t.lat) > 2e-6 || Math.abs(f.lng - t.lng) > 2e-6)) { gerak++; t.lat = f.lat; t.lng = f.lng; fmsGeser(m, [f.lat, f.lng]); } });
+    const last = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, ''), b = document.querySelector('.mp-live span');
+    if (b) b.textContent = `LIVE · posisi ${last ? new Date(last).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}${gerak ? ` · ${gerak} unit bergerak` : ''}`;
+    const lb = document.querySelector('.mp-live'); if (lb) { lb.classList.toggle('lama', last && Date.now() - new Date(last) > 10 * 60e3); if (gerak) { lb.classList.remove("pulse"); void lb.offsetWidth; lb.classList.add("pulse"); } }
+  } catch (e) { console.warn('fmsLive', e); } finally { fmsLiveJalan = false; }
+}
+setInterval(fmsLive, 5000);
 function cuacaPeta(map, units, mk) {
   if (!('cuaca_bmkg' in R)) return;   // posisi unit di peta selalu posisi terkini, jadi cuaca yang dipakai juga kondisi terkini
   const kini = cuacaKini(ST.pDate), hari = dkey(new Date()) !== ST.pDate;
@@ -2444,7 +2510,7 @@ const EQ_SVG = {
 function eqIcon(t, flash) {
   const svg = EQ_SVG[t.type] || EQ_SVG._;
   return L.divIcon({ className: '', iconSize: [64, 54], iconAnchor: [32, 27], popupAnchor: [0, -22],
-    html: `<div class="eq ${t.done ? 'eok' : 'eno'}${flash}"><svg viewBox="0 0 64 42">${svg}</svg><span class="eqb">${t.done ? '✓' : '!'}</span><span class="eql">${esc(t.unit)}</span></div>` });
+    html: `<div class="eq ${t.done ? 'eok' : 'eno'}${flash}${t.arah != null && t.arah > 180 && t.arah < 360 ? ' flip' : ''}${t.spd > 3 ? ' mv' : ''}">${t.arah != null ? `<span class="eqa" style="--a:${t.arah}deg"></span>` : ''}<svg viewBox="0 0 64 42">${svg}</svg><span class="eqb">${t.done ? '✓' : '!'}</span><span class="eql">${esc(t.unit)}</span></div>` });
 }
 
 /* ===== MODE TV & NAV HP ===== */

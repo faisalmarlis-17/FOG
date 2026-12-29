@@ -1488,7 +1488,7 @@ async function fetchAll(table) {
     let q = sb.from(table).select('*');
     if (iso && q.gte) q = q.gte('date', batas.toISOString().slice(0, 10));
     if (table === 'cuaca_bmkg' && q.gte) q = q.gte('waktu', batas.toISOString());
-    const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : 'row_id').range(from, from + 999);
+    const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : table === 'fog_setting' ? 'kunci' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
     out.push(...data);
     if (data.length < 1000) break;
@@ -2471,7 +2471,7 @@ async function fmsLive() {
 setInterval(fmsLive, 5000);
 
 /* ---------- LAPISAN TILE FOTO DRONE (ortofoto) ---------- */
-function fogSet(k) { const r = (R.fog_setting || []).find(x => x.nama === k); return r ? String(r.nilai || '').trim() : ''; }
+function fogSet(k) { const r = (R.fog_setting || []).find(x => (x.kunci || x.nama) === k); return r ? String(r.nilai || '').trim() : ''; }
 function droneTileLayer() {
   const url = fogSet('drone_tile_url'); if (!url || !/\{z\}/.test(url) || !/\{x\}/.test(url) || !/\{y\}/.test(url)) return null;
   const mz = +fogSet('drone_tile_maxzoom') || 20;
@@ -2491,9 +2491,9 @@ async function droneTileAtur() {
   document.body.appendChild(d); if (window.lucide) lucide.createIcons();
   const f = d.querySelector('form'); d.querySelector('.no').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
   const simpan = async (u, z) => {
-    const rows = [{ nama: 'drone_tile_url', nilai: u }, { nama: 'drone_tile_maxzoom', nilai: String(z || 20) }];
+    const rows = [{ kunci: 'drone_tile_url', nilai: u }, { kunci: 'drone_tile_maxzoom', nilai: String(z || 20) }];
     const q = sb.from('fog_setting'); if (!q.upsert) return toast('Fitur simpan belum tersedia', true);
-    const { error } = await q.upsert(rows, { onConflict: 'nama' });
+    const { error } = await q.upsert(rows, { onConflict: 'kunci' });
     if (error) return toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Tabel fog_setting belum dibuat. Jalankan SQL Foto Drone Tile di Supabase.' : 'Gagal menyimpan: ' + error.message, true);
     R.fog_setting = await fetchAll('fog_setting'); d.remove(); toast(u ? 'Lapisan foto drone tersimpan' : 'Lapisan foto drone dikosongkan'); render();
   };

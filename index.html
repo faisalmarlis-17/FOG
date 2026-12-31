@@ -385,6 +385,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .m11-plg button em{font-style:normal;flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(14,159,142,.14);color:#0f766e;font-size:10.5px;font-weight:800}
 .m11-plg button:hover{border-color:#0e9f8e}.m11-plg button.on{background:#0e9f8e;border-color:#0e9f8e;color:#fff}.m11-plg button.on em{background:rgba(255,255,255,.25);color:#fff}
 .m11-side.fold .m11-pl{display:none}
+.sla-lb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:5px 10px;width:fit-content}
+.sla-lb svg{width:14px;height:14px;flex:none}
 /* ===== EDIT LITER / REMARK ===== */
 .mk2.k-rm .pn{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
 .pp-ed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px solid #0e9f8e;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:7px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
@@ -1515,6 +1517,12 @@ const TYPE_RULES = [
 ];
 // Jenis yang TIDAK dihitung SLA refueling (samakan dengan FMS_WA.gs)
 const SLA_EXCLUDE = ['Sarana / LV', 'Support'];
+// jadwal pengisian khusus per jenis unit (0 = Minggu, 1 = Senin, ... 4 = Kamis)
+const SLA_JADWAL = { 'Tower Lamp': [1, 4] };
+const SLA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+// true = hari ini bukan jadwal jenis unit itu → kalau belum diisi, tidak dihitung target
+function slaLibur(type, dateK) { const j = SLA_JADWAL[type]; return !!j && !j.includes(fromKey(dateK).getDay()); }
+function slaJadwalTxt(type) { const j = SLA_JADWAL[type]; return j ? j.map(d => SLA_HARI[d]).join(' & ') : ''; }
 // Kategori unit di halaman Tren Refueling — pindahkan jenisnya kalau pembagiannya berbeda
 const KATEGORI = {
   'A2B': ['Excavator', 'Dump Truck', 'Dozer', 'Grader', 'Wheel Loader', 'Compactor'],
@@ -1950,8 +1958,9 @@ function slaData(dateK, shift) {
   } else { src = 'ss6'; targets = ss6.concat(mst); }
   const seen = new Set(); targets = targets.filter(t => !seen.has(t.key) && seen.add(t.key));
   targets.forEach(t => { const ty = typeOf(t.unit, t.jenis); t.type = ty[0]; t.ab = ty[1]; t.col = ty[2]; t.done = done.get(t.key) || null; });
-  targets = targets.filter(t => !SLA_EXCLUDE.includes(t.type));
-  return { targets, src };
+  const libur = targets.filter(t => !SLA_EXCLUDE.includes(t.type) && !t.done && slaLibur(t.type, dateK));
+  targets = targets.filter(t => !SLA_EXCLUDE.includes(t.type) && (t.done || !slaLibur(t.type, dateK)));
+  return { targets, src, libur };
 }
 // umur data posisi OVAlet (kapan laptop terakhir mengirim ke Supabase)
 function fmsAge() {
@@ -2109,7 +2118,7 @@ function pPeta(pg) {
     else { ST.pDate = dates[dates.length - 1] || c.date; const ss = uniq(D.fuel.filter(r => dkey(r.date) === ST.pDate).map(r => +r.shift)); ST.pShift = ss.length ? Math.max(...ss) : 1; }
   }
   ST.pType = ST.pType || 'ALL'; ST.pTab = ST.pTab || 'no';
-  const { targets, src } = slaData(ST.pDate, ST.pShift); ST.pAll = targets;
+  const { targets, src, libur } = slaData(ST.pDate, ST.pShift); ST.pAll = targets; ST.pLibur = libur;
   const AR = areaList(); targets.forEach(t => { t.ar = areaOf(t.lat, t.lng, AR); });
   const types = groupSum(targets, t => t.type, () => 1);
   const list = targets.filter(t => ST.pType === 'ALL' || t.type === ST.pType);
@@ -2129,6 +2138,7 @@ function pPeta(pg) {
             ${live ? '<span class="bd bad"><span class="dot" style="background:var(--red)"></span>LIVE shift berjalan</span>' : ''}
           </div>
           <div style="font-size:12px;color:var(--muted)">${src === 'fms' ? fmsAge() : 'FMS belum terhubung — target sementara = unit yang aktif di SS6 7 hari terakhir'}</div>
+          ${libur.length ? `<div class="sla-lb"><i data-lucide="calendar-check"></i>${uniq(libur.map(t => t.type)).map(ty => `<b>${libur.filter(t => t.type === ty).length} ${esc(ty)}</b> bukan jadwal hari ini (jadwal ${slaJadwalTxt(ty)}) · tidak dihitung target`).join(' · ')}</div>` : ''}
         </div>`;
   const statH = `<div class="stat"><span>Target unit</span><b class="cnt" data-v="${list.length}">0</b></div>
           <div class="stat" style="background:var(--green-soft)"><span>Sudah diisi</span><b class="cnt" data-v="${ok.length}" style="color:var(--green)">0</b></div>
@@ -3197,7 +3207,7 @@ function hmDay(k) {
     X.fmsBase.forEach(f => { if (!f.upd || f.upd >= staleK) T.set(f.key, f.type); });
     for (let i = 0; i < 7; i++) (X.fuel.get(dkey(new Date(fromKey(k).getTime() - i * 864e5))) || []).forEach(r => { const kk = normUnit(r.unit); if (!T.has(kk)) T.set(kk, typeOf(r.unit, null)[0]); });
     let a = 0, b = 0;
-    T.forEach((ty, kk) => { if (SLA_EXCLUDE.includes(ty)) return; b++; if (dset.has(kk)) a++; });
+    T.forEach((ty, kk) => { if (SLA_EXCLUDE.includes(ty)) return; if (!dset.has(kk) && slaLibur(ty, k)) return; b++; if (dset.has(kk)) a++; });
     done += a; tgt += b; shf[sh - 1] = { done: a, tgt: b };
   });
   const o = { k, ss6, sap, disc: sap ? (ss6 - sap) / sap * 100 : null, fS, fP, oS, oP, cost: avg(rpls), rpls, iso, done, tgt, shf, sla: tgt ? done / tgt * 100 : null };
@@ -4199,7 +4209,7 @@ function refStat(k, sh) {
   X.fmsBase.forEach(f => { if (!f.upd || f.upd >= stale) T.set(f.key, f.type); });
   for (let i = 0; i < 7; i++) (X.fuel.get(dkey(new Date(fromKey(k).getTime() - i * 864e5))) || []).forEach(r => { const kk = normUnit(r.unit); if (!T.has(kk)) T.set(kk, typeOf(r.unit, null)[0]); });
   const o = { kat: {}, miss: [] }; Object.keys(KATEGORI).forEach(c => o.kat[c] = { d: 0, t: 0 });
-  T.forEach((ty, kk) => { const c = o.kat[katOf(ty)]; c.t++; if (done.has(kk)) c.d++; else o.miss.push({ unit: kk, type: ty, kat: katOf(ty) }); });
+  T.forEach((ty, kk) => { if (!done.has(kk) && slaLibur(ty, k)) return; const c = o.kat[katOf(ty)]; c.t++; if (done.has(kk)) c.d++; else o.miss.push({ unit: kk, type: ty, kat: katOf(ty) }); });
   X.cache.set(id, o); return o;
 }
 function pTrefuel(pg) {

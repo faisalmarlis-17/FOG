@@ -396,6 +396,80 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .fq span.n{background:#ecfdf5;color:#15803d}.fq span.w{background:#fffbeb;color:#b45309}.fq span.b{background:#fef2f2;color:#dc2626}.fq span.l{background:#eff6ff;color:#1d4ed8}.fq span.x{background:#f1f5f9;color:#64748b}
 .fr-n{color:#15803d}.fr-w{color:#b45309}.fr-b{color:#dc2626}.fr-l{color:#1d4ed8}
 .k8-c small em.ngps{font-style:normal;color:#64748b;background:#f1f5f9;border-radius:6px;padding:0 5px;font-weight:700}
+/* ===== DASHBOARD HIDUP ===== */
+.cc{position:relative;isolation:isolate}
+.cc::before{content:"";position:absolute;inset:-30px 0;z-index:-1;pointer-events:none;border-radius:40px;
+  background:radial-gradient(38% 30% at 12% 8%,rgba(14,165,233,.13),transparent 70%),radial-gradient(30% 28% at 88% 12%,rgba(20,184,166,.12),transparent 70%),radial-gradient(34% 30% at 55% 62%,rgba(251,191,36,.10),transparent 70%),radial-gradient(30% 26% at 8% 92%,rgba(34,197,94,.09),transparent 70%);
+  background-size:140% 140%;animation:ccMesh 22s ease-in-out infinite alternate}
+@keyframes ccMesh{0%{background-position:0% 0%}50%{background-position:60% 40%}100%{background-position:100% 100%}}
+.cc-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.cc-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,42,74,.05),0 22px 40px -20px rgba(15,42,74,.38);border-color:#d6e4f0}
+/* KPI: garis aksen + glow warna sesuai KPI */
+.cc-k::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--kc),color-mix(in srgb,var(--kc) 35%,transparent),var(--kc));background-size:200% 100%;animation:ccLine 4s linear infinite}
+@keyframes ccLine{to{background-position:200% 0}}
+.cc-k::after{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--kc),transparent 68%);opacity:.13;pointer-events:none;animation:ccGlow 7s ease-in-out var(--kd) infinite alternate}
+@keyframes ccGlow{0%{transform:scale(.85) translate(0,0);opacity:.09}100%{transform:scale(1.15) translate(-14px,10px);opacity:.18}}
+.cc-k>*{position:relative;z-index:1}
+.cc-ic{animation:ccFloat 4.5s ease-in-out var(--kd) infinite}
+@keyframes ccFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cc-kbad .cc-k-s svg{animation:ccBeat 1.4s ease-in-out infinite}
+@keyframes ccBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.cc-kok .cc-k-s svg{animation:ccOk 3s ease-in-out infinite}
+@keyframes ccOk{0%,100%{opacity:1}50%{opacity:.55}}
+.cc-k-p>div{transition:background .25s,transform .25s}.cc-k:hover .cc-k-p>div{transform:translateY(-1px)}
+/* kartu fuel ratio sedikit lebih menonjol */
+.cc-fr-A .cc-kfr{border:1.5px solid #7dd3fc!important;background:linear-gradient(180deg,#e0f2fe,#fff 60%)!important;box-shadow:0 0 0 4px rgba(14,165,233,.08),var(--cc-sh)}
+.cc-fr-A .cc-kfr::after{opacity:.22}
+/* grafik: garis aksen bergerak di atas tiap kartu grafik */
+.cc-c::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#0ea5e9,#14b8a6,#f59e0b,#0ea5e9);background-size:300% 100%;opacity:.75;animation:ccLine 6s linear infinite}
+/* fuel truck & tangki: bergerak halus */
+.cc-truck{animation:ccBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.cc-f2 .cc-truck{animation-delay:-1.6s}
+@keyframes ccBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cc-tk svg{transition:transform .3s}.cc-tk:hover svg{transform:scale(1.03)}
+/* panel FMS: pengeluaran per tangki 2 kolom supaya transaksi terakhir tetap terlihat */
+.cc-ai .cc-fx:nth-child(4){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:2px}.cc-ai .cc-fx:nth-child(4) h5{grid-column:1/-1}
+.cc-ai .cc-tx li{animation:ccIn .5s both}
+@keyframes ccIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cc::before,.cc-k::before,.cc-k::after,.cc-ic,.cc-truck,.cc-c::before,.cc-k-s svg{animation:none!important}}
+/* ===== WARNA ESTETIK (pastel, tema terang) ===== */
+.cc::before{background:radial-gradient(38% 30% at 12% 8%,rgba(14,165,233,.22),transparent 70%),radial-gradient(30% 28% at 88% 12%,rgba(20,184,166,.20),transparent 70%),radial-gradient(34% 30% at 55% 62%,rgba(251,191,36,.16),transparent 70%),radial-gradient(30% 26% at 8% 92%,rgba(34,197,94,.15),transparent 70%),radial-gradient(28% 24% at 92% 88%,rgba(249,115,22,.12),transparent 70%)!important}
+.cc-k{background:linear-gradient(160deg,color-mix(in srgb,var(--kc) 14%,#fff) 0%,#fff 62%)!important;border-color:color-mix(in srgb,var(--kc) 22%,#e8eef4)!important}
+.cc-k .cc-k-p>div{background:rgba(255,255,255,.75)!important;border-color:color-mix(in srgb,var(--kc) 18%,#e8eef4)!important}
+.cc-st{background:linear-gradient(165deg,#e0f2fe 0%,#f8fcff 45%,#fff 100%)!important;border-color:#cfe6f7!important}
+.cc-f1{background:linear-gradient(165deg,#ccfbf1 0%,#f3fdfb 45%,#fff 100%)!important;border-color:#bfeee4!important}
+.cc-f2{background:linear-gradient(165deg,#fef3c7 0%,#fffbeb 45%,#fff 100%)!important;border-color:#f6e3a8!important}
+.cc-ai{background:linear-gradient(165deg,#dcfce7 0%,#f4fdf7 40%,#fff 100%)!important;border-color:#c6efd5!important}
+.cc-ai .cc-fx{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(6px)}
+.cc-ch .cc-c:nth-child(1){--cc:#3b82f6}.cc-ch .cc-c:nth-child(2){--cc:#0ea5e9}.cc-ch .cc-c:nth-child(3){--cc:#f97316}.cc-ch .cc-c:nth-child(4){--cc:#14b8a6}.cc-ch .cc-c:nth-child(5){--cc:#22c55e}
+.cc-ch .cc-c{background:linear-gradient(170deg,color-mix(in srgb,var(--cc) 11%,#fff) 0%,#fff 38%)!important;border-color:color-mix(in srgb,var(--cc) 20%,#e8eef4)!important}
+.cc-ch .cc-c::before{background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 30%,#fff),var(--cc))!important;background-size:200% 100%!important;opacity:1}
+.cc-c-h>svg,.cc-ph>svg{color:var(--cc,#0ea5e9)}
+.cc-st .cc-ph>svg{color:#0284c7}.cc-f1 .cc-ph>svg{color:#0d9488}.cc-f2 .cc-ph>svg{color:#d97706}.cc-ai .cc-ph>svg{color:#16a34a}
+@container (min-width:1281px){.cc-ai{height:auto!important;min-height:0!important}.cc-ai .cc-fx.tx{max-height:96px}}
+/* ===== FUEL RATIO KPI ===== */
+.cc-kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.cc-ch{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@container (min-width:1281px){.cc-main{grid-template-areas:"st f1 f2 ai" "ch ch ch ch"!important}.cc-ai .cc-fx.tx{min-height:0!important}}
+.cc-kfr{position:relative;border:1.5px solid #bae6fd!important;background:linear-gradient(180deg,#f0f9ff,#fff 55%)!important}
+.cc-frin{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:4px;border:1px solid #7dd3fc;background:#fff;color:#0369a1;border-radius:99px;padding:4px 9px;font:700 11px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.cc-frin svg{width:12px;height:12px}.cc-frin:hover{background:#e0f2fe}
+/* opsi B: kartu fuel ratio lebih lebar di tengah */
+.cc-kpis.cc-fr-B{grid-template-columns:1fr 1fr 1.45fr 1fr 1fr!important}
+.cc-fr-B .cc-kfr{background:linear-gradient(135deg,#0ea5e9,#0369a1)!important;border-color:#0369a1!important;color:#fff}
+.cc-fr-B .cc-kfr .cc-k-l,.cc-fr-B .cc-kfr .cc-k-v,.cc-fr-B .cc-kfr .cc-k-v small,.cc-fr-B .cc-kfr .cc-k-tg,.cc-fr-B .cc-kfr .cc-k-s,.cc-fr-B .cc-kfr em{color:#fff!important}
+.cc-fr-B .cc-kfr .cc-k-p>div{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.25)!important}.cc-fr-B .cc-kfr .cc-k-p span{color:#e0f2fe!important}.cc-fr-B .cc-kfr .cc-k-p b{color:#fff!important}
+.cc-fr-B .cc-kfr .cc-ic{background:#fff!important}.cc-fr-B .cc-kfr .cc-ic svg{color:#0369a1!important}.cc-fr-B .cc-kfr .cc-k-p b{background:none!important;box-shadow:none!important}.cc-fr-B .cc-kfr .cc-frin{background:rgba(255,255,255,.95)}
+/* opsi C: fuel ratio di baris sendiri, tengah, di atas KPI lain */
+.cc-kpis.cc-fr-C{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.cc-fr-C .cc-kfr{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,1.2fr) 1.6fr 1.2fr;align-items:center;gap:18px;order:-1}
+.cc-fr-C .cc-kfr .cc-k-s{margin:0}.cc-fr-C .cc-kfr .cc-k-p{margin:0}
+.fr-tb{width:100%;border-collapse:collapse;font-size:13px}.fr-tb th{text-align:left;font-size:11.5px;color:#64748b;padding:6px}.fr-tb td{padding:5px 6px;border-top:1px solid #eef2f6;font-weight:700;color:#0b2a4a}
+.fr-tb input{width:100%;box-sizing:border-box;border:1.5px solid #e3ebf2;border-radius:9px;padding:8px 10px;font:600 13px 'Plus Jakarta Sans',sans-serif}.fr-tb input:focus{outline:0;border-color:#0ea5e9}
+.fr-nt{font-size:11.5px;color:#64748b}
+@container (max-width:1280px){.cc-ch{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cc-kpis,.cc-kpis.cc-fr-B{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cc-fr-C .cc-kfr{grid-template-columns:1fr}}
+@container (max-width:1100px){.cc-kpis,.cc-kpis.cc-fr-B,.cc-kpis.cc-fr-C{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cc-ch{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container (max-width:620px){.cc-kpis,.cc-kpis.cc-fr-B,.cc-kpis.cc-fr-C,.cc-ch{grid-template-columns:minmax(0,1fr)!important}}
 /* ===== EDIT LITER / REMARK ===== */
 .mk2.k-rm .pn{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
 .pp-ed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px solid #0e9f8e;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:7px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
@@ -1493,6 +1567,7 @@ const TARGET = {
   devSolar: 0.5,         // % selisih SS6 vs SAP solar
   disc: 0.20,            // % discrepancy fuel & oil gabungan (SS6 vs SAP), toleransi ±
   sla: 99,               // % ketercapaian SLA refueling (1x per shift)
+  fuelRatio: 2.1,        // L/BCM maksimal (liter solar unit A2B ÷ BCM produksi)
   devTrf: 0.50,          // % toleransi deviasi transfer stok ±
   devStok: 0.20,         // % toleransi deviasi stok fuel (aktual vs SAP) ±
 };
@@ -1574,6 +1649,7 @@ const SOURCES = [
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
   ['fog_setting', 'Pengaturan', 'Setting', 'Pengaturan dashboard (alamat lapisan foto drone, dll)'],
   ['refuel_koreksi', 'Input dashboard', 'Koreksi refueling', 'Edit liter & remark per unit dari Maps Refueling (remark dihitung tercapai di SLA)'],
+  ['fog_produksi', 'Input dashboard', 'Produksi BCM', 'Produksi per shift & aktivitas (OB, quarry, ore getting) untuk fuel ratio'],
   ['foto_drone', 'Input dashboard', 'Foto drone', 'Foto drone per area (ditempel di Maps Refueling + galeri)'],
   ['area_site', 'Input dashboard', 'Area site', 'Batas area Pit, ROM, Disposal, Workshop, Office (digambar di Maps)'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
@@ -3638,6 +3714,57 @@ function ccInsights(day, ctx) {
   I.sort((a, b) => ord[a.lv] - ord[b.lv]);
   return { I, A: uniq(A) };
 }
+/* ===== FUEL RATIO (L/BCM) =====
+   Fuel ratio = Σ liter solar unit A2B (excavator, DT, dozer, grader, wheel loader, compactor) ÷ Σ BCM produksi
+   - BCM: OB + MUD + Quarry ORI + Quarry INPIT + Quarry INFRA + Ore Getting (Quarry Mining = ORI+INPIT, Ore Hauling tidak dijumlah → tidak dobel)
+   - Monthly / YTD = Σ liter ÷ Σ BCM pada hari-hari yang punya data BCM (rata-rata tertimbang) */
+const FR_AKT = [['OB', 'OB'], ['MUD', 'MUD'], ['QUARRY ORI', 'Quarry ORI'], ['QUARRY INPIT', 'Quarry INPIT'], ['QUARRY INFRA', 'Quarry INFRA'], ['ORE GETTING', 'Ore Getting']];
+const okFr = v => v === null ? null : v <= TARGET.fuelRatio;
+let FR_IDX = null;
+function frIndex() {
+  const sig = (R.fog_produksi || []).length + '|' + D.fuel.length;
+  if (FR_IDX && FR_IDX.sig === sig) return FR_IDX;
+  const bcm = new Map(), lt = new Map(), a2b = KATEGORI['A2B'], ty = new Map();
+  (R.fog_produksi || []).forEach(r => { const d = parseD(r.tanggal); if (!d || !FR_AKT.some(x => x[0] === String(r.aktivitas || '').toUpperCase())) return; const k = dkey(d); bcm.set(k, (bcm.get(k) || 0) + (toNum(r.bcm) || 0)); });
+  D.fuel.forEach(r => { if (!(r.vol > 0)) return; const u = normUnit(r.unit); if (!ty.has(u)) ty.set(u, typeOf(r.unit, null)[0]); if (!a2b.includes(ty.get(u))) return; const k = dkey(r.date); lt.set(k, (lt.get(k) || 0) + r.vol); });
+  return FR_IDX = { sig, bcm, lt };
+}
+function frDay(k) { const X = frIndex(), b = X.bcm.get(k) || 0, l = X.lt.get(k) || 0; return { bcm: b, lt: l, fr: b > 0 ? l / b : null }; }
+function frAgg(keys) { let b = 0, l = 0; keys.forEach(k => { const d = frDay(k); if (d.bcm > 0) { b += d.bcm; l += d.lt; } }); return { bcm: b, lt: l, fr: b > 0 ? l / b : null }; }
+function frInput(day) {
+  document.querySelector('.fc-md')?.remove();
+  const md = document.createElement('div'); md.className = 'fc-md';
+  const old = (sh, a) => (R.fog_produksi || []).find(r => dkey(parseD(r.tanggal)) === day && +r.shift === sh && String(r.aktivitas).toUpperCase() === a && !r.unit);
+  md.innerHTML = `<div class="fc-mb" style="width:min(620px,100%)"><div class="fc-mh"><div><b>Input produksi BCM</b><span>${fmtD(fromKey(day))} · dari Quick Report / Hourly Production Report</span></div><button class="re-x" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+    <div class="fc-mc"><table class="fr-tb"><thead><tr><th>Aktivitas</th><th>Shift 1 (BCM)</th><th>Shift 2 (BCM)</th></tr></thead><tbody>
+    ${FR_AKT.map(x => `<tr><td>${x[1]}</td>${[1, 2].map(s => { const o = old(s, x[0]); return `<td><input type="number" min="0" step="0.1" data-a="${x[0]}" data-s="${s}" value="${o ? o.bcm : ''}" placeholder="0"></td>`; }).join('')}</tr>`).join('')}
+    </tbody></table><div class="fr-nt">Quarry Mining tidak perlu diisi (sudah = ORI + INPIT). Ore Hauling tidak dihitung supaya volume tidak dobel.</div>
+    <div class="re-bt"><button class="btn btn-g re-x">Batal</button><button class="btn btn-p" id="frS" style="width:auto"><i data-lucide="save"></i>Simpan</button></div></div></div>`;
+  document.body.appendChild(md); icons();
+  const tutup = () => md.remove(); md.querySelectorAll('.re-x').forEach(b => b.onclick = tutup); md.onclick = e => { if (e.target === md) tutup(); };
+  md.querySelector('#frS').onclick = async () => {
+    const rows = [...md.querySelectorAll('input[data-a]')].filter(i => i.value !== '').map(i => ({ tanggal: day, shift: +i.dataset.s, aktivitas: i.dataset.a, unit: '', bcm: +i.value, oleh: (ST.user && ST.user.email) || '', updated_at: new Date().toISOString() }));
+    if (!rows.length) return toast('Isi minimal 1 angka BCM', true);
+    if (rows.some(r => isNaN(r.bcm) || r.bcm < 0 || r.bcm > 200000)) return toast('Angka BCM tidak wajar', true);
+    const q = sb.from('fog_produksi'); const { error } = await (q.upsert ? q.upsert(rows, { onConflict: 'tanggal,shift,aktivitas,unit' }) : q.insert(rows));
+    if (error) return toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Tabel fog_produksi belum ada: jalankan SQL Fuel Ratio di Supabase' : 'Gagal menyimpan: ' + error.message, true);
+    tutup(); toast('Produksi BCM tersimpan'); R.fog_produksi = await fetchAll('fog_produksi'); FR_IDX = null; render(); };
+}
+function frDetail(day) {
+  ccDetailClose(); const bl = day.slice(0, 7), y = +bl.slice(0, 4), m = +bl.slice(5, 7), n = new Date(y, m, 0).getDate();
+  const keys = [...Array(n).keys()].map(i => `${bl}-${String(i + 1).padStart(2, '0')}`), v = keys.map(k => frDay(k).fr), A = frAgg(keys.filter(k => k <= day));
+  const md = document.createElement('div'); md.className = 'cc-modal'; document.body.classList.add('cc-modal-on');
+  md.innerHTML = `<div class="cc-mbox"><div class="cc-mh"><div><b>Fuel Ratio Trend</b><span>Detail harian · ${new Date(y, m - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })} · MONTHLY ${A.fr === null ? '-' : fmtN(A.fr, 2) + ' L/BCM'} (${fmtN(A.lt)} L ÷ ${fmtN(A.bcm)} BCM)</span></div><button class="cc-mx" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+    <div class="cc-mb"><div class="card panel"><div class="cb"><canvas id="frDet"></canvas></div><div class="cc-lg"><span><i style="background:#0ea5e9"></i>Fuel ratio harian</span><span><i style="background:#ef4444"></i>Target ≤ ${fmtN(TARGET.fuelRatio, 1)} L/BCM</span></div></div></div></div>`;
+  document.body.appendChild(md); icons();
+  const tutup = () => { ST.charts.frDet?.destroy?.(); md.remove(); document.body.classList.remove('cc-modal-on'); document.removeEventListener('keydown', ek); };
+  const ek = e => { if (e.key === 'Escape') tutup(); }; document.addEventListener('keydown', ek);
+  md.querySelector('.cc-mx').onclick = tutup; md.onclick = e => { if (e.target === md) tutup(); };
+  chart('frDet', { type: 'bar', data: { labels: keys.map(k => +k.slice(8)), datasets: [{ data: v, backgroundColor: v.map(x => x === null ? '#e2e8f0' : okFr(x) ? 'rgba(14,165,233,.55)' : 'rgba(239,68,68,.55)'), borderRadius: 5, maxBarThickness: 22 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => fmtD(fromKey(keys[it[0].dataIndex])), label: it => { const d = frDay(keys[it.dataIndex]); return d.fr === null ? 'Belum ada BCM' : `${fmtN(d.fr, 2)} L/BCM · ${fmtN(d.lt)} L ÷ ${fmtN(d.bcm)} BCM`; } } } },
+      scales: { x: { grid: { display: false } }, y: { grid: { color: '#eef2f6' }, suggestedMin: 0, suggestedMax: TARGET.fuelRatio * 1.4 } } },
+    plugins: [{ id: 'frt', beforeDatasetsDraw(c) { const yy = c.scales.y.getPixelForValue(TARGET.fuelRatio), a = c.chartArea, x = c.ctx; x.save(); x.strokeStyle = '#ef4444'; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(a.left, yy); x.lineTo(a.right, yy); x.stroke(); x.restore(); } }] });
+}
 function pHarianCC(pg) {
   ccDetailClose(); document.body.classList.add('cc-on');
   const days = uniq(D.fuel.map(r => dkey(r.date))).sort();
@@ -3675,6 +3802,10 @@ function pHarianCC(pg) {
     { ic: 'database', bg: 'linear-gradient(135deg,#60a5fa,#1d4ed8)', c: '#3b82f6', l: 'Cost Filter', tg: `≤ ${TARGET.costFilter} Rp/L`, v: costV, dec: 0, u: 'Rp/L', spark: fltD.map(k => hmDay(k).cost),
       s: costV === null ? ['na', 'circle-dashed', 'Belum ada data 60 hari'] : [okCost(costV) ? '' : 'bad', okCost(costV) ? 'circle-check' : 'circle-alert', `${okCost(costV) ? 'On target' : 'Di atas target'}${costTgl ? ' <em>· data ' + costTgl + '</em>' : ''}`],
       m: per(M.cost === null ? '-' : fmtN(M.cost) + ' Rp/L', okCost(M.cost)), y: per(Y.cost === null ? '-' : fmtN(Y.cost) + ' Rp/L', okCost(Y.cost)) },
+    (() => { const F = frDay(day), FM = frAgg(mtd), FY = frAgg(ytd), d7f = d7.map(k => frDay(k).fr);
+      return { ic: 'gauge', bg: 'linear-gradient(135deg,#38bdf8,#0369a1)', c: '#0ea5e9', l: 'Fuel Ratio', tg: `≤ ${fmtN(TARGET.fuelRatio, 1)} L/BCM`, v: F.fr, dec: 2, u: 'L/BCM', spark: d7f, fr: 1,
+        s: F.fr === null ? ['na', 'circle-dashed', F.bcm ? 'Belum ada solar A2B' : 'BCM hari ini belum diinput'] : [okFr(F.fr) ? '' : 'bad', okFr(F.fr) ? 'circle-check' : 'circle-alert', `${okFr(F.fr) ? 'On target' : 'Di atas target'} <em>· ${fmtN(F.lt)} L ÷ ${fmtN(F.bcm)} BCM</em>`],
+        m: per(FM.fr === null ? '-' : fmtN(FM.fr, 2) + ' L/BCM', okFr(FM.fr)), y: per(FY.fr === null ? '-' : fmtN(FY.fr, 2) + ' L/BCM', okFr(FY.fr)) }; })(),
     { ic: 'sparkles', bg: 'linear-gradient(135deg,#2dd4bf,#0f766e)', c: '#14b8a6', l: 'Cleanliness (After Filter)', tg: `≤ ${TARGET.iso.join('/')}`, txt: isoV.map(v => v === null ? '-' : fmtN(v, 0)).join('/'), spark: isoD.map(k => isoWorst(hmDay(k).iso)),
       s: isoV.every(v => v === null) ? ['na', 'circle-dashed', 'Belum ada data 60 hari'] : [okIso(isoV) ? '' : 'bad', okIso(isoV) ? 'circle-check' : 'circle-alert', `${okIso(isoV) ? 'Sesuai target' : 'Di atas target'}${isoTgl ? ' <em>· data ' + isoTgl + '</em>' : ''}`],
       m: per(fmtIso(M.iso), okIso(M.iso)), y: per(fmtIso(Y.iso), okIso(Y.iso)) },
@@ -3703,12 +3834,12 @@ function pHarianCC(pg) {
         <button id="dNext" title="Hari berikutnya"><i data-lucide="chevron-right"></i></button><input type="date" id="dPick" value="${day}" aria-label="Pilih tanggal"></div>
       <div class="cc-live"><i></i><div><b>Live Data</b><br><small>${lastSync === null ? 'menunggu sinkron' : lastSync < 1 ? 'update barusan' : `update ${lastSync} menit lalu`} · SS6 s/d ${fmtDs(fromKey(days[days.length - 1] || day))}</small></div></div>
     </div>
-    <div class="cc-kpis">${kpi.map((k, i) => `<div class="cc-card cc-k cc-in" style="animation-delay:${.05 + i * .07}s">
+    <div class="cc-kpis cc-fr-A">${kpi.map((k, i) => `<div class="cc-card cc-k cc-in${k.fr ? ' cc-kfr' : ''}${k.s[0] === 'bad' ? ' cc-kbad' : k.s[0] === 'na' ? '' : ' cc-kok'}" style="--kc:${k.c};--kd:${i * .6}s;animation-delay:${.05 + i * .07}s">${k.fr ? `<button class="cc-frin" data-frin title="Input produksi BCM"><i data-lucide="plus"></i>BCM</button>` : ''}
       <div class="cc-k-h"><div class="cc-ic" style="background:${k.bg};color:${k.c}"><i data-lucide="${k.ic}"></i></div>
         <div style="min-width:0"><div class="cc-k-l">${k.l}</div><div class="cc-k-tg">Target ${k.tg}</div>
-        <div class="cc-k-v">${k.txt !== undefined ? `<span class="cc-iso">${k.txt}</span>` : k.v === null ? '-' : `${k.sign && k.v > 0 ? '+' : ''}<span class="cnt" data-v="${k.v}" data-dec="${k.dec}">0</span><small>${k.u}</small>`}<em class="hi">hari ini</em></div></div></div>
+        <div class="cc-k-v">${k.txt !== undefined ? `<span class="cc-iso">${k.txt}</span>` : k.v === null ? '-' : `${k.sign && k.v > 0 ? '+' : ''}<span class="cnt" data-v="${k.v}" data-dec="${k.dec}">0</span><small>${k.u}</small>`}<em class="hi">DAILY</em></div></div></div>
       <div class="cc-k-s ${({ bad: 'kb', na: 'kn' })[k.s[0]] || ''}"><i data-lucide="${k.s[1]}"></i><span style="min-width:0">${k.s[2]}</span>${ccSpark(k.spark, k.c, 'k' + i)}</div>
-      <div class="cc-k-p"><div><span>Bulan ini</span><b class="${k.m.ok === null ? '' : k.m.ok ? 'ok' : 'no'}">${k.m.t}</b></div><div><span>Tahun ini (YTD)</span><b class="${k.y.ok === null ? '' : k.y.ok ? 'ok' : 'no'}">${k.y.t}</b></div></div></div>`).join('')}</div>
+      <div class="cc-k-p"><div><span>MONTHLY</span><b class="${k.m.ok === null ? '' : k.m.ok ? 'ok' : 'no'}">${k.m.t}</b></div><div><span>YTD</span><b class="${k.y.ok === null ? '' : k.y.ok ? 'ok' : 'no'}">${k.y.t}</b></div></div></div>`).join('')}</div>
     <div class="cc-main">
       <div class="cc-card cc-st cc-in" style="animation-delay:.3s"><div class="cc-ph"><i data-lucide="container"></i><b>Fuel Storage Status</b><span class="cc-pill ${({ bad: 'pb', warn: 'pw', na: 'pn' })[stPill[0]] || ''}">${stPill[1]}</span></div>
         <div class="cc-tks">${skid.map((x, i) => `<div class="cc-tk"><div><h4>${x.t.code}</h4><div class="pct" style="color:${x.p === null ? '#64748b' : x.p < 25 ? '#dc2626' : x.p < 40 ? '#d97706' : '#15803d'}">${x.p === null ? '-' : `<span class="cnt" data-v="${Math.min(100, x.p)}">0</span>%`}</div>
@@ -3722,6 +3853,7 @@ function pHarianCC(pg) {
         ${fmsPanel}<button class="cc-ai-more" data-go="peta"><i data-lucide="map"></i>Buka Maps Refueling <i data-lucide="arrow-right"></i></button></div>
       <div class="cc-ch">
         <div class="cc-card cc-c cc-in" style="animation-delay:.55s"><div class="cc-c-h"><i data-lucide="chart-spline"></i><b>Discrepancy Trend</b><a data-det="hDisc" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccDisc"></canvas></div></div>
+        <div class="cc-card cc-c cc-cfr cc-in" style="animation-delay:.58s"><div class="cc-c-h"><i data-lucide="gauge"></i><b>Fuel Ratio Trend</b><a data-frdet title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccFr"></canvas></div><div class="cc-lg"><span><i style="background:#0ea5e9"></i>L/BCM</span><span><i style="background:#ef4444"></i>Target ≤ ${fmtN(TARGET.fuelRatio, 1)}</span></div></div>
         <div class="cc-card cc-c cc-in" style="animation-delay:.6s"><div class="cc-c-h"><i data-lucide="chart-spline"></i><b>Cost Filter Trend</b><a data-det="hCost" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccCost"></canvas></div></div>
         <div class="cc-card cc-c cc-in" style="animation-delay:.65s"><div class="cc-c-h"><i data-lucide="grid-3x3"></i><b>Cleanliness After Filter</b><a data-det="sIso" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div>${ccHeat(f7, flbl)}${fGeser ? `<div class="cc-lg" style="margin-top:2px"><span>7 tanggal terakhir yang ada data filter</span></div>` : ''}</div>
         <div class="cc-card cc-c cc-in" style="animation-delay:.7s"><div class="cc-c-h"><i data-lucide="chart-column"></i><b>SLA Refueling per Shift</b><a data-det="hSla" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccSla"></canvas></div>
@@ -3731,6 +3863,7 @@ function pHarianCC(pg) {
   const shiftDay = n => { const d = fromKey(day); d.setDate(d.getDate() + n); ST.day = dkey(d); render(); };
   $('#dPrev').onclick = () => shiftDay(-1); $('#dNext').onclick = () => shiftDay(1);
   $('#dPick').onchange = e => { if (e.target.value) { ST.day = e.target.value; render(); } };
+  pg.querySelectorAll('[data-frin]').forEach(b => b.onclick = () => frInput(day)); pg.querySelectorAll('[data-frdet]').forEach(b => b.onclick = () => frDetail(day));
   pg.querySelectorAll('[data-det]').forEach(a => a.onclick = () => ccDetail(a.dataset.det, a.closest('.cc-c-h').querySelector('b').textContent));
   pg.querySelectorAll('.cc [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   setTimeout(() => pg.querySelectorAll('.cc-arc').forEach(a => a.style.strokeDashoffset = a.dataset.off), 120);
@@ -3756,6 +3889,13 @@ function pHarianCC(pg) {
       scales: Object.assign({}, base.scales, { y: logC ? { type: 'logarithmic', grid: { color: '#eef2f6' }, border: { display: false }, ticks: { font: { size: 10.5 }, callback: v => [10, 36, 100, 300, 1000, 3000].includes(v) ? fmtN(v) : '' } }
         : Object.assign({}, base.scales.y, { suggestedMin: 0, suggestedMax: Math.max(TARGET.costFilter * 1.3, cMax * 1.15) }) }) }),
     plugins: [tgtLine(TARGET.costFilter, '#ef4444'), pillPl(i => fmtN(cv[i]) + ' Rp/L', '#f59e0b')] });
+  { const fv = d7.map(k => frDay(k).fr), fMax = Math.max(TARGET.fuelRatio * 1.3, ...fv.filter(v => v !== null).map(v => v * 1.15));
+    chart('ccFr', { type: 'bar', data: { labels: lbl7, datasets: [
+      { type: 'bar', data: fv, backgroundColor: fv.map(v => v === null ? '#e2e8f0' : okFr(v) ? 'rgba(56,189,248,.35)' : 'rgba(248,113,113,.4)'), borderRadius: 6, maxBarThickness: 26 },
+      { type: 'line', data: fv, borderColor: '#0284c7', backgroundColor: '#0284c7', tension: .4, spanGaps: true, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2.5, borderWidth: 2.5 }] },
+      options: Object.assign({}, base, { plugins: { legend: { display: false }, tooltip: { callbacks: { label: it => { if (!it.datasetIndex) return null; const d = frDay(d7[it.dataIndex]); return d.fr === null ? 'BCM belum diinput' : `${fmtN(d.fr, 2)} L/BCM (${fmtN(d.lt)} L ÷ ${fmtN(d.bcm)} BCM)`; } } } },
+        scales: Object.assign({}, base.scales, { y: Object.assign({}, base.scales.y, { suggestedMin: 0, suggestedMax: fMax, ticks: { font: { size: 10.5 }, maxTicksLimit: 5, callback: v => fmtN(v, 1) } }) }) }),
+      plugins: [tgtLine(TARGET.fuelRatio, '#ef4444'), pillPl(i => fmtN(fv[i], 2) + ' L/BCM', '#0284c7')] }); }
   const shA = [0, 1].map(j => H.shf[j] && H.shf[j].tgt ? H.shf[j].done / H.shf[j].tgt * 100 : null);
   chart('ccSla', { type: 'bar', data: { labels: ['Shift 1', 'Shift 2'], datasets: [
     { label: 'Target', data: [TARGET.sla, TARGET.sla], backgroundColor: c => { const a = c.chart.chartArea; if (!a) return '#1d6fe8'; const g = c.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, '#3b82f6'); g.addColorStop(1, '#1d4ed8'); return g; }, borderRadius: 7, maxBarThickness: 46 },

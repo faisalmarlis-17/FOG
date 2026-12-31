@@ -378,6 +378,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .fc-mc{padding:16px 20px;display:grid;gap:14px}
 .fc-mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .fc-mk>div{background:#f8fafc;border:1px solid #e3ebf2;border-radius:12px;padding:10px 12px}.fc-mk span{font-size:11.5px;color:#64748b}.fc-mk b{display:block;font-size:20px;color:#0b2a4a}
+/* ===== EDIT LITER / REMARK ===== */
+.mk2.k-rm .pn{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
+.pp-ed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px solid #0e9f8e;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:7px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.pp-ed svg{width:14px;height:14px}.pp-ed:hover{background:#ccfbf1}
+.k8-c{position:relative;padding-right:40px!important}.k8-ed{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:#64748b;padding:0}
+.k8-ed svg{width:14px;height:14px}.k8-ed:hover{border-color:#0e9f8e;color:#0f766e;background:#f0fdfa}
+.k8-c .rt b.rm{color:#0f766e!important}
+.f9-c{position:relative}.f9-ed{top:12px;right:10px;transform:none;z-index:2}
+.k8-list{max-height:590px;flex:none}.k8-c .tx{min-width:0;flex:1 1 auto}.k8-c .tx b{display:block;white-space:nowrap}.k8-c .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k8-c .rt{flex:none}.k8-col.a .k8-c .rt,.k8-col.b .k8-c .rt{display:none}.k8-c .rt small{white-space:nowrap}.k8-col{max-height:none}
+.re-mb{width:min(520px,100%)}
+.re-st{padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600}.re-st.ok{background:#ecfdf5;color:#15803d}.re-st.no{background:#fff7ed;color:#c2410c}.re-st.rm{background:#f0fdfa;color:#0f766e}
+.re-st small{font-weight:600;color:#64748b}
+.re-f{display:grid;gap:6px}.re-f>span{font-size:12.5px;font-weight:700;color:#0b2a4a}.re-f>span small{font-weight:600;color:#64748b}
+.re-f input{border:1.5px solid #e3ebf2;border-radius:11px;padding:10px 12px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#0b2a4a;width:100%;box-sizing:border-box}
+.re-f input:focus{outline:0;border-color:#0e9f8e}
+.re-in{position:relative}.re-in em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#64748b}
+.re-rm{display:flex;flex-wrap:wrap;gap:6px}.re-rm button{border:1.5px solid #e3ebf2;background:#fff;border-radius:99px;padding:8px 13px;font:700 12.5px/1 'Plus Jakarta Sans',sans-serif;color:#334155;cursor:pointer}
+.re-rm button.on{border-color:#0e9f8e;background:#0f766e;color:#fff}
+.re-bt{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.pl-sub{margin-left:8px}.pl-sub button em{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(14,159,142,.15);color:#0f766e;font-size:11px;font-weight:800;margin-right:5px}
+.pl-sub button.on em{background:rgba(255,255,255,.25);color:#fff}
+@media(max-width:700px){.pl-sub{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.pl-sub button{flex:none}}
 /* ===== PETA LIVE: filter jenis unit ===== */
 .m11-side{position:absolute;left:12px;top:232px;width:250px;z-index:700;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:16px;box-shadow:0 12px 28px -12px rgba(15,23,42,.5);padding:10px;max-height:calc(100% - 300px);display:flex;flex-direction:column}
 .m11-sh{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;cursor:pointer;font:800 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding:2px 2px 8px}
@@ -395,7 +417,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .m11-ar button b{color:#ea580c;font-size:11px;font-weight:700}.m11-ar button b.ok{color:#15803d}
 .m11-ar button:hover{border-color:#0ea5e9}
 .m11-ar button.on{background:#0b2a4a;border-color:#0b2a4a;color:#fff}.m11-ar button.on em{background:rgba(255,255,255,.2);color:#fff}.m11-ar button.on b{color:#fdba74}.m11-ar button.on b.ok{color:#86efac}
-.m11 .mp-drop-w{display:none}
+#map .mp-drop-w,#map2 .mp-drop-w{display:none}
 .m11 .mp-zone{fill-opacity:.08;stroke-opacity:.5}
 /* ===== MAPS REFUELING: tampilan Peta Live ===== */
 .m11{padding:0;overflow:hidden;border-radius:22px}
@@ -1527,6 +1549,7 @@ const SOURCES = [
   ['fog_hujan_lapor', 'Input dashboard', 'Laporan hujan', 'Laporan hujan / reda dari lapangan lewat tombol di peta (berlaku 3 jam)'],
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
   ['fog_setting', 'Pengaturan', 'Setting', 'Pengaturan dashboard (alamat lapisan foto drone, dll)'],
+  ['refuel_koreksi', 'Input dashboard', 'Koreksi refueling', 'Edit liter & remark per unit dari Maps Refueling (remark dihitung tercapai di SLA)'],
   ['foto_drone', 'Input dashboard', 'Foto drone', 'Foto drone per area (ditempel di Maps Refueling + galeri)'],
   ['area_site', 'Input dashboard', 'Area site', 'Batas area Pit, ROM, Disposal, Workshop, Office (digambar di Maps)'],
   ['filter_ft52519', 'Cost Filter & Cleanliness 2027', 'FT52519', 'Log filter & cleanliness'],
@@ -1902,7 +1925,7 @@ function slaData(dateK, shift) {
   const done = new Map();
   D.fuel.filter(r => dkey(r.date) === dateK && +r.shift === shift).forEach(r => {
     const k = normUnit(r.unit); const p = done.get(k) || { vol: 0, n: 0, last: null, tank: r.tank, by: r.by, wa: false }; if (r.src === 'WA') p.wa = true;
-    p.vol += r.vol; p.n++; if (!p.last || tkey(r.time) > tkey(p.last)) { p.last = r.time; p.tank = r.tank; p.by = r.by; } done.set(k, p);
+    p.vol += r.vol; p.n++; if (r.rem) { p.rem = r.rem; p.remBy = r.by; } if (r.kr) p.kr = 1; if (!p.last || tkey(r.time) > tkey(p.last)) { p.last = r.time; p.tank = r.tank; p.by = r.by; } done.set(k, p);
   });
   let targets, src;
   const from = dkey(new Date(fromKey(dateK).getTime() - 6 * 864e5));
@@ -2079,7 +2102,7 @@ function pPeta(pg) {
     else { ST.pDate = dates[dates.length - 1] || c.date; const ss = uniq(D.fuel.filter(r => dkey(r.date) === ST.pDate).map(r => +r.shift)); ST.pShift = ss.length ? Math.max(...ss) : 1; }
   }
   ST.pType = ST.pType || 'ALL'; ST.pTab = ST.pTab || 'no';
-  const { targets, src } = slaData(ST.pDate, ST.pShift);
+  const { targets, src } = slaData(ST.pDate, ST.pShift); ST.pAll = targets;
   const AR = areaList(); targets.forEach(t => { t.ar = areaOf(t.lat, t.lng, AR); });
   const types = groupSum(targets, t => t.type, () => 1);
   const list = targets.filter(t => ST.pType === 'ALL' || t.type === ST.pType);
@@ -2111,7 +2134,8 @@ function pPeta(pg) {
         act: `<div class="tabs" id="pTab"><button data-v="no" class="${ST.pTab === 'no' ? 'on' : ''}">Belum · ${no.length}</button><button data-v="ok" class="${ST.pTab === 'ok' ? 'on' : ''}">Sudah · ${ok.length}</button></div>`,
         body: `<div class="search" style="margin-bottom:10px"><i data-lucide="search"></i><input id="pq" placeholder="Cari unit"></div><div class="ulist" id="ulist"></div>` });
   const OLD = [['2', 'Papan Unit'], ['3', 'Pace Shift'], ['4', 'Rute Fuelman'], ['5', 'Zona Pit'], ['7', 'Kalender SLA']];
-  const layH = `<div class="tabs play" id="pLay" title="Pilih tampilan">${[['11', 'map', 'Peta Live'], ['8', 'kanban-square', 'Kanban Ops'], ['9', 'layout-grid', 'Kartu Armada']].map(x => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><i data-lucide="${x[1]}"></i>${x[2]}</button>`).join('')}<select class="sel play-old" id="pLayOld"><option value="">Opsi sebelumnya…</option>${OLD.map(x => `<option value="${x[0]}" ${LAY === x[0] ? 'selected' : ''}>${x[0]}. ${x[1]}</option>`).join('')}</select></div>`;
+  const PL_GRP = [['11', 'Peta Live'], ['2', 'Papan Unit'], ['3', 'Pace Shift'], ['4', 'Rute Fuelman'], ['5', 'Zona Pit'], ['7', 'Kalender SLA']], inPL = PL_GRP.some(x => x[0] === LAY);
+  const layH = `<div class="tabs play" id="pLay" title="Pilih tampilan">${[['11', 'map', 'Peta Live'], ['8', 'kanban-square', 'Kanban Ops'], ['9', 'layout-grid', 'Kartu Armada']].map(x => `<button data-v="${x[0]}" class="${(x[0] === '11' ? inPL : LAY === x[0]) ? 'on' : ''}"><i data-lucide="${x[1]}"></i>${x[2]}</button>`).join('')}</div>${inPL ? `<div class="tabs pl-sub" id="pLaySub">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div>` : ''}`;
   const barH = `<div class="pt-bars tabs" id="pType"><button data-v="ALL" class="ptb ${ST.pType === 'ALL' ? 'on' : ''}"><span class="n">Semua jenis</span><span class="v">${ok.length}/${list.length}</span><i style="--w:${pct}%;--c:${colP(pct)}"></i></button>${tStat.map(x => `<button data-v="${esc(x[0])}" class="ptb ${ST.pType === x[0] ? 'on' : ''}"><span class="n">${esc(x[0])}</span><span class="v">${x[2]}/${x[1]} · <b style="color:${colP(x[3])}">${fmtN(x[3], 0)}%</b></span><i style="--w:${x[3]}%;--c:${colP(x[3])}"></i></button>`).join('')}</div>`;
   const barTop = `<div class="mr-bar"><span><i data-lucide="layout-template"></i>Tampilan</span>${layH}</div>`;
   const tglH = new Date(ST.pDate + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -2157,7 +2181,7 @@ function pPeta(pg) {
   const feed = D.fuel.filter(r => dkey(r.date) === ST.pDate && +r.shift === ST.pShift && (ST.pType === 'ALL' || typeOf(r.unit, null)[0] === ST.pType)).sort((a, b) => tkey(b.time) > tkey(a.time) ? 1 : -1);
   if (LAY === '8') {
     const colA = no.filter(t => t.lat !== null), colB = no.filter(t => t.lat === null);
-    const kc = t => `<div class="k8-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="tx"><b>${esc(t.unit)}</b><small>${esc(t.type)}</small></span>${t.done ? `<span class="rt"><b>${fmtN(t.done.vol)} L</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}</small></span>` : `<span class="rt"><em>Belum</em></span>`}</div>`;
+    const kc = t => `<div class="k8-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="tx"><b>${esc(t.unit)}</b><small>${esc(t.type)}</small></span>${t.done ? `<span class="rt"><b${t.done.vol > 0 ? '' : ' class="rm"'}>${esc(refVolTxt(t))}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}</small></span>` : `<span class="rt"><em>Belum</em></span>`}<button class="k8-ed" data-ed="${t.key}" title="Edit liter / remark"><i data-lucide="pencil"></i></button></div>`;
     const col = (ttl, ic, cls, arr, sub) => `<div class="k8-col ${cls}"><div class="k8-h"><i data-lucide="${ic}"></i><b>${ttl}</b><span>${arr.length}</span></div><div class="k8-sub">${sub}</div><div class="k8-list">${arr.map(kc).join('') || '<div class="k8-e">Kosong 🎉</div>'}</div></div>`;
     pg.innerHTML = barTop + `<div class="m8">
       <div class="card m8-top rv">${gauge(pct, 240)}${cdH}<div class="m8-mid"><div class="m2-k">Kanban refueling · ${esc(tglH)}</div>${ctrlH}${typeH}</div><div class="m8-num">${statH}</div></div>
@@ -2165,8 +2189,8 @@ function pPeta(pg) {
   } else if (LAY === '9') {
     const all = list.slice().sort((a, b) => (!!a.done - !!b.done) || a.type.localeCompare(b.type) || a.unit.localeCompare(b.unit));
     const card = t => `<div class="f9-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}" data-q="${esc(t.unit.toUpperCase())}" data-ak="${t.ar ? t.ar.k : (t.lat === null ? 'NOGPS' : 'OUT')}"><div class="f9-t"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="st">${t.done ? '<i data-lucide="check"></i>Sudah' : '<i data-lucide="clock-3"></i>Belum'}</span></div>
-      <b class="nm">${esc(t.unit)}</b><small class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</small>${t.ar ? `<span class="f9-ar" style="--ac:${AREA_KAT[t.ar.k][1]}"><i data-lucide="${AREA_KAT[t.ar.k][2]}"></i>${esc(t.ar.nm)}</span>` : (t.lat !== null && AR.length ? '<span class="f9-ar out"><i data-lucide="map-pin-off"></i>Di luar area</span>' : '')}
-      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${fmtN(t.done.vol)} L${t.done.wa ? ' <em class="wa-b">WA</em>' : ''}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div></div>`;
+      <button class="k8-ed f9-ed" data-ed="${t.key}" title="Edit liter / remark"><i data-lucide="pencil"></i></button><b class="nm">${esc(t.unit)}</b><small class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</small>${t.ar ? `<span class="f9-ar" style="--ac:${AREA_KAT[t.ar.k][1]}"><i data-lucide="${AREA_KAT[t.ar.k][2]}"></i>${esc(t.ar.nm)}</span>` : (t.lat !== null && AR.length ? '<span class="f9-ar out"><i data-lucide="map-pin-off"></i>Di luar area</span>' : '')}
+      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${esc(refVolTxt(t))}${t.done.wa ? ' <em class="wa-b">WA</em>' : ''}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div></div>`;
     pg.innerHTML = barTop + `<div class="m9">
       <div class="m9-hero rv"><div class="m9-big"><div class="m2-k">Armada · ${esc(tglH)}</div><div class="n">${ok.length}<small>/${list.length}</small></div><div class="s">unit sudah diisi · <b style="color:${colP(pct)}">${fmtN(pct, 1)}%</b></div><div class="m9-bar"><i style="width:${pct}%"></i><em style="left:${TARGET.sla}%"></em></div></div>
         ${cdH}<div class="m9-ctl">${ctrlH}${typeH}</div></div>
@@ -2329,6 +2353,7 @@ function pPeta(pg) {
       </div></div>`;
   }
   pg.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { ST.pDate = b.dataset.hd; ST.pShift = +b.dataset.hs; render(); });
+  const pls = $('#pLaySub'); if (pls) pls.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.pLay = b.dataset.v; try { localStorage.setItem('pLay4', ST.pLay); } catch (x) {} render(); };
   const pl = $('#pLay'); if (pl) pl.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.pLay = b.dataset.v; try { localStorage.setItem('pLay4', ST.pLay); } catch (x) {} render(); };
   const plo = $('#pLayOld'); if (plo) { plo.onclick = e => e.stopPropagation(); plo.onchange = () => { if (!plo.value) return; ST.pLay = plo.value; try { localStorage.setItem('pLay4', ST.pLay); } catch (x) {} render(); }; }
   setTimeout(() => pg.querySelectorAll('[data-gg]').forEach(g => g.style.strokeDashoffset = g.dataset.gg), 80);
@@ -2340,7 +2365,7 @@ function pPeta(pg) {
     const q = ($('#pq').value || '').toUpperCase();
     const arr = (ST.pTab === 'no' ? no : ok).filter(t => !q || t.unit.toUpperCase().includes(q)).sort((a, b) => a.type.localeCompare(b.type) || a.unit.localeCompare(b.unit));
     $('#ulist').innerHTML = arr.length ? arr.map(t => `<div class="urow" data-k="${t.key}"><div class="ab" style="background:${t.done ? 'var(--green)' : 'var(--red)'}">${t.ab}</div><div><div class="nm">${esc(t.unit)}</div><div class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</div></div>
-      <div class="rt">${t.done ? `<b style="color:var(--green)">${fmtN(t.done.vol)} L</b><br>${hhmm(t.done.last)} · ${esc(t.done.tank)}` : '<b style="color:var(--red)">Belum diisi</b>'}</div></div>`).join('')
+      <div class="rt">${t.done ? `<b style="color:${t.done.vol > 0 ? 'var(--green)' : '#0f766e'}">${esc(refVolTxt(t))}</b><br>${hhmm(t.done.last)} · ${esc(t.done.tank)}` : '<b style="color:var(--red)">Belum diisi</b>'}</div></div>`).join('')
       : `<div class="empty">${ST.pTab === 'no' ? '🎉 Semua unit sudah diisi' : 'Belum ada unit yang diisi'}</div>`;
   };
   $('#pq').oninput = drawList; drawList();
@@ -2371,9 +2396,10 @@ function pPeta(pg) {
     const flash = t.done && ST.prevDone && !prev.has(t.key) ? ' flash' : '';
     const m = L.marker([t.lat, t.lng], { icon: eqIcon(t, flash), zIndexOffset: t.done ? 0 : 500, title: t.unit })
       .bindPopup(`<div class="pp"><h4>${esc(t.unit)}</h4><div class="r"><span>Jenis</span><b>${esc(t.type)}</b></div>${t.status ? `<div class="r"><span>Status FMS</span><b>${esc(t.status)}</b></div>` : ''}
-        <div class="r"><span>Refueling</span><b style="color:${t.done ? 'var(--green)' : 'var(--red)'}">${t.done ? 'Sudah diisi' : 'Belum diisi'}</b></div>
+        <div class="r"><span>Refueling</span><b style="color:${t.done ? (t.done.vol > 0 ? 'var(--green)' : '#0f766e') : 'var(--red)'}">${t.done ? (t.done.vol > 0 ? 'Sudah diisi' : 'Tercapai (remark)') : 'Belum diisi'}</b></div>
         ${t.done ? `<div class="r"><span>Volume</span><b>${fmtN(t.done.vol)} L (${t.done.n}x)</b></div><div class="r"><span>Jam / tangki</span><b>${hhmm(t.done.last)} · ${esc(t.done.tank)}</b></div><div class="r"><span>Fuelman</span><b>${esc(t.done.by)}</b></div>` : ''}
-        ${t.upd ? `<div class="r"><span>Update GPS</span><b>${esc(t.upd)}</b></div>` : ''}</div>`).addTo(map);
+        ${t.done && t.done.rem ? `<div class="r"><span>Remark</span><b style="color:#0f766e">${esc(t.done.rem)}</b></div>` : ''}
+        ${t.upd ? `<div class="r"><span>Update GPS</span><b>${esc(t.upd)}</b></div>` : ''}<button class="pp-ed" data-ed="${t.key}">✎ Edit liter / remark</button></div>`).addTo(map);
     m.on('click', e => { if (ST.draw && ST.draw.on) { m.closePopup(); ST.draw.add(m.getLatLng()); return; } if (ST.rul && ST.rul.on) { m.closePopup(); ST.rul.add(m.getLatLng(), t.unit); } });
     mk[t.key] = m;
   });
@@ -2385,7 +2411,7 @@ function pPeta(pg) {
   { const lv = L.control({ position: 'bottomleft' }); lv.onAdd = () => { const d = L.DomUtil.create('div', 'mp-live'); d.innerHTML = `<i></i><span>LIVE · posisi ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>`; return d; }; lv.addTo(map); }
   // legenda + sembunyikan label nomor lambung saat peta di-zoom jauh (biar tidak menumpuk)
   const lg = L.control({ position: 'bottomleft' });
-  lg.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend ml2'); d.innerHTML = '<span><i style="background:#3b82f6"></i>Baru diisi</span><span><i style="background:#22c55e"></i>Sudah diisi</span><span><i style="background:#f97316"></i>Belum diisi</span><span><i style="background:#ef4444"></i>Sisa shift &lt; 3 jam</span><span><i style="background:#94a3b8"></i>GPS mati</span><span><i style="background:#0369a1"></i>Fuel truck</span><span><i class="ln"></i>Rute FT</span>'; return d; };
+  lg.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend ml2'); d.innerHTML = '<span><i style="background:#3b82f6"></i>Baru diisi</span><span><i style="background:#22c55e"></i>Sudah diisi</span><span><i style="background:#14b8a6"></i>Ada remark</span><span><i style="background:#f97316"></i>Belum diisi</span><span><i style="background:#ef4444"></i>Sisa shift &lt; 3 jam</span><span><i style="background:#94a3b8"></i>GPS mati</span><span><i style="background:#0369a1"></i>Fuel truck</span><span><i class="ln"></i>Rute FT</span>'; return d; };
   lg.addTo(map);
   const lblToggle = () => document.getElementById('map').classList.toggle('lbl-off', map.getZoom() < 13);
   map.on('zoomend', lblToggle);
@@ -2625,7 +2651,7 @@ function dronePeta(map, AR) {
   const pilih = []; AR.forEach(a => { const d = droneSaat(droneOf(a.nm).filter(x => x.t && !x.area.includes('SITE') && (ST.droneMiring || x.jenis === 'atas' || (ST.pLay === '11' && ST.m11Area && a.nm === ST.m11Area)) && (!diSite(x) || x.jenis === 'atas' || ST.dronePerArea)), ST.pDate); if (d && !dipakai.has(d.id)) { dipakai.add(d.id); d._zi = diSite(d) && !ST.dronePerArea; pilih.push(d); } });
   if (siteL) { const zc = () => document.getElementById('map')?.classList.toggle('zdekat', map.getZoom() >= 16); map.on('zoomend', zc); zc(); }
   // Peta Live: semua foto yang punya posisi ikut tampil, walau nama area di foto beda dengan nama area di peta
-  if (ST.pLay === '11') { const ada = new Set(pilih.map(d => d.url)); all.filter(x => x.t && !x.area.includes('SITE')).forEach(x => { if (ada.has(x.url) || dipakai.has(x.id)) return; const sama = all.filter(y => y.url === x.url || (y.area.join() === x.area.join() && y.t)); const d = droneSaat(sama, ST.pDate) || x; if (ada.has(d.url)) return; ada.add(d.url); dipakai.add(d.id); pilih.push(d); }); }
+  { const ada = new Set(pilih.map(d => d.url)); all.filter(x => x.t && !x.area.includes('SITE')).forEach(x => { if (ada.has(x.url) || dipakai.has(x.id)) return; const sama = all.filter(y => y.url === x.url || (y.area.join() === x.area.join() && y.t)); const d = droneSaat(sama, ST.pDate) || x; if (ada.has(d.url)) return; ada.add(d.url); dipakai.add(d.id); pilih.push(d); }); }
   // foto miring di bawah, foto tegak lurus di atasnya
   pilih.sort((x, y) => (x.jenis === 'atas') - (y.jenis === 'atas')).forEach(d => { const l = new DroneImg(d); imgs.push(l); grp.addLayer(l); });
   if (ST.droneOn) grp.addTo(map);
@@ -3009,7 +3035,7 @@ function mk2Menit(s) { const m = String(s || '').match(/(\d{1,2}):(\d{2})/); ret
 function mk2Tgl(upd) { if (!upd) return null; const d = new Date(String(upd).replace(' ', 'T')); return isNaN(d) ? null : +d; }
 // jam tertinggal dibanding unit lain yang paling baru (kalau seluruh feed OVAlet macet, tidak semua jadi abu-abu)
 function mk2GpsJam(upd) { const d = mk2Tgl(upd); if (d === null) return null; const mx = D.fms.reduce((m, f) => Math.max(m, mk2Tgl(f.upd) || 0), 0); return (mx - d) / 36e5; }
-const MK2_PRI = { in: 0, ft: 0, lt: 1, no: 2, off: 3, ok: 4 };
+const MK2_PRI = { in: 0, ft: 0, lt: 1, no: 2, off: 3, rm: 4, ok: 4 };
 // rapikan label: kartu prioritas tampil duluan; bila menabrak dicoba di kiri; bila tetap menabrak, kartu disembunyikan (ikon tetap)
 function mk2Rapikan(map) {
   if (!map || !map._container) return;
@@ -3030,10 +3056,11 @@ function mk2Rapikan(map) {
 function mk2Pasang(map) { let q = 0; const go = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => mk2Rapikan(map)); }; map.on('zoomend moveend resize layeradd', go); setTimeout(go, 60); setTimeout(go, 700); return go; }
 function mk2Status(t) {
   const live = ST.pLive, gps = mk2GpsJam(t.upd);
+  if (t.done && !(t.done.vol > 0) && t.done.rem) return ['rm', '#0f766e', `Remark · ${t.done.rem}`, 0];
   if (t.done) {
     const lm = mk2Menit(t.done.last), now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
     if (live && lm !== null && ((nm - lm + 1440) % 1440) <= 20) return ['in', '#1d4ed8', `Baru diisi · ${hhmm(t.done.last)} · ${fmtN(t.done.vol)} L`, 1];
-    return ['ok', '#15803d', `Sudah diisi · ${hhmm(t.done.last)}`, 0];
+    return ['ok', '#15803d', `Sudah diisi · ${hhmm(t.done.last)}${t.done.rem ? ' · ' + t.done.rem : ''}`, 0];
   }
   if (live && gps !== null && gps > 2) return ['off', '#64748b', `Belum diisi · GPS ${Math.floor(gps)} jam lalu`, 0];
   if (live && ST.pNowOff >= 9) return ['lt', '#dc2626', `Belum diisi · sisa shift ${Math.max(0, Math.ceil(12 - ST.pNowOff))} jam`, 1];
@@ -3077,7 +3104,7 @@ function mk2Top(map, units) {
   const st = vis.map(mk2Status), cnt = k => st.filter(s => s[0] === k).length;
   const an = document.getElementById('m11Ar'); if (an) an.textContent = ar ? ar.nm : 'Site AMM VIB';
   const lv = document.getElementById('m11Live'); if (lv) { const last = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, ''); lv.innerHTML = `<i></i>LIVE ${last ? new Date(last).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}`; lv.classList.toggle('lama', !!last && Date.now() - new Date(last) > 10 * 60e3); }
-  el.innerHTML = `<div>${vis.length} unit <em>${ar ? 'di area' : 'di layar'}</em></div><div style="color:#15803d">● ${cnt('ok')} sudah</div><div style="color:#ea580c">● ${cnt('no') + cnt('lt') + cnt('off')} belum</div><div style="color:#1d4ed8">● ${cnt('in')} baru diisi</div>${(() => { const n = box.querySelectorAll('.mp-drop-w').length; return n ? `<div style="color:#2563eb">🌧 ${n} unit kena hujan</div>` : ''; })()}<div class="ar2">${esc(ar ? ar.nm : 'Site AMM VIB')}</div>`;
+  el.innerHTML = `<div>${vis.length} unit <em>${ar ? 'di area' : 'di layar'}</em></div><div style="color:#15803d">● ${cnt('ok')} sudah</div>${cnt('rm') ? `<div style="color:#0f766e">● ${cnt('rm')} remark</div>` : ''}<div style="color:#ea580c">● ${cnt('no') + cnt('lt') + cnt('off')} belum</div><div style="color:#1d4ed8">● ${cnt('in')} baru diisi</div>${(() => { const n = box.querySelectorAll('.mp-drop-w').length; return n ? `<div style="color:#2563eb">🌧 ${n} unit kena hujan</div>` : ''; })()}<div class="ar2">${esc(ar ? ar.nm : 'Site AMM VIB')}</div>`;
 }
 function mk2Kontrol(map, units, fitAll) {
   const zc = L.control({ position: 'bottomright' });
@@ -4208,7 +4235,7 @@ function fcHitung() {
   const sig = D.fuel.length + '|' + (D.fuel[D.fuel.length - 1] || {}).trx;
   if (FC_CACHE && FC_CACHE.sig === sig) return FC_CACHE;
   const by = new Map();
-  D.fuel.filter(r => r.hm > 0 && r.vol > 0 && !String(r.trx || '').startsWith('WA-')).forEach(r => { const k = normUnit(r.unit); if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
+  D.fuel.filter(r => r.hm > 0 && r.vol > 0 && !/^(WA|KR)-/.test(String(r.trx || ''))).forEach(r => { const k = normUnit(r.unit); if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
   const iv = [];
   by.forEach((a, k) => {
     a.sort((x, y) => fcWaktu(x) - fcWaktu(y) || x.hm - y.hm);
@@ -4304,7 +4331,7 @@ function fcDetail(k) {
 function rekSolar(P) {
   const m = new Map(), add = (r, u, k, v) => { const d = dkey(r.date), id = d + '|' + normUnit(u); if (!m.has(id)) m.set(id, { d, date: r.date, unit: u, s: 0, p: 0 }); m.get(id)[k] += v || 0; };
   const sap = D.sap.filter(r => P.inP(r) && /^(201|202|261|262)$/.test(r.mvt)), posted = new Set(sap.map(r => dkey(r.date)));
-  D.fuel.filter(P.inP).forEach(r => add(r, r.unit, 's', r.vol)); sap.forEach(r => add(r, r.unit, 'p', r.qty));
+  D.fuel.filter(r => P.inP(r) && !(r.kr && !r.vol)).forEach(r => add(r, r.unit, 's', r.vol)); sap.forEach(r => add(r, r.unit, 'p', r.qty));
   const a = [...m.values()]; a.forEach(r => { r.dv = r.s - r.p; r.st = !posted.has(r.d) ? 'tunggu' : !r.p ? 'nosap' : !r.s ? 'noss6' : Math.abs(r.dv) <= 1 ? 'ok' : 'qty'; });
   // salah unit: qty sama persis di hari yang sama, satu hanya di SS6 dan satu hanya di SAP, tanpa kandidat lain
   const g = {}; a.filter(r => r.st === 'nosap' || r.st === 'noss6').forEach(r => { const k = r.d + '|' + Math.round((r.s || r.p) * 10); (g[k] = g[k] || []).push(r); });
@@ -4625,6 +4652,66 @@ init();
     return r0;
   };
 })();
+
+/* ===== Koreksi liter & remark refueling (tabel refuel_koreksi) =====
+   - liter diisi  → total liter unit di tanggal+shift itu dikoreksi menjadi angka tsb (selisih dicatat sebagai baris koreksi)
+   - hanya remark → unit dihitung tercapai di SLA karena alasannya jelas (BD, STB, dll), liter 0 */
+const REF_REMARK = [['Fuel aman', 'Fuel aman'], ['Unit tidak reposisi', 'Unit tidak reposisi'], ['BD', 'BD · breakdown'], ['No akses jalan', 'No akses jalan'], ['STB', 'STB · standby']];
+(function(){
+  const _n = normalize;
+  normalize = function () {
+    const r0 = _n.apply(this, arguments);
+    try {
+      (R.refuel_koreksi || []).forEach(r => {
+        const d = parseD(r.tanggal); if (!d || !r.unit) return;
+        const k = dkey(d), sh = +r.shift, u = normUnit(r.unit);
+        const ada = D.fuel.filter(x => dkey(x.date) === k && +x.shift === sh && normUnit(x.unit) === u && !x.kr), S = sum(ada, x => x.vol);
+        const lt = r.liter === null || r.liter === '' || r.liter === undefined ? null : toNum(r.liter);
+        const jam = r.updated_at ? new Date(r.updated_at).toTimeString().slice(0, 5) : '';
+        const row = { date: d, shift: sh, unit: String(r.unit).toUpperCase(), hm: null, tank: '-', ft: '-', loc: '-', by: r.oleh || 'Koreksi', time: jam, trx: 'KR-' + r.row_id, src: 'KOREKSI', kr: 1, rem: r.remark || '' };
+        if (lt !== null && lt !== S) D.fuel.push(Object.assign({}, row, { vol: lt - S }));
+        else if (lt === null && r.remark && !ada.length) D.fuel.push(Object.assign({}, row, { vol: 0 }));
+        else if (r.remark && ada.length) ada.forEach(x => { x.rem = r.remark; });
+        else if (lt !== null && r.remark) D.fuel.push(Object.assign({}, row, { vol: 0 }));
+      });
+    } catch (e) { console.warn('refuel_koreksi', e); }
+    return r0;
+  };
+})();
+function refVolTxt(t) { if (!t.done) return ''; return t.done.vol > 0 ? fmtN(t.done.vol) + ' L' + (t.done.rem ? ' · ' + t.done.rem : '') : (t.done.rem || '0 L'); }
+function refEdit(key) {
+  const t = (ST.pAll || []).find(x => x.key === key); if (!t) return toast('Unit tidak ditemukan di shift ini', true);
+  const old = (R.refuel_koreksi || []).find(r => dkey(parseD(r.tanggal)) === ST.pDate && +r.shift === ST.pShift && normUnit(r.unit) === key);
+  document.querySelector('.fc-md')?.remove();
+  const md = document.createElement('div'); md.className = 'fc-md';
+  const asli = t.done ? sum(D.fuel.filter(x => dkey(x.date) === ST.pDate && +x.shift === ST.pShift && normUnit(x.unit) === key && !x.kr), x => x.vol) : 0;
+  md.innerHTML = `<div class="fc-mb re-mb"><div class="fc-mh"><div><b>Edit refueling · ${esc(t.unit)}</b><span>${esc(t.type)} · ${fmtD(fromKey(ST.pDate))} · Shift ${ST.pShift}</span></div><button aria-label="Tutup" class="re-x"><i data-lucide="x"></i></button></div>
+    <div class="fc-mc">
+      <div class="re-st ${t.done ? (t.done.vol > 0 ? 'ok' : 'rm') : 'no'}">${t.done ? (t.done.vol > 0 ? `Sudah diisi <b>${fmtN(t.done.vol)} L</b>${asli !== t.done.vol ? ` <small>(data asli ${fmtN(asli)} L)</small>` : ''}` : `Remark: <b>${esc(t.done.rem || '-')}</b>`) : 'Belum diisi'}</div>
+      <label class="re-f"><span>Liter terisi</span><div class="re-in"><input type="number" id="reL" min="0" step="1" inputmode="numeric" placeholder="kosongkan bila tidak diisi" value="${old && old.liter !== null && old.liter !== undefined ? old.liter : t.done && t.done.vol > 0 ? t.done.vol : ''}"><em>L</em></div></label>
+      <div class="re-f"><span>Remark <small>(unit dengan remark dihitung tercapai di SLA)</small></span><div class="re-rm" id="reR">${REF_REMARK.map(x => `<button type="button" data-v="${x[0]}" class="${old && old.remark === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div></div>
+      <label class="re-f"><span>Catatan (opsional)</span><input type="text" id="reC" maxlength="140" placeholder="mis. BD hidrolik, menunggu mekanik" value="${esc(old && old.catatan || '')}"></label>
+      <div class="re-bt">${old ? '<button class="btn btn-g" id="reDel">Hapus koreksi</button>' : ''}<button class="btn btn-g re-x">Batal</button><button class="btn btn-p" id="reS" style="width:auto"><i data-lucide="save"></i>Simpan</button></div>
+    </div></div>`;
+  document.body.appendChild(md); icons();
+  const tutup = () => md.remove(); md.querySelectorAll('.re-x').forEach(b => b.onclick = tutup); md.onclick = e => { if (e.target === md) tutup(); };
+  md.querySelector('#reR').onclick = e => { const b = e.target.closest('button'); if (!b) return; const on = b.classList.contains('on'); md.querySelectorAll('#reR button').forEach(x => x.classList.remove('on')); if (!on) b.classList.add('on'); };
+  const muat = async () => { R.refuel_koreksi = await fetchAll('refuel_koreksi'); normalize(); D._hmIdx = null; FC_CACHE = null; render(); };
+  const del = md.querySelector('#reDel'); if (del) del.onclick = async () => { const q = sb.from('refuel_koreksi'); if (!q.delete) return toast('Fitur hapus belum tersedia', true);
+    const { error } = await q.delete().eq('row_id', old.row_id); if (error) return toast('Gagal menghapus: ' + error.message, true); tutup(); toast('Koreksi dihapus'); muat(); };
+  md.querySelector('#reS').onclick = async () => {
+    const lv = md.querySelector('#reL').value.trim(), rb = md.querySelector('#reR button.on'), rm = rb ? rb.dataset.v : '';
+    if (lv === '' && !rm) return toast('Isi liter atau pilih remark dulu', true);
+    if (lv !== '' && (isNaN(+lv) || +lv < 0 || +lv > 5000)) return toast('Liter tidak wajar (0–5.000 L)', true);
+    const row = { tanggal: ST.pDate, shift: ST.pShift, unit: t.unit, liter: lv === '' ? null : +lv, remark: rm || null, catatan: md.querySelector('#reC').value.trim() || null, oleh: (ST.user && ST.user.email) || '', updated_at: new Date().toISOString() };
+    const b = md.querySelector('#reS'); b.disabled = true;
+    const q = sb.from('refuel_koreksi'); const { error } = await (q.upsert ? q.upsert(row, { onConflict: 'tanggal,shift,unit' }) : q.insert(row));
+    b.disabled = false;
+    if (error) return toast(/relation|does not exist|schema cache/i.test(error.message) ? 'Tabel refuel_koreksi belum ada: jalankan SQL Koreksi Refueling di Supabase' : 'Gagal menyimpan: ' + error.message, true);
+    tutup(); toast(rm && lv === '' ? `Remark "${rm}" tersimpan · ${t.unit} dihitung tercapai` : 'Koreksi liter tersimpan'); muat(); };
+}
+// tombol ✎ di kartu unit & popup peta (tidak ikut memicu klik kartu)
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ed]'); if (!b) return; e.preventDefault(); e.stopPropagation(); refEdit(b.dataset.ed); }, true);
 </script>
 </body>
 </html>

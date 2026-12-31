@@ -1667,7 +1667,7 @@ const SOURCES = [
 ];
 const MENU = [
   { g: 'Dashboard', items: [['harian', 'layout-dashboard', 'Dashboard Harian', 'LIVE'], ['kpi', 'trophy', 'Dashboard KPI', 'KPI']] },
-  { g: 'Monitoring', items: [['terima', 'truck', 'Penerimaan & Transfer'], ['filter', 'filter', 'Cleanliness & Cost Filter'], [null, 'fuel', 'Refueling'], ['trefuel', 'bar-chart-3', 'Grafik & Analisa', '', 1], ['fcons', 'gauge', 'Fuel Consumption', '', 1], ['peta', 'map', 'Maps Refueling', 'SLA', 1], ['ogstok', 'droplet', 'OGDC'], ['spip', 'shield-check', 'SPIP']] },
+  { g: 'Monitoring', items: [['terima', 'truck', 'Penerimaan & Transfer'], ['filter', 'filter', 'Cleanliness & Cost Filter'], [null, 'fuel', 'Refueling'], ['trefuel', 'bar-chart-3', 'Grafik & Analisa', '', 1], ['peta', 'map', 'Maps Refueling', 'SLA', 1], ['ogstok', 'droplet', 'OGDC'], ['spip', 'shield-check', 'SPIP']] },
   { g: 'Analitik', items: [['tren', 'trending-up', 'Tren'], ['sumber', 'database', 'Sumber Data']] },
 ];
 // halaman yang masih terbagi; nanti disatukan seperti Penerimaan & Transfer
@@ -1989,7 +1989,7 @@ function render() {
   const noRange = ['harian', 'sumber', 'peta', 'terima', 'transfer', 'kalib', 'cost', 'trefuel', 'fcons', 'reksolar', 'ogstok', 'rekoli', 'spip'].includes(ST.page);
   $('.range').style.display = noRange ? 'none' : '';
   $('#quick').style.display = noRange ? 'none' : '';
-  try { ({ peta: pPeta, harian: pHarian, kpi: pKpi, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber, cost: pCost, trefuel: pTrefuel, fcons: pFcons, reksolar: pRekSolar, ogstok: pOgStok, rekoli: pRekOli, spip: pSpip })[ST.page](pg); }
+  try { ({ peta: pPeta, harian: pHarian, kpi: pKpi, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber, cost: pCost, trefuel: pTrefuel, fcons: pg => go('peta'), reksolar: pRekSolar, ogstok: pOgStok, rekoli: pRekOli, spip: pSpip })[ST.page](pg); }
   catch (e) { console.error(e); pg.innerHTML = `<div class="card panel"><div class="empty">Terjadi kesalahan saat menampilkan halaman: ${esc(e.message)}</div></div>`; }
   pg.insertAdjacentHTML('beforeend', '<footer>Fuel Management System · SCM FAW AMM VIB · data Supabase (sync Apps Script tiap 10 menit)</footer>');
   const sub = SUB.find(x => x.includes(ST.page));

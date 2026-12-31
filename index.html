@@ -378,6 +378,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .fc-mc{padding:16px 20px;display:grid;gap:14px}
 .fc-mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .fc-mk>div{background:#f8fafc;border:1px solid #e3ebf2;border-radius:12px;padding:10px 12px}.fc-mk span{font-size:11.5px;color:#64748b}.fc-mk b{display:block;font-size:20px;color:#0b2a4a}
+/* ===== PETA LIVE: pilihan tampilan 1–6 di panel filter ===== */
+.m11-pl{flex:none}.m11-pll{font:800 10.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:4px 2px 6px}
+.m11-plg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.m11-plg button{display:flex;align-items:center;gap:6px;border:1px solid #e3ebf2;background:#fff;border-radius:10px;padding:7px 8px;font:700 11.5px/1.1 'Plus Jakarta Sans',sans-serif;color:#0b2a4a;cursor:pointer;text-align:left}
+.m11-plg button em{font-style:normal;flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(14,159,142,.14);color:#0f766e;font-size:10.5px;font-weight:800}
+.m11-plg button:hover{border-color:#0e9f8e}.m11-plg button.on{background:#0e9f8e;border-color:#0e9f8e;color:#fff}.m11-plg button.on em{background:rgba(255,255,255,.25);color:#fff}
+.m11-side.fold .m11-pl{display:none}
 /* ===== EDIT LITER / REMARK ===== */
 .mk2.k-rm .pn{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
 .pp-ed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px solid #0e9f8e;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:7px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
@@ -2135,7 +2142,7 @@ function pPeta(pg) {
         body: `<div class="search" style="margin-bottom:10px"><i data-lucide="search"></i><input id="pq" placeholder="Cari unit"></div><div class="ulist" id="ulist"></div>` });
   const OLD = [['2', 'Papan Unit'], ['3', 'Pace Shift'], ['4', 'Rute Fuelman'], ['5', 'Zona Pit'], ['7', 'Kalender SLA']];
   const PL_GRP = [['11', 'Peta Live'], ['2', 'Papan Unit'], ['3', 'Pace Shift'], ['4', 'Rute Fuelman'], ['5', 'Zona Pit'], ['7', 'Kalender SLA']], inPL = PL_GRP.some(x => x[0] === LAY);
-  const layH = `<div class="tabs play" id="pLay" title="Pilih tampilan">${[['11', 'map', 'Peta Live'], ['8', 'kanban-square', 'Kanban Ops'], ['9', 'layout-grid', 'Kartu Armada']].map(x => `<button data-v="${x[0]}" class="${(x[0] === '11' ? inPL : LAY === x[0]) ? 'on' : ''}"><i data-lucide="${x[1]}"></i>${x[2]}</button>`).join('')}</div>${inPL ? `<div class="tabs pl-sub" id="pLaySub">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div>` : ''}`;
+  const layH = `<div class="tabs play" id="pLay" title="Pilih tampilan">${[['11', 'map', 'Peta Live'], ['8', 'kanban-square', 'Kanban Ops'], ['9', 'layout-grid', 'Kartu Armada']].map(x => `<button data-v="${x[0]}" class="${(x[0] === '11' ? inPL : LAY === x[0]) ? 'on' : ''}"><i data-lucide="${x[1]}"></i>${x[2]}</button>`).join('')}</div>${inPL && LAY !== '11' ? `<div class="tabs pl-sub" id="pLaySub">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div>` : ''}`;
   const barH = `<div class="pt-bars tabs" id="pType"><button data-v="ALL" class="ptb ${ST.pType === 'ALL' ? 'on' : ''}"><span class="n">Semua jenis</span><span class="v">${ok.length}/${list.length}</span><i style="--w:${pct}%;--c:${colP(pct)}"></i></button>${tStat.map(x => `<button data-v="${esc(x[0])}" class="ptb ${ST.pType === x[0] ? 'on' : ''}"><span class="n">${esc(x[0])}</span><span class="v">${x[2]}/${x[1]} · <b style="color:${colP(x[3])}">${fmtN(x[3], 0)}%</b></span><i style="--w:${x[3]}%;--c:${colP(x[3])}"></i></button>`).join('')}</div>`;
   const barTop = `<div class="mr-bar"><span><i data-lucide="layout-template"></i>Tampilan</span>${layH}</div>`;
   const tglH = new Date(ST.pDate + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -2208,8 +2215,9 @@ function pPeta(pg) {
         if (ST.m11Area === '*') ST.m11Area = a[0] || null; if (ST.m11Area && !g[ST.m11Area]) ST.m11Area = null;
         return `<button data-a="" class="${!ST.m11Area ? 'on' : ''}"><i data-lucide="globe-2"></i>Semua area<em>${withPos.length}</em></button>` + a.map(n => `<button data-a="${esc(n)}" class="${ST.m11Area === n ? 'on' : ''}">${esc(n.replace(/_/g, ' '))}<em>${g[n][0]}</em>${!g[n][0] ? '<b class="ft">📷</b>' : g[n][1] ? `<b>${g[n][1]} belum</b>` : '<b class="ok">✓</b>'}</button>`).join(''); })()}</div>
       <div class="m11-map"><div id="map"></div>${withPos.length ? '' : '<div class="map-empty"><div><h3 style="margin:6px 0">Posisi GPS belum tersedia</h3></div></div>'}
-        <div class="m11-side${(ST.m11Fold ?? innerWidth < 640) ? ' fold' : ''}"><button class="m11-sh" id="m11Fold"><i data-lucide="layers"></i>Filter jenis unit<span>${ST.pType === 'ALL' ? `${ok.length}/${list.length}` : esc(ST.pType)}</span><i data-lucide="chevron-down" class="cv"></i></button>${barH}</div></div>
+        <div class="m11-side${(ST.m11Fold ?? innerWidth < 640) ? ' fold' : ''}"><button class="m11-sh" id="m11Fold"><i data-lucide="sliders-horizontal"></i>Filter<span>${ST.pType === 'ALL' ? `${ok.length}/${list.length}` : esc(ST.pType)}</span><i data-lucide="chevron-down" class="cv"></i></button><div class="m11-pl"><div class="m11-pll">Tampilan</div><div class="m11-plg" id="m11Pl">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div><div class="m11-pll">Jenis unit</div></div>${barH}</div></div>
       ${hidList}</div>`;
+    { const pv = pg.querySelector('#m11Pl'); if (pv) pv.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.pLay = b.dataset.v; try { localStorage.setItem('pLay4', ST.pLay); } catch (x) {} render(); }; }
     { const fb = pg.querySelector('#m11Fold'); if (fb) fb.onclick = () => { ST.m11Fold = !(ST.m11Fold ?? innerWidth < 640); fb.parentElement.classList.toggle('fold', ST.m11Fold); }; }
     { const tb = pg.querySelector('#m11Tab'); if (tb) tb.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.m11Area = b.dataset.a || null; try { localStorage.setItem('fog_m11_area', ST.m11Area || ''); } catch (x) {} render(); }; }
   } else if (LAY === '10') {

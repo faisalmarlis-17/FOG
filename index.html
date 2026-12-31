@@ -1118,6 +1118,18 @@ body.cc-on #page>.ew{display:none}
 .cc-live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:ccPulse 1.8s infinite}
 .cc-live b{color:#0b2a4a}.cc-live small{color:#64748b}
 @keyframes ccPulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.cc-modal{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;animation:ccFade .2s ease-out}
+@keyframes ccFade{from{opacity:0}}
+body.cc-modal-on{overflow:hidden}
+.cc-mbox{width:min(1180px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#f3f7fa;border-radius:22px;box-shadow:0 30px 70px -20px rgba(15,23,42,.55);animation:ccPopIn .28s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes ccPopIn{from{transform:translateY(16px) scale(.97);opacity:0}}
+.cc-mh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:#fff;border-bottom:1px solid #e2e8f0}
+.cc-mh b{display:block;font-size:17px;color:#0b2a4a}.cc-mh span{font-size:12.5px;color:#64748b}
+.cc-mx{width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;display:grid;place-items:center;cursor:pointer;color:#0b3b5c;flex:none}
+.cc-mx:hover{background:#fee2e2;color:#b91c1c}.cc-mx svg{width:20px;height:20px}
+.cc-mb{padding:16px}.cc-mb .cb{height:380px}
+@media (max-width:620px){.cc-modal{padding:8px}.cc-mb{padding:8px}.cc-mb .cb{height:300px}}
+@media (prefers-reduced-motion:reduce){.cc-modal,.cc-mbox{animation:none}}
 .cc-seg{margin-left:auto;display:flex;background:#eef3f7;border-radius:13px;padding:4px;gap:4px}
 .cc-seg button{border:0;background:none;border-radius:10px;padding:7px 12px;font:600 12.5px inherit;font-family:inherit;color:#475569;cursor:pointer;display:flex;align-items:center;gap:6px}
 .cc-seg button svg{width:15px;height:15px}.cc-seg button.on{background:#fff;color:#0f766e;box-shadow:0 2px 8px rgba(15,42,74,.12)}
@@ -3147,14 +3159,28 @@ function pHarianKlasik(pg) {
 if (ST.hLay === undefined) { let v = null; try { v = localStorage.getItem('fog_hlay'); } catch (e) {} ST.hLay = v === 'klasik' ? 'klasik' : 'cc'; }
 function hLaySet(v, scrollTo) { ST.hLay = v; try { localStorage.setItem('fog_hlay', v); } catch (e) {} render(); if (scrollTo) setTimeout(() => document.getElementById(scrollTo)?.closest('.panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350); }
 const ccSeg = () => `<div class="cc-seg"><button data-hl="cc" class="${ST.hLay === 'cc' ? 'on' : ''}"><i data-lucide="gauge"></i>Dashboard Harian</button><button data-hl="klasik" class="${ST.hLay === 'klasik' ? 'on' : ''}"><i data-lucide="calendar-days"></i>Detail Bulanan</button></div>`;
-function pHarian(pg) {
-  if (ST.hLay === 'klasik') {
-    pHarianKlasik(pg);
-    const bar = pg.querySelector('.card.panel'); if (bar) { bar.insertAdjacentHTML('beforeend', ccSeg()); bar.querySelector('.cc-seg').style.marginLeft = '0'; }
-    pg.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => hLaySet(b.dataset.hl));
-    return;
-  }
-  pHarianCC(pg);
+function pHarian(pg) { pHarianCC(pg); }
+// popup detail 1 bulan (bulan dari tanggal yang dipilih) di atas dashboard; tutup → kembali ke dashboard
+function ccDetail(id, title) {
+  ccDetailClose();
+  const day = ST.day || dkey(new Date()), bulan = fromKey(day).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+  const m = document.createElement('div'); m.className = 'cc-modal';
+  m.innerHTML = `<div class="cc-mbox" role="dialog" aria-modal="true" aria-label="${esc(title)} ${esc(bulan)}">
+    <div class="cc-mh"><div><b>${esc(title)}</b><span>Detail harian · ${esc(bulan)}</span></div><button class="cc-mx" type="button" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+    <div class="cc-mb"></div></div>`;
+  document.body.appendChild(m); document.body.classList.add('cc-modal-on');
+  const box = m.querySelector('.cc-mb');
+  try { pHarianKlasik(box); } catch (e) { box.innerHTML = `<div class="empty">Gagal membuka detail: ${esc(e.message)}</div>`; }
+  const el = document.getElementById(id), pn = el && el.closest('.panel');
+  if (pn) { pn.classList.remove('rv'); pn.style.animation = 'none'; pn.style.opacity = '1'; pn.style.transform = 'none'; pn.style.margin = '0'; box.replaceChildren(pn); }
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.cc-mx')) ccDetailClose(); });
+  ST.ccEsc = e => { if (e.key === 'Escape') ccDetailClose(); }; document.addEventListener('keydown', ST.ccEsc);
+  icons(); setTimeout(() => m.querySelector('.cc-mx')?.focus(), 50);
+}
+function ccDetailClose() {
+  const m = document.querySelector('.cc-modal'); if (!m) return;
+  ['hDisc', 'hCost', 'hSla'].forEach(k => { if (ST.charts[k]) { ST.charts[k].destroy(); delete ST.charts[k]; } });
+  m.remove(); document.body.classList.remove('cc-modal-on'); if (ST.ccEsc) document.removeEventListener('keydown', ST.ccEsc);
 }
 // sparkline kecil di kartu KPI
 function ccSpark(vals, color, id) {
@@ -3333,7 +3359,7 @@ function ccInsights(day, ctx) {
   return { I, A: uniq(A) };
 }
 function pHarianCC(pg) {
-  document.body.classList.add('cc-on');
+  ccDetailClose(); document.body.classList.add('cc-on');
   const days = uniq(D.fuel.map(r => dkey(r.date))).sort();
   if (!ST.day) ST.day = days[days.length - 1] || dkey(new Date());
   const day = ST.day, H = hmDay(day);
@@ -3396,7 +3422,6 @@ function pHarianCC(pg) {
       <div class="cc-date"><button id="dPrev" title="Hari sebelumnya"><i data-lucide="chevron-left"></i></button><b>${fromKey(day).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b>
         <button id="dNext" title="Hari berikutnya"><i data-lucide="chevron-right"></i></button><input type="date" id="dPick" value="${day}" aria-label="Pilih tanggal"></div>
       <div class="cc-live"><i></i><div><b>Live Data</b><br><small>${lastSync === null ? 'menunggu sinkron' : lastSync < 1 ? 'update barusan' : `update ${lastSync} menit lalu`} · SS6 s/d ${fmtDs(fromKey(days[days.length - 1] || day))}</small></div></div>
-      ${ccSeg()}
     </div>
     <div class="cc-kpis">${kpi.map((k, i) => `<div class="cc-card cc-k cc-in" style="animation-delay:${.05 + i * .07}s">
       <div class="cc-k-h"><div class="cc-ic" style="background:${k.bg};color:${k.c}"><i data-lucide="${k.ic}"></i></div>
@@ -3426,8 +3451,7 @@ function pHarianCC(pg) {
   const shiftDay = n => { const d = fromKey(day); d.setDate(d.getDate() + n); ST.day = dkey(d); render(); };
   $('#dPrev').onclick = () => shiftDay(-1); $('#dNext').onclick = () => shiftDay(1);
   $('#dPick').onchange = e => { if (e.target.value) { ST.day = e.target.value; render(); } };
-  pg.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => hLaySet(b.dataset.hl));
-  pg.querySelectorAll('[data-det]').forEach(a => a.onclick = () => hLaySet('klasik', a.dataset.det));
+  pg.querySelectorAll('[data-det]').forEach(a => a.onclick = () => ccDetail(a.dataset.det, a.closest('.cc-c-h').querySelector('b').textContent));
   pg.querySelectorAll('.cc [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   setTimeout(() => pg.querySelectorAll('.cc-arc').forEach(a => a.style.strokeDashoffset = a.dataset.off), 120);
   // ---- grafik 7 hari

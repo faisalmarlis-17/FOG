@@ -387,6 +387,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .m11-side.fold .m11-pl{display:none}
 .sla-lb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:5px 10px;width:fit-content}
 .sla-lb svg{width:14px;height:14px;flex:none}
+/* ===== FC per pengisian ===== */
+.k8-c{flex-wrap:wrap}.k8-c .fq{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 0}
+.fq span{display:flex;flex-direction:column;align-items:center;font-size:11.5px;font-weight:800;padding:4px 2px;border-radius:8px;background:#f1f5f9;color:#0b2a4a;white-space:nowrap;line-height:1.15}
+.fq span i{font-style:normal;font-size:8.5px;white-space:nowrap;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px}
+.fq span.n i,.fq span.w i,.fq span.b i,.fq span.l i{color:inherit;opacity:.75}
+.f9-c .fq{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.fq span.n{background:#ecfdf5;color:#15803d}.fq span.w{background:#fffbeb;color:#b45309}.fq span.b{background:#fef2f2;color:#dc2626}.fq span.l{background:#eff6ff;color:#1d4ed8}.fq span.x{background:#f1f5f9;color:#64748b}
+.fr-n{color:#15803d}.fr-w{color:#b45309}.fr-b{color:#dc2626}.fr-l{color:#1d4ed8}
+.k8-c small em.ngps{font-style:normal;color:#64748b;background:#f1f5f9;border-radius:6px;padding:0 5px;font-weight:700}
 /* ===== EDIT LITER / REMARK ===== */
 .mk2.k-rm .pn{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
 .pp-ed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;border:1px solid #0e9f8e;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:7px;font:700 12px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
@@ -898,7 +907,7 @@ img,svg,canvas{max-width:100%}
 .m8-mid{flex:1;min-width:280px;display:flex;flex-direction:column;gap:8px}
 .m8-num{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m8-num .stat{min-width:110px}
 .m8-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
-.m8-kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.m8-kb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .k8-col{background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;max-height:calc(100vh - 150px);min-height:420px}
 .k8-col.a{border-top:4px solid #e5484d}.k8-col.b{border-top:4px solid #94a3b8}.k8-col.c{border-top:4px solid #16a34a}
 .k8-h{display:flex;align-items:center;gap:7px;font-size:14px}.k8-h svg{width:17px;height:17px}.k8-col.a .k8-h svg{color:#e5484d}.k8-col.b .k8-h svg{color:#64748b}.k8-col.c .k8-h svg{color:#16a34a}
@@ -2197,17 +2206,17 @@ function pPeta(pg) {
       <div class="gv" style="color:${col}">${fmtN(v, 1)}<small>%</small></div><div class="gl">SLA shift · target ${TARGET.sla}%</div></div>`; };
   const feed = D.fuel.filter(r => dkey(r.date) === ST.pDate && +r.shift === ST.pShift && (ST.pType === 'ALL' || typeOf(r.unit, null)[0] === ST.pType)).sort((a, b) => tkey(b.time) > tkey(a.time) ? 1 : -1);
   if (LAY === '8') {
-    const colA = no.filter(t => t.lat !== null), colB = no.filter(t => t.lat === null);
-    const kc = t => `<div class="k8-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="tx"><b>${esc(t.unit)}</b><small>${esc(t.type)}</small></span>${t.done ? `<span class="rt"><b${t.done.vol > 0 ? '' : ' class="rm"'}>${esc(refVolTxt(t))}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}</small></span>` : `<span class="rt"><em>Belum</em></span>`}<button class="k8-ed" data-ed="${t.key}" title="Edit liter / remark"><i data-lucide="pencil"></i></button></div>`;
+    const colA = no.filter(t => t.lat !== null).concat(no.filter(t => t.lat === null)), nGps = no.filter(t => t.lat === null).length;
+    const kc = t => `<div class="k8-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="tx"><b>${esc(t.unit)}</b><small>${esc(t.type)}${t.lat === null ? ' · <em class="ngps">tanpa GPS</em>' : t.ar ? ' · ' + esc(t.ar.nm.replace(/_/g, ' ')) : ''}</small></span>${t.done ? `<span class="rt"><b${t.done.vol > 0 ? '' : ' class="rm"'}>${esc(refVolTxt(t))}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}</small></span>` : `<span class="rt"><em>Belum</em></span>`}${t.done ? refFcHtml(t) : ''}<button class="k8-ed" data-ed="${t.key}" title="Edit liter / remark"><i data-lucide="pencil"></i></button></div>`;
     const col = (ttl, ic, cls, arr, sub) => `<div class="k8-col ${cls}"><div class="k8-h"><i data-lucide="${ic}"></i><b>${ttl}</b><span>${arr.length}</span></div><div class="k8-sub">${sub}</div><div class="k8-list">${arr.map(kc).join('') || '<div class="k8-e">Kosong 🎉</div>'}</div></div>`;
     pg.innerHTML = barTop + `<div class="m8">
       <div class="card m8-top rv">${gauge(pct, 240)}${cdH}<div class="m8-mid"><div class="m2-k">Kanban refueling · ${esc(tglH)}</div>${ctrlH}${typeH}</div><div class="m8-num">${statH}</div></div>
-      <div class="m8-body"><div class="m8-kb">${col('Belum diisi', 'circle-alert', 'a', colA, 'Ada posisi GPS · klik untuk lihat di peta')}${col('Belum · tanpa GPS', 'satellite', 'b', colB, 'Cari manual di lapangan')}${col('Sudah diisi', 'circle-check', 'c', ok.slice().sort((x, y) => tkey(y.done.last) > tkey(x.done.last) ? 1 : -1), 'Terbaru di atas')}</div><div class="m8-map">${mapH}</div></div>${hidList}</div>`;
+      <div class="m8-body"><div class="m8-kb">${col('Belum diisi', 'circle-alert', 'a', colA, `Klik unit untuk lihat di peta${nGps ? ` · ${nGps} unit tanpa GPS di bawah (cari manual)` : ''}`)}${col('Sudah diisi', 'circle-check', 'c', ok.slice().sort((x, y) => tkey(y.done.last) > tkey(x.done.last) ? 1 : -1), 'Terbaru di atas')}</div><div class="m8-map">${mapH}</div></div>${hidList}</div>`;
   } else if (LAY === '9') {
     const all = list.slice().sort((a, b) => (!!a.done - !!b.done) || a.type.localeCompare(b.type) || a.unit.localeCompare(b.unit));
     const card = t => `<div class="f9-c ${t.done ? 'ok' : 'no'}" data-uk="${t.key}" data-q="${esc(t.unit.toUpperCase())}" data-ak="${t.ar ? t.ar.k : (t.lat === null ? 'NOGPS' : 'OUT')}"><div class="f9-t"><span class="ic" style="--c:${t.col || 'var(--teal)'}"><i data-lucide="${icoOf(t)}"></i></span><span class="st">${t.done ? '<i data-lucide="check"></i>Sudah' : '<i data-lucide="clock-3"></i>Belum'}</span></div>
       <button class="k8-ed f9-ed" data-ed="${t.key}" title="Edit liter / remark"><i data-lucide="pencil"></i></button><b class="nm">${esc(t.unit)}</b><small class="ty">${esc(t.type)}${t.lat === null ? ' · tanpa GPS' : ''}</small>${t.ar ? `<span class="f9-ar" style="--ac:${AREA_KAT[t.ar.k][1]}"><i data-lucide="${AREA_KAT[t.ar.k][2]}"></i>${esc(t.ar.nm)}</span>` : (t.lat !== null && AR.length ? '<span class="f9-ar out"><i data-lucide="map-pin-off"></i>Di luar area</span>' : '')}
-      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${esc(refVolTxt(t))}${t.done.wa ? ' <em class="wa-b">WA</em>' : ''}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div></div>`;
+      <div class="f9-f"><span class="drop"><i style="height:${t.done ? Math.min(100, 30 + t.done.vol / 6) : 6}%"></i></span>${t.done ? `<span><b>${esc(refVolTxt(t))}${t.done.wa ? ' <em class="wa-b">WA</em>' : ''}</b><small>${hhmm(t.done.last)} · ${esc(t.done.tank)}${t.done.by ? ' · ' + esc(t.done.by) : ''}</small></span>` : '<span><b class="r">Menunggu</b><small>belum ada transaksi SS6</small></span>'}</div>${t.done ? refFcHtml(t) : ''}</div>`;
     pg.innerHTML = barTop + `<div class="m9">
       <div class="m9-hero rv"><div class="m9-big"><div class="m2-k">Armada · ${esc(tglH)}</div><div class="n">${ok.length}<small>/${list.length}</small></div><div class="s">unit sudah diisi · <b style="color:${colP(pct)}">${fmtN(pct, 1)}%</b></div><div class="m9-bar"><i style="width:${pct}%"></i><em style="left:${TARGET.sla}%"></em></div></div>
         ${cdH}<div class="m9-ctl">${ctrlH}${typeH}</div></div>
@@ -2416,6 +2425,7 @@ function pPeta(pg) {
       .bindPopup(`<div class="pp"><h4>${esc(t.unit)}</h4><div class="r"><span>Jenis</span><b>${esc(t.type)}</b></div>${t.status ? `<div class="r"><span>Status FMS</span><b>${esc(t.status)}</b></div>` : ''}
         <div class="r"><span>Refueling</span><b style="color:${t.done ? (t.done.vol > 0 ? 'var(--green)' : '#0f766e') : 'var(--red)'}">${t.done ? (t.done.vol > 0 ? 'Sudah diisi' : 'Tercapai (remark)') : 'Belum diisi'}</b></div>
         ${t.done ? `<div class="r"><span>Volume</span><b>${fmtN(t.done.vol)} L (${t.done.n}x)</b></div><div class="r"><span>Jam / tangki</span><b>${hhmm(t.done.last)} · ${esc(t.done.tank)}</b></div><div class="r"><span>Fuelman</span><b>${esc(t.done.by)}</b></div>` : ''}
+        ${(() => { const f = refMtd(t); if (!f || f.none) return ''; if (f.awal) return `<div class="r"><span>HM bulan ini</span><b>baru 1 pembacaan (${fmtN(f.hm0, 1)})</b></div>`; return `<div class="r"><span>HM bulan ini</span><b>${fmtN(f.dh, 1)} ${f.km ? 'km' : 'jam'} <small style="color:#64748b">(${fmtN(f.hm0, 1)} → ${fmtN(f.hm1, 1)})</small></b></div><div class="r"><span>Solar bulan ini</span><b>${fmtN(f.lt)} L</b></div><div class="r"><span>Fuel consumption</span><b style="color:${f.cek ? '#b45309' : '#15803d'}">${f.km ? fmtN(1 / f.fc, 1) + ' km/L' : fmtN(f.fc, 1) + ' L/jam'}${f.cek ? ' · cek HM' : ''}</b></div><div class="r"><span>Fuel ratio</span><b style="color:#64748b">menunggu data BCM</b></div>`; })()}
         ${t.done && t.done.rem ? `<div class="r"><span>Remark</span><b style="color:#0f766e">${esc(t.done.rem)}</b></div>` : ''}
         ${t.upd ? `<div class="r"><span>Update GPS</span><b>${esc(t.upd)}</b></div>` : ''}<button class="pp-ed" data-ed="${t.key}">✎ Edit liter / remark</button></div>`).addTo(map);
     m.on('click', e => { if (ST.draw && ST.draw.on) { m.closePopup(); ST.draw.add(m.getLatLng()); return; } if (ST.rul && ST.rul.on) { m.closePopup(); ST.rul.add(m.getLatLng(), t.unit); } });
@@ -4324,6 +4334,39 @@ function pFcons(pg) {
   const tyAll = types.filter(t => !FC_KM(t)), tyV = tyAll.map(t => fcAgg(inP.filter(r => r.ty === t)).fc);
   chart('cFcT', { type: 'bar', data: { labels: tyAll, datasets: [{ data: tyV, backgroundColor: tyAll.map((t, i) => pal[i % 5]), borderRadius: 6, maxBarThickness: 34 }] },
     options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: it => fmtN(it.raw, 1) + ' L/jam' } } }, scales: { x: { grid: GRID, border: { display: false } }, y: { grid: { display: false } } } } });
+}
+// ---- info FC per pengisian (dipakai kartu unit & popup)
+let FC_MED = null;
+function fcMedian30() {
+  const { iv } = fcHitung(); const sig = iv.length + '|' + ST.pDate;
+  if (FC_MED && FC_MED.sig === sig) return FC_MED.m;
+  const end = ST.pDate, start = dkey(new Date(fromKey(end).getTime() - 30 * 864e5)), by = {};
+  iv.filter(r => r.ok && dkey(r.date) >= start && dkey(r.date) <= end).forEach(r => { (by[r.ty] = by[r.ty] || {})[r.k] = (by[r.ty][r.k] || [0, 0]); by[r.ty][r.k][0] += r.lt; by[r.ty][r.k][1] += r.dh; });
+  const m = {}; Object.keys(by).forEach(t => { m[t] = fcMed(Object.values(by[t]).filter(x => x[1] >= 10).map(x => x[0] / x[1])); });
+  FC_MED = { sig, m }; return m;
+}
+// HM & FC bulan berjalan per unit (tanggal 1 s/d tanggal terpilih)
+//   HM  = HM terakhir − HM pertama di bulan itu
+//   FC  = liter yang diisi setelah pembacaan HM pertama ÷ HM  (L/jam; LV/bus: km/L)
+//   FR  = liter ÷ BCM → menunggu data produksi
+function refMtd(t) {
+  if (!t) return null;
+  const bln = ST.pDate.slice(0, 7), km = FC_KM(t.type);
+  const a = D.fuel.filter(r => normUnit(r.unit) === t.key && r.hm > 0 && !/^(WA|KR)-/.test(String(r.trx || '')) && dkey(r.date).slice(0, 7) === bln && dkey(r.date) <= ST.pDate)
+    .sort((x, y) => fcWaktu(x) - fcWaktu(y) || x.hm - y.hm);
+  if (!a.length) return { none: 1 };
+  const hm0 = a[0].hm, hm1 = Math.max(...a.map(r => r.hm)), dh = hm1 - hm0, lt = sum(a.slice(1), r => r.vol);
+  if (a.length < 2 || dh <= 0) return { awal: 1, hm0 };
+  const fc = lt / dh, bt = FC_BATAS[t.type] || FC_BATAS._, cek = km ? (fc > 1 || fc < .03) : (fc < bt[0] || fc > bt[1]);
+  return { dh, lt, fc, km, cek, hm0, hm1, n: a.length };
+}
+function refFc(t) { return refMtd(t); }
+function refFcHtml(t) {
+  const f = refMtd(t); if (!f) return '';
+  const fr = '<span class="x" title="Fuel ratio = liter ÷ BCM · menunggu data produksi BCM"><i>Fuel ratio</i>– L/BCM</span>';
+  if (f.none) return `<div class="fq"><span class="x"><i>HM bulan ini</i>belum ada</span><span class="x"><i>FC</i>–</span>${fr}</div>`;
+  if (f.awal) return `<div class="fq"><span class="x" title="Baru 1 pembacaan HM di bulan ini"><i>HM bulan ini</i>${fmtN(f.hm0, 1)} awal</span><span class="x"><i>FC</i>–</span>${fr}</div>`;
+  return `<div class="fq"><span title="HM ${fmtN(f.hm0, 1)} → ${fmtN(f.hm1, 1)} (${f.n} pengisian bulan ini)"><i>HM bulan ini</i>${fmtN(f.dh, 1)}${f.km ? ' km' : ' j'}</span><span class="${f.cek ? 'w' : 'n'}" title="${fmtN(f.lt)} L ÷ ${fmtN(f.dh, 1)} ${f.km ? 'km' : 'jam'}${f.cek ? ' · nilai tidak wajar, cek HM' : ''}"><i>FC bulan ini</i>${f.km ? fmtN(1 / f.fc, 1) + ' km/L' : fmtN(f.fc, 1) + ' L/j'}</span>${fr}</div>`;
 }
 function fcDetail(k) {
   const P = per(), { iv } = fcHitung(), all = iv.filter(r => r.k === k); if (!all.length) return;

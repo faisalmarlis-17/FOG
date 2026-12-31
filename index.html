@@ -362,6 +362,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .pin.flash{animation:pop .9s cubic-bezier(.2,.8,.2,1) 2}
 @keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @keyframes pop{50%{transform:scale(1.5);box-shadow:0 0 0 10px rgba(22,163,74,.25)}}
+/* ===== MAPS REFUELING: marker hidup ===== */
+#map .leaflet-tile-pane,#map2 .leaflet-tile-pane,#map .leaflet-overlay-pane img,#map2 .leaflet-overlay-pane img{filter:saturate(1.3) contrast(1.08) brightness(1.04)}
+#map::after,#map2::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;background:linear-gradient(160deg,rgba(255,236,179,.16),transparent 42%),radial-gradient(ellipse at center,transparent 58%,rgba(15,23,42,.30))}
+.mk2{position:absolute;left:-20px;bottom:0;display:flex;align-items:flex-end;gap:6px;filter:drop-shadow(0 6px 9px rgba(15,23,42,.4));cursor:pointer;transition:transform .2s;transform-origin:20px 100%}
+.mk2:hover{transform:scale(1.1)}
+.mk2 .pn{position:relative;flex:none;width:38px;height:38px;margin-bottom:9px;border-radius:12px;border:2.5px solid #fff;display:grid;place-items:center;color:var(--c)}
+.mk2 .pn::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.mk2 .pn svg{width:21px;height:21px}
+.mk2.pu .pn::before{content:"";position:absolute;inset:-4px;border-radius:15px;border:3px solid currentColor;animation:mk2p 1.8s ease-out infinite}
+@keyframes mk2p{0%{inset:-4px;opacity:.75}100%{inset:-18px;opacity:0}}
+.mk2 .cd{background:rgba(255,255,255,.96);border-radius:10px;padding:5px 9px;margin-bottom:19px;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif}
+.mk2 .cd b{display:block;font-size:12.5px;font-weight:800;color:#0b1f33;line-height:1.15}
+.mk2 .cd span{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;margin-top:2px;color:var(--c)}
+.mk2 .bt{width:26px;height:8px;border-radius:3px;border:1.5px solid currentColor;position:relative;padding:1px}.mk2 .bt i{display:block;height:100%;border-radius:1px;background:currentColor}
+.mk2 .bt::after{content:"";position:absolute;right:-4px;top:1.5px;width:2px;height:3px;background:currentColor}
+.mk2 .ar{position:absolute;left:19px;top:19px;width:0;height:0;transform:rotate(var(--a));z-index:-1}
+.mk2 .ar::before{content:'';position:absolute;left:-6px;top:-33px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid #fff}
+.mk2.k-ok .pn{background:linear-gradient(135deg,#22c55e,#15803d)}.mk2.k-no .pn{background:linear-gradient(135deg,#fb923c,#ea580c)}
+.mk2.k-in .pn{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}.mk2.k-lt .pn{background:linear-gradient(135deg,#f87171,#dc2626)}
+.mk2.k-off .pn{background:linear-gradient(135deg,#94a3b8,#64748b)}.mk2.k-ft .pn{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+.mk2.flash .pn{animation:pop2 .9s cubic-bezier(.2,.8,.2,1) 2}
+.lbl-off .mk2 .cd,.mk2.nc .cd{display:none}
+.mk2.fl{flex-direction:row-reverse;left:auto;right:-20px;transform-origin:calc(100% - 20px) 100%}
+.mk2.fl .ar{left:auto;right:19px}
+.m-sm .mlegend.ml2{display:none}
+.mlegend.ml2{display:flex;flex-wrap:wrap;gap:6px 12px;max-width:520px;background:rgba(255,255,255,.95);border-radius:13px;padding:8px 12px;font:600 11.5px/1.2 'Plus Jakarta Sans',sans-serif;color:#0b2a4a;box-shadow:0 8px 20px -10px rgba(15,23,42,.5)}
+.mlegend.ml2 span{display:flex;align-items:center;gap:5px}.mlegend.ml2 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media(max-width:640px){.mk2 .cd{padding:4px 7px}.mk2 .cd b{font-size:11.5px}.mk2 .cd span{font-size:10px}.mlegend.ml2{max-width:240px}}
 /* ikon alat berat di peta */
 .eq{background:none!important;border:0!important;outline:0;position:relative;width:64px;height:54px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));transition:transform .25s;cursor:pointer}
 .eq:hover{transform:scale(1.2)}
@@ -2023,7 +2051,7 @@ function pPeta(pg) {
   const tglH = new Date(ST.pDate + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
   const sh0 = SHIFT_START[ST.pShift];
   const offOf = t => { const m = String(hhmm(t.done && t.done.last)).match(/(\d{1,2}):(\d{2})/); return m ? ((+m[1] - sh0 + 24) % 24) + (+m[2]) / 60 : null; };
-  const nowOff = live ? Math.min(12, ((new Date().getHours() - sh0 + 24) % 24) + new Date().getMinutes() / 60) : 12;
+  ST.pLive = live; const nowOff = ST.pNowOff = live ? Math.min(12, ((new Date().getHours() - sh0 + 24) % 24) + new Date().getMinutes() / 60) : 12;
   const ideal = Math.round(list.length * nowOff / 12), gap = ok.length - ideal;
   const paceTxt = live ? (gap >= 0 ? `<b class="g">Di depan target</b> · ${ok.length} terisi, idealnya ${ideal} unit pada jam ini` : `<b class="r">Tertinggal ${-gap} unit</b> · idealnya ${ideal} unit sudah terisi pada jam ini`) : `Shift selesai · ${ok.length} dari ${list.length} unit terisi`;
   const hidList = `<div hidden>${listH}</div>`;
@@ -2270,11 +2298,13 @@ function pPeta(pg) {
     mk[t.key] = m;
   });
   ST.prevDone = nowDone;
+  try { mk2FuelTrucks(map); } catch (e) { console.warn('mk2FT', e); }
+  ST.mk2Go = mk2Pasang(map); if (ST.map2) mk2Pasang(ST.map2);
   ST.live = { map, mk, t: Object.fromEntries(withPos.map(t => [t.key, t])) }; ST.fmsLast = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, '');
   { const lv = L.control({ position: 'bottomleft' }); lv.onAdd = () => { const d = L.DomUtil.create('div', 'mp-live'); d.innerHTML = `<i></i><span>LIVE · posisi ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>`; return d; }; lv.addTo(map); }
   // legenda + sembunyikan label nomor lambung saat peta di-zoom jauh (biar tidak menumpuk)
   const lg = L.control({ position: 'bottomleft' });
-  lg.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend'); d.innerHTML = '<span><i style="background:#e5484d"></i>Belum diisi</span><span><i style="background:#16a34a"></i>Sudah diisi</span>'; return d; };
+  lg.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend ml2'); d.innerHTML = '<span><i style="background:#3b82f6"></i>Baru diisi</span><span><i style="background:#22c55e"></i>Sudah diisi</span><span><i style="background:#f97316"></i>Belum diisi</span><span><i style="background:#ef4444"></i>Sisa shift &lt; 3 jam</span><span><i style="background:#94a3b8"></i>GPS mati</span><span><i style="background:#0369a1"></i>Fuel truck</span>'; return d; };
   lg.addTo(map);
   const lblToggle = () => document.getElementById('map').classList.toggle('lbl-off', map.getZoom() < 13);
   map.on('zoomend', lblToggle);
@@ -2363,7 +2393,7 @@ function pPeta(pg) {
   if (LAY === '6' && SH2 && document.getElementById('map2')) {
     const m2 = L.map('map2', { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false }); ST.map2 = m2;
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(m2);
-    SH2.t.filter(t => t.lat !== null).forEach(t => L.marker([t.lat, t.lng], { icon: eqIcon(t, ''), zIndexOffset: t.done ? 0 : 500, title: t.unit }).addTo(m2));
+    SH2.t.filter(t => t.lat !== null).forEach(t => L.marker([t.lat, t.lng], { icon: eqIcon(t, ''), zIndexOffset: t.done ? 0 : 500, title: t.unit }).addTo(m2)); mk2Pasang(m2);
     const sync = () => m2.setView(map.getCenter(), map.getZoom(), { animate: false });
     map.on('move zoom', sync); setTimeout(() => { m2.invalidateSize(); sync(); }, 320);
   }
@@ -2715,7 +2745,7 @@ async function fmsLive() {
     baru.forEach(f => { const k = normUnit(f.unit), m = LV.mk[k], t = LV.t[k]; if (!m || !t) return;
       const ikon = (f.arah !== null && f.arah !== t.arah) || ((f.spd > 3) !== (t.spd > 3));
       t.arah = f.arah; t.spd = f.spd; t.upd = f.upd || t.upd;
-      if (ikon) { const op = m.isPopupOpen(); m.setIcon(eqIcon(t, '')); if (op) m.openPopup(); }
+      if (ikon) { const op = m.isPopupOpen(); m.setIcon(eqIcon(t, '')); if (op) m.openPopup(); ST.mk2Go && ST.mk2Go(); }
       if (f.lat !== null && f.lng !== null && (Math.abs(f.lat - t.lat) > 2e-6 || Math.abs(f.lng - t.lng) > 2e-6)) { gerak++; t.lat = f.lat; t.lng = f.lng; fmsGeser(m, [f.lat, f.lng]); } });
     const last = D.fms.reduce((x, f) => f.sync > x ? f.sync : x, ''), b = document.querySelector('.mp-live span');
     if (b) b.textContent = `LIVE · posisi ${last ? new Date(last).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}${gerak ? ` · ${gerak} unit bergerak` : ''}`;
@@ -2879,7 +2909,71 @@ const EQ_SVG = {
   '_': `<rect x="9" y="13" width="44" height="20" rx="3" fill="${EQ_Y}"/><rect x="13" y="17" width="14" height="9" fill="${EQ_W}"/><path d="M31 18h18M31 22h18M31 26h18" stroke="#c98f00" stroke-width="2"/>
     <circle cx="18" cy="36" r="4.5" fill="${EQ_D}"/><circle cx="44" cy="36" r="4.5" fill="${EQ_D}"/>`,
 };
+const MK2_SVG = {
+  ex: '<path d="M3 22v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M5 18v-5h8v5"/><path d="M9 13 15 5l4 2-3 6"/><path d="M19 7l2 4"/>',
+  dt: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  dz: '<path d="M2 17h14"/><rect x="3" y="15" width="12" height="5" rx="2.5"/><path d="M5 15V9h6l2 6"/><path d="M16 11h3v9h-3"/>',
+  lv: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  tl: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  ge: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  ft: '<path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/>'
+};
+function mk2Kind(type) { return /Excavator|Wheel Loader/.test(type) ? 'ex' : /Dozer|Grader|Compactor/.test(type) ? 'dz' : /Tower Lamp/.test(type) ? 'tl' : /Genset|Water Pump/.test(type) ? 'ge' : /Sarana|LV/.test(type) ? 'lv' : 'dt'; }
+function mk2Menit(s) { const m = String(s || '').match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; }
+function mk2Tgl(upd) { if (!upd) return null; const d = new Date(String(upd).replace(' ', 'T')); return isNaN(d) ? null : +d; }
+// jam tertinggal dibanding unit lain yang paling baru (kalau seluruh feed OVAlet macet, tidak semua jadi abu-abu)
+function mk2GpsJam(upd) { const d = mk2Tgl(upd); if (d === null) return null; const mx = D.fms.reduce((m, f) => Math.max(m, mk2Tgl(f.upd) || 0), 0); return (mx - d) / 36e5; }
+const MK2_PRI = { in: 0, ft: 0, lt: 1, no: 2, off: 3, ok: 4 };
+// rapikan label: kartu prioritas tampil duluan; bila menabrak dicoba di kiri; bila tetap menabrak, kartu disembunyikan (ikon tetap)
+function mk2Rapikan(map) {
+  if (!map || !map._container) return;
+  const box = map._container, small = map.getSize().x < 640; box.classList.toggle('m-sm', small);
+  const el = [...box.querySelectorAll('.leaflet-marker-pane .mk2')];
+  el.forEach(e => e.classList.remove('fl', 'nc'));
+  if (map.getZoom() < 15) { el.forEach(e => e.classList.add('nc')); return; }
+  const W = box.getBoundingClientRect(), taken = [];
+  const hit = a => a.left < W.left || a.right > W.right || taken.some(b => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+  el.forEach(e => { const p = e.querySelector('.pn').getBoundingClientRect(); taken.push({ left: p.left - 2, right: p.right + 2, top: p.top - 2, bottom: p.bottom + 8 }); });
+  el.sort((a, b) => (MK2_PRI[a.dataset.k] ?? 5) - (MK2_PRI[b.dataset.k] ?? 5)).forEach(e => {
+    const c = e.querySelector('.cd'); let a = c.getBoundingClientRect();
+    if (hit(a)) { e.classList.add('fl'); a = c.getBoundingClientRect(); if (hit(a)) { e.classList.remove('fl'); e.classList.add('nc'); return; } }
+    taken.push({ left: a.left - 3, right: a.right + 3, top: a.top - 3, bottom: a.bottom + 3 });
+  });
+}
+function mk2Pasang(map) { let q = 0; const go = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => mk2Rapikan(map)); }; map.on('zoomend moveend resize layeradd', go); setTimeout(go, 60); setTimeout(go, 700); return go; }
+function mk2Status(t) {
+  const live = ST.pLive, gps = mk2GpsJam(t.upd);
+  if (t.done) {
+    const lm = mk2Menit(t.done.last), now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+    if (live && lm !== null && ((nm - lm + 1440) % 1440) <= 20) return ['in', '#1d4ed8', `Baru diisi · ${hhmm(t.done.last)} · ${fmtN(t.done.vol)} L`, 1];
+    return ['ok', '#15803d', `Sudah diisi · ${hhmm(t.done.last)}`, 0];
+  }
+  if (live && gps !== null && gps > 2) return ['off', '#64748b', `Belum diisi · GPS ${Math.floor(gps)} jam lalu`, 0];
+  if (live && ST.pNowOff >= 9) return ['lt', '#dc2626', `Belum diisi · sisa shift ${Math.max(0, Math.ceil(12 - ST.pNowOff))} jam`, 1];
+  return ['no', '#ea580c', 'Belum diisi', 1];
+}
+function mk2Html(k, col, nm, sub, ic, pulse, flash, arah) {
+  return `<div class="mk2 k-${k}${pulse ? ' pu' : ''}${flash}" data-k="${k}" style="--c:${col}">${arah != null ? `<span class="ar" style="--a:${arah}deg"></span>` : ''}<div class="pn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MK2_SVG[ic]}</svg></div><div class="cd"><b>${esc(nm)}</b><span>${sub}</span></div></div>`;
+}
 function eqIcon(t, flash) {
+  const s = mk2Status(t);
+  return L.divIcon({ className: 'mk2-w', iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -50],
+    html: mk2Html(s[0], s[1], t.unit, esc(s[2]), mk2Kind(t.type), s[3], flash, t.spd > 3 ? t.arah : null) });
+}
+// Fuel truck di peta: posisi dari OVAlet, isi tangki dari stok terakhir
+function mk2FuelTrucks(map) {
+  const snap = stockSnap(dkey(new Date())) || stockSnap(ST.pDate);
+  TANKS.filter(t => /^FT/i.test(t.code)).forEach(t => {
+    const f = D.fms.find(x => normUnit(x.unit) === normUnit(t.code));
+    if (!f || f.lat === null || f.lng === null) return;
+    const r = snap && snap.by[t.code], p = r && t.cap ? Math.min(100, r.akt / t.cap * 100) : null;
+    const col = p === null ? '#0369a1' : p < 25 ? '#dc2626' : p < 40 ? '#d97706' : '#15803d';
+    const sub = p === null ? 'Fuel truck' : `<span class="bt" style="color:${col}"><i style="width:${p}%"></i></span><em style="font-style:normal;color:${col}">${fmtN(p, 0)}%</em>`;
+    L.marker([f.lat, f.lng], { zIndexOffset: 1500, title: t.code, icon: L.divIcon({ className: 'mk2-w', iconSize: [0, 0], popupAnchor: [0, -50], html: mk2Html('ft', '#0369a1', t.code, sub, 'ft', 0, '', f.spd > 3 ? f.arah : null) }) })
+      .bindPopup(`<div class="pp"><h4>${esc(t.code)}</h4><div class="r"><span>Jenis</span><b>Fuel Truck</b></div><div class="r"><span>Isi tangki</span><b>${r ? fmtN(r.akt) + ' / ' + fmtN(t.cap) + ' L' : '-'}</b></div>${f.status ? `<div class="r"><span>Status FMS</span><b>${esc(f.status)}</b></div>` : ''}${f.upd ? `<div class="r"><span>Update GPS</span><b>${esc(f.upd)}</b></div>` : ''}</div>`).addTo(map);
+  });
+}
+function eqIconLama(t, flash) {
   const svg = EQ_SVG[t.type] || EQ_SVG._;
   return L.divIcon({ className: '', iconSize: [64, 54], iconAnchor: [32, 27], popupAnchor: [0, -22],
     html: `<div class="eq ${t.done ? 'eok' : 'eno'}${flash}${t.arah != null && t.arah > 180 && t.arah < 360 ? ' flip' : ''}${t.spd > 3 ? ' mv' : ''}">${t.arah != null ? `<span class="eqa" style="--a:${t.arah}deg"></span>` : ''}<svg viewBox="0 0 64 42">${svg}</svg><span class="eqb">${t.done ? '✓' : '!'}</span><span class="eql">${esc(t.unit)}</span></div>` });

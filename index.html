@@ -923,7 +923,17 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 
 .mp-wx{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);color:#0f172a;border-radius:12px;padding:6px 10px;font-size:12px;box-shadow:0 4px 14px -6px rgba(15,23,42,.45);margin-top:8px!important}
 .mp-wx svg{width:18px;height:18px;color:#0369a1}
-.mp-wx:has(.mp-wx-h){flex-direction:column;align-items:stretch;gap:3px}.mp-wx-h{display:flex;align-items:center;gap:7px}
+.mp-wx:has(.mp-wx-h){flex-direction:column;align-items:stretch;gap:3px}
+.mp-wx-src{font-size:10.5px;opacity:.85;padding:0 2px}
+.mp-wx-lap{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px;border:0;border-radius:8px;padding:4px 8px;font:600 11px inherit;font-family:inherit;cursor:pointer;background:#e0f2fe;color:#075985}.mp-wx-lap svg{width:13px!important;height:13px!important;color:inherit!important}
+.mp-wx.rain .mp-wx-lap,.mp-wx.heavy .mp-wx-lap,.mp-wx.storm .mp-wx-lap{background:rgba(255,255,255,.2);color:#fff}
+.hl-pop{position:fixed;z-index:3000;width:280px;max-width:calc(100vw - 16px);background:#fff;color:#0f172a;border-radius:14px;box-shadow:0 18px 40px -12px rgba(15,23,42,.45);padding:12px;font-size:13px;animation:hlIn .18s ease-out}
+@keyframes hlIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.hl-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hl-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#64748b}
+.hl-l{font-size:11px;color:#64748b;margin:8px 0 4px}.hl-g{display:flex;flex-wrap:wrap;gap:6px}
+.hl-g button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:6px 10px;font:inherit;cursor:pointer}
+.hl-g .hl-lok.on{background:#0f766e;border-color:#0f766e;color:#fff}.hl-k:hover{background:#e0f2fe;border-color:#7dd3fc}
+.hl-n{font-size:11px;color:#64748b;margin-top:10px}.mp-wx-h{display:flex;align-items:center;gap:7px}
 .mp-wx-r{display:flex;align-items:center;gap:5px;font-size:11px;background:rgba(255,255,255,.9);color:#334155;border-radius:7px;padding:2px 7px}.mp-wx-r svg{width:13px;height:13px;color:#0369a1}.mp-wx-r.wet{background:#dbeafe;color:#1e3a8a}.mp-wx.rain,.mp-wx.heavy{background:#1d4ed8;color:#fff}.mp-wx.rain svg,.mp-wx.heavy svg{color:#bfdbfe}.mp-wx.storm{background:#b45309;color:#fff}.mp-wx.storm svg{color:#fde68a}
 .mp-rain{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,rgba(30,58,95,.18),rgba(30,58,95,.05))}
 .mp-rain.heavy,.mp-rain.storm{background:linear-gradient(180deg,rgba(15,23,42,.30),rgba(15,23,42,.10))}
@@ -1079,6 +1089,163 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 /* foto per area di atas ortofoto: muncul halus mulai zoom 16 */
 .drone-img.zi{transition:opacity .5s ease}
 #map:not(.zdekat) .drone-img.zi{opacity:0!important}
+
+/* ===== FUEL COMMAND CENTER ===== */
+body.cc-on .hero2{background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(240,249,255,.94) 60%,rgba(236,253,245,.94))!important;color:#0b2a4a!important;border:1px solid #e3ebf2;box-shadow:0 10px 30px -18px rgba(15,42,74,.35)!important}
+body.cc-on .hero2 .h2-bg{display:none}
+body.cc-on .hero2 .ptitle h1{color:#0b2a4a!important;letter-spacing:-.3px}
+body.cc-on .hero2 .ptitle p{color:#475569!important;opacity:1}
+body.cc-on .hero2 .h2-greet{color:#0f766e!important}
+body.cc-on .hero2 .h2-btn,body.cc-on .hero2 .h2-burger{background:#fff!important;color:#0b3b5c!important;border:1px solid #dbe4ec!important}
+body.cc-on .hero2 .h2-btn:hover{background:#f1f5f9!important}
+body.cc-on .hero2 .h2-chips{background:#f8fafc!important;border:1px solid #e2e8f0!important}
+body.cc-on .hero2 .h2-chip{background:#fff!important;color:#334155!important;border:1px solid #e2e8f0}
+body.cc-on .hero2 .h2-chip b{color:#0f766e!important}
+body.cc-on .hero2 .h2-chip.bad{background:#fef2f2!important;color:#b91c1c!important;border-color:#fecaca}body.cc-on .hero2 .h2-chip.bad b{color:#b91c1c!important}
+body.cc-on .hero2 .tvbar{color:#0b3b5c}
+body.cc-on #page>.ew{display:none}
+.cc{container-type:inline-size;--cc-r:18px;--cc-sh:0 1px 2px rgba(15,42,74,.05),0 12px 28px -16px rgba(15,42,74,.22);color:#0f172a}
+.cc-card{background:#fff;border:1px solid #e8eef4;border-radius:var(--cc-r);box-shadow:var(--cc-sh);position:relative;overflow:hidden;min-width:0}
+.cc-in{opacity:0;transform:translateY(14px);animation:ccIn .65s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ccIn{to{opacity:1;transform:none}}
+.cc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cc-date{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3ebf2;border-radius:14px;padding:6px 8px;box-shadow:var(--cc-sh)}
+.cc-date b{font-size:14.5px;color:#0b2a4a;padding:0 4px;white-space:nowrap}
+.cc-date button{width:32px;height:32px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;display:grid;place-items:center;cursor:pointer;color:#0b3b5c}
+.cc-date button:hover{background:#e0f2fe}.cc-date svg{width:16px;height:16px}
+.cc-date input{border:0;background:#f1f5f9;border-radius:10px;padding:6px 8px;font:inherit;font-size:12.5px;color:#0b3b5c}
+.cc-live{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3ebf2;border-radius:14px;padding:8px 12px;font-size:12.5px;box-shadow:var(--cc-sh)}
+.cc-live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:ccPulse 1.8s infinite}
+.cc-live b{color:#0b2a4a}.cc-live small{color:#64748b}
+@keyframes ccPulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.cc-seg{margin-left:auto;display:flex;background:#eef3f7;border-radius:13px;padding:4px;gap:4px}
+.cc-seg button{border:0;background:none;border-radius:10px;padding:7px 12px;font:600 12.5px inherit;font-family:inherit;color:#475569;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cc-seg button svg{width:15px;height:15px}.cc-seg button.on{background:#fff;color:#0f766e;box-shadow:0 2px 8px rgba(15,42,74,.12)}
+/* KPI */
+.cc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.cc-k{padding:18px 18px 16px;min-height:128px}
+.cc-k-h{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.cc-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;box-shadow:0 8px 18px -8px currentColor}
+.cc-ic svg{width:25px;height:25px;color:#fff}
+.cc-k-l{font-size:14.5px;font-weight:700;color:#0b2a4a}
+.cc-k-v{font-size:28px;font-weight:800;color:#0b1f33;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc-k-v small{font-size:18px;font-weight:800;margin-left:3px}
+.cc-k-s{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;margin-top:6px;min-height:34px;color:#16a34a;position:relative;z-index:1}
+.cc-k-s.kb{color:#dc2626}.cc-k-s.kn{color:#64748b}.cc-k-s svg{width:14px;height:14px}
+.cc-k-s em{font-style:normal;color:#64748b;font-weight:500}
+.cc-spark{margin-left:auto;flex:0 0 42%;width:42%;height:34px;pointer-events:none;overflow:visible}
+.cc-k-tg{font-size:11.5px;color:#64748b;font-weight:600;margin-top:1px}
+.cc-k-v .cc-iso{font-size:26px;letter-spacing:-.3px}.cc-k-v .hi{font-style:normal;font-size:11px;font-weight:600;color:#94a3b8;margin-left:6px}
+.cc-k-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;position:relative;z-index:1}
+.cc-k-p div{background:#f8fafc;border:1px solid #eef2f6;border-radius:11px;padding:7px 10px;min-width:0}
+.cc-k-p span{display:block;font-size:10.5px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.cc-k-p b{display:block;font-size:14.5px;font-weight:800;color:#334155;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-k-p b.ok{color:#15803d}.cc-k-p b.no{color:#dc2626}
+.cc-spark path.l{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:ccDraw 1.6s .3s ease-out forwards}
+@keyframes ccDraw{to{stroke-dashoffset:0}}
+/* grid utama */
+.cc-main{display:grid;gap:16px;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.98fr);grid-template-areas:"st f1 f2 ai" "ch ch ch ai"}
+.cc-st{grid-area:st}.cc-f1{grid-area:f1}.cc-f2{grid-area:f2}.cc-ai{grid-area:ai}.cc-ew{grid-area:ew}.cc-ch{grid-area:ch}
+.cc-ph{display:flex;align-items:center;gap:9px;padding:16px 18px 0}
+.cc-ph b{font-size:15px;color:#0b2a4a}.cc-ph svg{width:20px;height:20px;color:#0b3b5c}
+.cc-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:#dcfce7;color:#15803d;white-space:nowrap}
+.cc-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.cc-pill.pw{background:#fef3c7;color:#b45309}.cc-pill.pb{background:#fee2e2;color:#b91c1c}.cc-pill.pn{background:#f1f5f9;color:#64748b}
+/* tangki */
+.cc-tk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:center;gap:8px;padding:12px 18px}
+.cc-tk+.cc-tk{border-top:1px solid #eef2f6}
+.cc-tk h4{margin:0;font-size:14px;color:#0b2a4a;font-weight:800}
+.cc-tk .pct{font-size:30px;font-weight:800;line-height:1.1;margin:3px 0;font-variant-numeric:tabular-nums}
+.cc-tk .lt{font-size:12.5px;color:#334155;font-weight:600}.cc-tk .sap{font-size:11.5px;color:#64748b;margin-top:2px}
+.cc-tk svg{width:100%;max-width:280px;margin-left:auto;height:auto;display:block;filter:drop-shadow(0 8px 10px rgba(15,42,74,.18))}
+.cc-lvl{transform-box:fill-box;transform-origin:bottom;animation:ccLvl 1.4s .2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ccLvl{from{transform:scaleY(0)}}
+.cc-wv{animation:ccWave 3.2s linear infinite}
+@keyframes ccWave{to{transform:translateX(-40px)}}
+/* fuel truck */
+.cc-ft{display:flex;flex-direction:column}
+.cc-ft-b{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);align-items:center;gap:6px;padding:8px 14px 0 18px;flex:1}
+.cc-gauge{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cc-gauge .gw{position:relative;width:100%;max-width:160px}
+.cc-gauge svg{width:100%;display:block}
+.cc-gauge .gv{position:absolute;left:0;right:0;bottom:2px;font-size:22px;line-height:1;font-weight:800;color:#0b1f33;font-variant-numeric:tabular-nums}
+.cc-gauge .gl{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:6px 14px}
+.cc-gauge .gl b{font-size:16px;font-weight:800;color:#0b2a4a;font-variant-numeric:tabular-nums}.cc-gauge .gl b small{font-size:12px;margin-left:2px}
+.cc-gauge .gl span{font-size:11px;color:#64748b;font-weight:600;white-space:nowrap}
+.cc-arc{transition:stroke-dashoffset 1.5s cubic-bezier(.2,.8,.2,1)}
+.cc-truck{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 10px rgba(15,42,74,.22));animation:ccBob 4s ease-in-out infinite}
+.cc-beacon{animation:ccBeacon 1.1s steps(2) infinite}@keyframes ccBeacon{50%{opacity:0}}
+@keyframes ccBob{50%{transform:translateY(-3px)}}
+.cc-ft-f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 18px 16px;font-size:12px;color:#475569;flex-wrap:wrap}
+/* RINA insights */
+.cc-ai{display:flex;flex-direction:column;padding-bottom:14px;height:0;min-height:100%}
+.cc-ai .cc-fx.tx{flex:1 1 auto;min-height:120px;overflow:auto}
+.cc-ai .cc-ph{padding-bottom:12px}
+.cc-ai-badge{margin-left:auto;font-size:11.5px;font-weight:700;background:#dcfce7;color:#15803d;border-radius:8px;padding:4px 9px}
+.cc-ins{margin:0 14px 12px;border-radius:14px;padding:13px 14px 12px 48px;position:relative;border:1px solid #e2e8f0;border-left-width:4px;background:#fff;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.cc-ins:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(15,42,74,.5)}
+.cc-ins .ii{position:absolute;left:13px;top:13px;width:24px;height:24px}
+.cc-ins .tt{display:block;font-size:13.5px;font-weight:800;margin-bottom:4px}.cc-ins p b{color:inherit;font-weight:800}
+.cc-ins p{margin:0;font-size:12.5px;color:#334155;line-height:1.45}
+.cc-ins time{display:block;font-size:11px;color:#64748b;margin-top:7px}
+.cc-ins.red{border-color:#fecaca;border-left-color:#ef4444;background:linear-gradient(135deg,#fff5f5,#fff)}.cc-ins.red .tt,.cc-ins.red .ii{color:#dc2626}
+.cc-ins.amber{border-color:#fde68a;border-left-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fff)}.cc-ins.amber .tt,.cc-ins.amber .ii{color:#b45309}
+.cc-ins.blue{border-color:#bfdbfe;border-left-color:#3b82f6;background:linear-gradient(135deg,#eff6ff,#fff)}.cc-ins.blue .tt,.cc-ins.blue .ii{color:#1d4ed8}
+.cc-ins.green{border-color:#bbf7d0;border-left-color:#22c55e;background:linear-gradient(135deg,#f0fdf4,#fff)}.cc-ins.green .tt,.cc-ins.green .ii{color:#15803d}
+.cc-ins ul{margin:2px 0 0;padding:0;list-style:none}.cc-ins li{font-size:12.5px;color:#334155;padding:2px 0 2px 18px;position:relative}
+.cc-ins li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800}
+.cc-ai-more{margin:auto 14px 0;border:1px solid #cfe3f5;background:linear-gradient(135deg,#eff6ff,#f0f9ff);color:#0b3b5c;border-radius:12px;padding:10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.cc-ai-more svg{width:16px;height:16px}
+.cc-lv{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#dc2626;background:#fee2e2;border-radius:8px;padding:4px 9px}
+.cc-lv::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;animation:ccPulseR 1.6s infinite}
+@keyframes ccPulseR{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.cc-fx{margin:0 14px 10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:14px;background:linear-gradient(135deg,#f8fafc,#fff)}
+.cc-fx h5{margin:0 0 5px;font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.cc-fx-n{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cc-fx-n div{background:#fff;border:1px solid #eef2f6;border-radius:10px;padding:6px 9px}
+.cc-fx-n b{display:block;font-size:17px;font-weight:800;color:#0b1f33;font-variant-numeric:tabular-nums}.cc-fx-n span{font-size:11.5px;color:#64748b}
+.cc-sh{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:8px;font-size:12px;color:#334155;margin-top:4px}
+.cc-sh .tr{height:9px;border-radius:99px;background:#eef2f6;overflow:hidden}.cc-sh .tr i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.cc-sh b{text-align:right;font-variant-numeric:tabular-nums}
+.cc-tx{list-style:none;margin:0;padding:0}.cc-tx li{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:5px 0;border-bottom:1px dashed #e2e8f0;opacity:0;animation:ccIn .5s forwards}
+.cc-tx li:last-child{border-bottom:0}.cc-tx .u{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff}
+.cc-tx .m b{display:block;font-size:12.5px;color:#0b2a4a}.cc-tx .m span{font-size:11px;color:#64748b}.cc-tx .l{font-weight:800;font-size:13px;color:#0f766e;font-variant-numeric:tabular-nums}
+.cc-dc{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 8px;margin-top:6px;background:#dcfce7;color:#15803d;white-space:normal;line-height:1.3}
+.cc-dc svg{width:13px;height:13px}.cc-dc.db{background:#fee2e2;color:#b91c1c}.cc-dc.dn{background:#f1f5f9;color:#64748b}
+/* early warning */
+.cc-ew{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:var(--cc-r);border:1px solid #fed7aa;background:linear-gradient(100deg,#fff7ed,#fffbeb 55%,#fff7ed);box-shadow:var(--cc-sh);position:relative;overflow:hidden}
+.cc-ew.red{border-color:#fecaca;background:linear-gradient(100deg,#fef2f2,#fff7ed 60%,#fef2f2)}
+.cc-ew.ok{border-color:#bbf7d0;background:linear-gradient(100deg,#f0fdf4,#ecfeff 60%,#f0fdf4)}
+.cc-ew-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#f97316;color:#fff;animation:ccShake 3.5s ease-in-out infinite}
+.cc-ew.red .cc-ew-ic{background:#ef4444}.cc-ew.ok .cc-ew-ic{background:#22c55e;animation:none}
+.cc-ew-ic svg{width:24px;height:24px}
+@keyframes ccShake{0%,86%,100%{transform:none}89%{transform:rotate(-8deg)}93%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+.cc-ew-t{min-width:0;flex:1;position:relative;z-index:1}.cc-ew-t b{display:block;color:#c2410c;font-size:15px}.cc-ew.red .cc-ew-t b{color:#b91c1c}.cc-ew.ok .cc-ew-t b{color:#15803d}
+.cc-ew-t span{font-size:13px;color:#334155}
+.cc-ew svg.wave{position:absolute;right:150px;top:0;height:100%;width:230px;opacity:.9}
+.cc-ew-go{position:relative;z-index:1;border:0;border-radius:99px;padding:9px 16px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font:700 12.5px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 8px 16px -8px #ea580c;white-space:nowrap}
+.cc-ew.ok .cc-ew-go{background:linear-gradient(135deg,#16a34a,#0f766e);box-shadow:0 8px 16px -8px #0f766e}
+.cc-ew-go svg{width:15px;height:15px}
+/* grafik bawah */
+.cc-ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cc-c{padding:14px 14px 10px;display:flex;flex-direction:column}
+.cc-c-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cc-c-h b{font-size:13.5px;color:#0b2a4a;line-height:1.25;min-width:0}.cc-c-h svg{width:18px;height:18px;color:#0b3b5c;flex:none}
+.cc-c-h a{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:#0369a1;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:3px;text-decoration:none}
+.cc-c-h a svg{width:13px;height:13px;color:inherit}
+.cc-cb{position:relative;height:190px}
+.cc-hm{display:grid;gap:4px;align-items:center;font-size:11px;color:#334155}
+.cc-hm .c{height:30px;border-radius:5px;background:#eef2f6;transform:scale(.6);opacity:0;animation:ccPop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes ccPop{to{transform:none;opacity:1}}
+.cc-hm .t{font-weight:700;font-size:11px;white-space:nowrap}.cc-hm .d{text-align:center;font-size:10.5px;color:#64748b}
+.cc-lg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:11px;color:#475569;margin-top:8px}
+.cc-lg span{display:flex;align-items:center;gap:5px}.cc-lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+/* responsif (mengikuti lebar area konten) */
+@container (max-width:1280px){.cc-ai{height:auto;min-height:0}.cc-ai .cc-fx.tx{overflow:visible}.cc-tks{display:grid;grid-template-columns:1fr 1fr}.cc-tks .cc-tk+.cc-tk{border-top:0;border-left:1px solid #eef2f6}.cc-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"st st" "f1 f2" "ai ai" "ch ch"}.cc-ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:1100px){.cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:620px){.cc-kpis,.cc-ch{grid-template-columns:minmax(0,1fr)}.cc-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"st" "f1" "f2" "ai" "ch"}
+  .cc-tks{display:block}.cc-tks .cc-tk+.cc-tk{border-left:0;border-top:1px solid #eef2f6}
+  .cc-date{width:100%;flex-wrap:wrap}.cc-date b{flex:1;white-space:normal;font-size:13.5px;text-align:center}.cc-date input{flex-basis:100%}.cc-live{width:100%}
+  .cc-k-v{font-size:26px}.cc-seg{margin-left:0;width:100%}.cc-seg button{flex:1;justify-content:center}.cc-ew{flex-wrap:wrap}.cc-ew-t{flex:1 1 calc(100% - 64px)}.cc-ew svg.wave{display:none}.cc-ew-go{margin-left:62px}}
+@media (prefers-reduced-motion:reduce){.cc *{animation:none!important;transition:none!important}.cc-in{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1252,6 +1419,8 @@ const SOURCES = [
   ['spip_alat', 'Input Supabase', 'SPIP', 'Alat tim fuel, sertifikat & masa kalibrasi'],
   ['refuel_wa', 'Foto WA (Fonnte + AI)', 'Rekap pengeluaran', 'Pengisian unit dari screenshot rekap yang dikirim ke grup WA'],
   ['cuaca_bmkg', 'Cuaca BMKG', 'Prakiraan cuaca', 'Prakiraan cuaca BMKG per 3 jam, otomatis tiap jam dari Supabase (simpan 2 tahun)'],
+  ['fog_cuaca_nowcast', 'Cuaca BMKG', 'Peringatan dini', 'Peringatan dini hujan lebat/petir BMKG (nowcast, per kecamatan), dicek tiap 5 menit'],
+  ['fog_hujan_lapor', 'Input dashboard', 'Laporan hujan', 'Laporan hujan / reda dari lapangan lewat tombol di peta (berlaku 3 jam)'],
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
   ['fog_setting', 'Pengaturan', 'Setting', 'Pengaturan dashboard (alamat lapisan foto drone, dll)'],
   ['foto_drone', 'Input dashboard', 'Foto drone', 'Foto drone per area (ditempel di Maps Refueling + galeri)'],
@@ -1278,7 +1447,7 @@ const MENU = [
 const SUB = [['filter', 'cost'], ['trefuel', 'reksolar', 'refuel'], ['ogstok', 'rekoli', 'ogdc']];
 const ALIAS = { transfer: 'terima', kalib: 'terima' };
 const PAGES = {
-  harian: ['Dashboard Harian', 'Ringkasan operasional fuel & lube per hari'],
+  harian: ['Fuel Management System', 'PT AMM – Real Time Fuel Monitoring · SCM FAW AMM VIB'],
   kpi: ['Dashboard KPI', 'Pencapaian KPI periode terpilih vs target'],
   filter: ['Cleanliness', 'Hasil cleanliness solar (ISO 4406) per tangki dan per bulan'],
   cost: ['Cost & Ganti Filter', 'Cost filter per liter, penggantian, nominal, dan lifetime'],
@@ -1495,6 +1664,8 @@ async function fetchAll(table) {
     let q = sb.from(table).select('*');
     if (iso && q.gte) q = q.gte('date', batas.toISOString().slice(0, 10));
     if (table === 'cuaca_bmkg' && q.gte) q = q.gte('waktu', batas.toISOString());
+    if (table === 'fog_cuaca_nowcast' && q.gte) q = q.gte('berakhir', new Date(Date.now() - 864e5).toISOString());
+    if (table === 'fog_hujan_lapor' && q.gte) q = q.gte('mulai', new Date(Date.now() - 3 * 864e5).toISOString());
     const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : table === 'fog_setting' ? 'kunci' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
     out.push(...data);
@@ -1585,7 +1756,7 @@ $('#quick').addEventListener('click', e => { const b = e.target.closest('button'
 
 /* ---------- RENDER ---------- */
 function render() {
-  killCharts();
+  killCharts(); document.body.classList.remove('cc-on');
   const pg = $('#page'); pg.onclick = null; pg.classList.remove('fade'); void pg.offsetWidth; pg.classList.add('fade');
   const noRange = ['harian', 'sumber', 'peta', 'terima', 'transfer', 'kalib', 'cost', 'trefuel', 'reksolar', 'ogstok', 'rekoli', 'spip'].includes(ST.page);
   $('.range').style.display = noRange ? 'none' : '';
@@ -2191,6 +2362,62 @@ function pPeta(pg) {
 }
 
 
+/* ---------- HUJAN LIVE: peringatan dini BMKG + laporan lapangan ---------- */
+const LAPOR_JAM = 3;
+function dalamPoligon(lat, lng, pg) {
+  let ins = false;
+  for (let i = 0, j = pg.length - 1; i < pg.length; j = i++) {
+    const yi = +pg[i][0], xi = +pg[i][1], yj = +pg[j][0], xj = +pg[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi)) ins = !ins;
+  }
+  return ins;
+}
+function nowcastAktif() {
+  const now = Date.now();
+  return (R.fog_cuaca_nowcast || []).map(n => { let pg = n.poligon; try { if (typeof pg === 'string') pg = JSON.parse(pg); } catch (e) { pg = []; }
+    return Object.assign({}, n, { _pg: Array.isArray(pg) ? pg : [], _a: new Date(n.mulai).getTime(), _b: new Date(n.berakhir).getTime() }); })
+    .filter(n => n._pg.length && !isNaN(n._b) && now <= n._b && (isNaN(n._a) || now >= n._a - 10 * 60e3));
+}
+function laporTerakhir(lokasi) {
+  const now = Date.now(), k = String(lokasi || '').trim().toLowerCase();
+  return (R.fog_hujan_lapor || []).filter(r => String(r.lokasi || '').trim().toLowerCase() === k && now - new Date(r.mulai).getTime() < LAPOR_JAM * 3600e3)
+    .sort((a, b) => new Date(b.mulai) - new Date(a.mulai))[0] || null;
+}
+const jamHM = t => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+function hujanLapor(lokasiList, btn) {
+  document.querySelectorAll('.hl-pop').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'hl-pop';
+  const lok = lokasiList.length ? lokasiList : ['Site'];
+  d.innerHTML = `<div class="hl-h"><b>Lapor cuaca sekarang</b><button class="hl-x" aria-label="Tutup">×</button></div>
+    <div class="hl-l">Lokasi</div><div class="hl-g">${lok.map((n, i) => `<button class="hl-lok${i ? '' : ' on'}" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <div class="hl-l">Kondisi</div><div class="hl-g">
+      <button class="hl-k" data-k="hujan">🌧️ Hujan</button><button class="hl-k" data-k="lebat">⛈️ Lebat / petir</button><button class="hl-k" data-k="reda">🌤️ Sudah reda</button></div>
+    <div class="hl-n">Berlaku ${LAPOR_JAM} jam atau sampai ada laporan baru. Pengguna lain melihatnya di peta dalam ±2 menit.</div>`;
+  document.body.appendChild(d);
+  const r = btn.getBoundingClientRect(); d.style.top = Math.min(innerHeight - d.offsetHeight - 8, r.bottom + 6) + 'px'; d.style.left = Math.max(8, Math.min(innerWidth - d.offsetWidth - 8, r.right - d.offsetWidth)) + 'px';
+  let pilih = lok[0];
+  d.querySelector('.hl-x').onclick = () => d.remove();
+  d.querySelectorAll('.hl-lok').forEach(b => b.onclick = () => { pilih = b.dataset.n; d.querySelectorAll('.hl-lok').forEach(x => x.classList.toggle('on', x === b)); });
+  d.querySelectorAll('.hl-k').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const { error } = await sb.from('fog_hujan_lapor').insert({ lokasi: pilih, kondisi: b.dataset.k, oleh: meNama() || (ST.user && ST.user.email) || null });
+    if (error) { b.disabled = false; return toast('Gagal menyimpan laporan: ' + error.message, true); }
+    d.remove(); R.fog_hujan_lapor = await fetchAll('fog_hujan_lapor');
+    toast(b.dataset.k === 'reda' ? `Tercatat: ${pilih} sudah reda` : `Tercatat: ${pilih} hujan sekarang`); render();
+  });
+  setTimeout(() => { const off = e => { if (!d.contains(e.target) && e.target !== btn) { d.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+}
+// cek peringatan BMKG & laporan lapangan tiap 2 menit, peta diperbarui hanya kalau ada perubahan
+setInterval(async () => {
+  if (!ST.user || !document.querySelector('.mp-wx')) return;
+  if ((ST.draw && ST.draw.on) || document.querySelector('#map.dr-edit') || document.querySelector('.hl-pop')) return;
+  try {
+    const [a, b] = await Promise.all([fetchAll('fog_cuaca_nowcast'), fetchAll('fog_hujan_lapor')]);
+    const sig = x => JSON.stringify((x || []).map(r => [r.row_id, r.berakhir || r.mulai, r.kondisi || '']));
+    if (sig(a) !== sig(R.fog_cuaca_nowcast) || sig(b) !== sig(R.fog_hujan_lapor)) { R.fog_cuaca_nowcast = a; R.fog_hujan_lapor = b; render(); }
+  } catch (e) {}
+}, 120e3);
+
 /* ---------- HUJAN DI PETA (live dari cuaca BMKG) ---------- */
 function cuacaKini(date) {
   // hari ini → slot 3 jam yang sedang berjalan; tanggal lain → kondisi terburuk tanggal itu (per HARI, tidak ikut shift)
@@ -2534,13 +2761,26 @@ function cuacaPeta(map, units, mk) {
   const byNama = nm => kini.find(r => String(r.lokasi || '').trim().toLowerCase() === String(nm || '').trim().toLowerCase());
   const AR = areaList().filter(a => a.lc && byNama(a.lc)).map(a => Object.assign(a, {
     cy: a.g.reduce((s, p) => s + p[0], 0) / a.g.length, cx: a.g.reduce((s, p) => s + p[1], 0) / a.g.length }));
-  const cuacaUnit = t => {
+  const cuacaUnit0 = t => {
     if (t.ar && t.ar.lc && byNama(t.ar.lc)) return byNama(t.ar.lc);
     if (AR.length) { let b = null, bd = 1e9; AR.forEach(a => { const d = dist(t.lat, t.lng, a.cy, a.cx); if (d < bd) { bd = d; b = a; } });
       if (b && bd <= 15) return byNama(b.lc); }
     if (!geo.length) return aktif;
     let best = null, bd = 1e9; geo.forEach(r => { const d = dist(t.lat, t.lng, r.lat, r.lon); if (d < bd) { bd = d; best = r; } });
     return bd <= 35 ? best : aktif;
+  };
+  // kondisi saat ini: laporan lapangan (paling dipercaya) → peringatan dini BMKG (nowcast) → prakiraan per 3 jam
+  const NC = hari ? [] : nowcastAktif();
+  const ganti = (b, kode, cuaca, src) => Object.assign({}, b || aktif, { kode_cuaca: kode, cuaca, _src: src });
+  const cuacaUnit = t => {
+    const b = cuacaUnit0(t); if (hari) return b;
+    const lp = laporTerakhir(b && b.lokasi);
+    if (lp) return lp.kondisi === 'reda'
+      ? (+((b || {}).kode_cuaca) >= 60 ? ganti(b, 3, 'Reda', `Laporan lapangan ${jamHM(lp.mulai)}`) : Object.assign({}, b, { _src: `Laporan lapangan ${jamHM(lp.mulai)}: reda` }))
+      : ganti(b, lp.kondisi === 'lebat' ? 95 : 61, lp.kondisi === 'lebat' ? 'Hujan Lebat' : 'Hujan', `Laporan lapangan ${jamHM(lp.mulai)}${lp.oleh ? ' · ' + lp.oleh : ''}`);
+    const n = NC.find(x => x._pg.some(pg => dalamPoligon(t.lat, t.lng, pg)));
+    if (n) return ganti(b, /petir/i.test(n.event || '') ? 95 : 63, n.event || 'Hujan Lebat', `Peringatan dini BMKG s/d ${jamHM(n.berakhir)}`);
+    return b;
   };
   const kena = [];
   units.forEach(t => { const c = cuacaUnit(t); if (c && basah(c)) kena.push({ t, c }); });
@@ -2556,6 +2796,13 @@ function cuacaPeta(map, units, mk) {
       ? `<i data-lucide="${parah === 'storm' ? 'cloud-lightning' : 'cloud-rain'}"></i><span><b>${esc(kena[0].c.cuaca || 'Hujan')}</b>${hari ? ' · ' + tglTxt : ''} · ${kena.length} unit kena hujan</span>`
       : `<i data-lucide="${CW_KODE(aktif.kode_cuaca)[0]}"></i><span><b>${esc(aktif.cuaca || '-')}</b>${hari ? ' · ' + tglTxt : ' · ' + fmtN(+aktif.suhu, 0) + '°'} · ${esc(aktif.lokasi || '')}</span>`;
     if (perLok.size > 1) d.innerHTML = `<div class="mp-wx-h">${d.innerHTML}</div>${rinci}`;
+    if (!hari) {
+      const src = [...new Set(units.map(t => (cuacaUnit(t) || {})._src).filter(Boolean))].slice(0, 2);
+      if (!d.querySelector('.mp-wx-h')) d.innerHTML = `<div class="mp-wx-h">${d.innerHTML}</div>`;
+      d.insertAdjacentHTML('beforeend', `${src.map(s => `<div class="mp-wx-src">${esc(s)}</div>`).join('')}<button class="mp-wx-lap" type="button"><i data-lucide="megaphone"></i>Lapor hujan / reda</button>`);
+      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+      d.querySelector('.mp-wx-lap').onclick = e => hujanLapor(kini.map(c => c.lokasi).filter(Boolean), e.currentTarget);
+    }
     return d; };
   chip.addTo(map);
   if (window.lucide) setTimeout(() => lucide.createIcons(), 0);
@@ -2789,7 +3036,7 @@ function isoHeat(monthAll, md, day) {
   return `<div class="hmw"><div class="hm" style="grid-template-columns:52px repeat(${n},minmax(0,1fr)) 40px">${h}</div></div>`;
 }
 
-function pHarian(pg) {
+function pHarianKlasik(pg) {
   const days = uniq(D.fuel.map(r => dkey(r.date))).sort();
   if (!ST.day) ST.day = days[days.length - 1] || dkey(new Date());
   const day = ST.day, idx = days.indexOf(day);
@@ -2892,6 +3139,338 @@ function pHarian(pg) {
       scales: { y: { grid: GRID, border: { display: false }, min: 0, max: 108, afterBuildTicks: a => { a.ticks = [0, 25, 50, 75, 100].map(value => ({ value })); }, ticks: { callback: v => v + '%' } }, x: xOpt } },
     plugins: [dayMark(sel), { id: 'trk', beforeDatasetsDraw(c) { const y = c.scales.y, t = y.getPixelForValue(100), b = y.getPixelForValue(0); c.ctx.save(); c.ctx.fillStyle = '#e9eff4'; [0, 1].forEach(j => c.getDatasetMeta(j).data.forEach((e, i) => { if (sh[j][i] !== null) { c.ctx.beginPath(); c.ctx.roundRect(e.x - e.width / 2, t, e.width, b - t, 3); c.ctx.fill(); } })); c.ctx.restore(); },
       afterDatasetsDraw(c) { const a = c.chartArea, y = c.scales.y.getPixelForValue(TARGET.sla); c.ctx.save(); c.ctx.strokeStyle = G; c.ctx.lineWidth = 1.5; c.ctx.setLineDash([6, 4]); c.ctx.beginPath(); c.ctx.moveTo(a.left, y); c.ctx.lineTo(a.right, y); c.ctx.stroke(); c.ctx.restore(); } }] });
+}
+
+/* =====================================================
+ * DASHBOARD HARIAN — FUEL COMMAND CENTER
+ * ===================================================== */
+if (ST.hLay === undefined) { let v = null; try { v = localStorage.getItem('fog_hlay'); } catch (e) {} ST.hLay = v === 'klasik' ? 'klasik' : 'cc'; }
+function hLaySet(v, scrollTo) { ST.hLay = v; try { localStorage.setItem('fog_hlay', v); } catch (e) {} render(); if (scrollTo) setTimeout(() => document.getElementById(scrollTo)?.closest('.panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350); }
+const ccSeg = () => `<div class="cc-seg"><button data-hl="cc" class="${ST.hLay === 'cc' ? 'on' : ''}"><i data-lucide="gauge"></i>Dashboard Harian</button><button data-hl="klasik" class="${ST.hLay === 'klasik' ? 'on' : ''}"><i data-lucide="calendar-days"></i>Detail Bulanan</button></div>`;
+function pHarian(pg) {
+  if (ST.hLay === 'klasik') {
+    pHarianKlasik(pg);
+    const bar = pg.querySelector('.card.panel'); if (bar) { bar.insertAdjacentHTML('beforeend', ccSeg()); bar.querySelector('.cc-seg').style.marginLeft = '0'; }
+    pg.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => hLaySet(b.dataset.hl));
+    return;
+  }
+  pHarianCC(pg);
+}
+// sparkline kecil di kartu KPI
+function ccSpark(vals, color, id) {
+  const v = vals.map(x => x === null || x === undefined || isNaN(x) ? null : +x), ok = v.filter(x => x !== null);
+  if (ok.length < 2) return '';
+  const W = 200, H = 70, mn = Math.min(...ok), mx = Math.max(...ok), rg = mx - mn;
+  const pts = v.map((x, i) => x === null ? null : [i / (v.length - 1) * W, rg ? H - 8 - (x - mn) / rg * (H - 22) : H * .55]).filter(Boolean);
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], mx2 = (a[0] + b[0]) / 2; d += ` C${mx2.toFixed(1)} ${a[1].toFixed(1)} ${mx2.toFixed(1)} ${b[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; }
+  const L = pts[pts.length - 1];
+  return `<svg class="cc-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="sp${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".32"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${L[0]} ${H} L${pts[0][0]} ${H} Z" fill="url(#sp${id})"/><path class="l" d="${d}" stroke="${color}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const AMM_LOGO = 'data:image/webp;base64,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';
+// tangki skid: tabung baja 3D dengan tutup cembung, isi solar terlihat, sadel, skid, tangga, level gauge
+function ccTankSvg(pct, id) {
+  const p = Math.max(0, Math.min(100, pct ?? 0)), T = 24, B = 112, Hh = B - T, x0 = 46, x1 = 254, rx = 18, top = T + Hh * (1 - p / 100);
+  const body = `M${x0} ${T}H${x1}A${rx} ${Hh / 2} 0 0 1 ${x1} ${B}H${x0}A${rx} ${Hh / 2} 0 0 1 ${x0} ${T}Z`;
+  let wv = `M${x0 - rx - 40} ${top}`; for (let i = x0 - rx - 40; i < x1 + rx + 40; i += 36) wv += ` q9 -2.6 18 0 t18 0`;
+  wv += ` V${B} H${x0 - rx - 40} Z`;
+  return `<svg viewBox="0 0 300 150" role="img" aria-label="Tangki terisi ${fmtN(p)} persen">
+  <defs>
+    <linearGradient id="tm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e1"/><stop offset=".12" stop-color="#ffffff"/><stop offset=".3" stop-color="#e9eef3"/><stop offset=".62" stop-color="#b9c5d0"/><stop offset=".88" stop-color="#8795a3"/><stop offset="1" stop-color="#6b7a89"/></linearGradient>
+    <linearGradient id="tl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".18" stop-color="#38bdf8"/><stop offset=".6" stop-color="#1d6fe0"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="ts${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".22" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0f172a" stop-opacity=".38"/></linearGradient>
+    <radialGradient id="tc${id}" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="st${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <clipPath id="tk${id}"><path d="${body}"/></clipPath>
+  </defs>
+  <ellipse cx="150" cy="141" rx="132" ry="6" fill="#0f172a" opacity=".14"/>
+  <rect x="24" y="126" width="252" height="9" rx="2" fill="url(#st${id})"/><rect x="24" y="126" width="252" height="2" fill="#94a3b8" opacity=".7"/>
+  ${[86, 214].map(cx => `<path d="M${cx - 26} 126 L${cx - 18} 104 H${cx + 18} L${cx + 26} 126Z" fill="url(#st${id})"/><path d="M${cx - 18} 104 H${cx + 18}" stroke="#94a3b8" stroke-width="1.5"/>`).join('')}
+  <path d="M62 104 v10 h-14 v12" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="117" r="5.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+  <path d="${body}" fill="url(#tm${id})"/>
+  <g clip-path="url(#tk${id})">
+    <g class="cc-lvl"><path class="cc-wv" d="${wv}" fill="url(#tl${id})" opacity=".96"/></g>
+    <path d="M${x0 - rx} ${top}H${x1 + rx}" stroke="#bae6fd" stroke-width="1.2" opacity=".8"/>
+    <rect x="0" y="${T}" width="300" height="${Hh}" fill="url(#ts${id})"/>
+    <ellipse cx="${x0}" cy="${T + Hh / 2}" rx="${rx}" ry="${Hh / 2}" fill="url(#tc${id})"/>
+    <rect x="${x0 + 8}" y="${T + 9}" width="${x1 - x0 - 16}" height="6" rx="3" fill="#fff" opacity=".65"/>
+  </g>
+  ${[x0, x1].map(x => `<path d="M${x} ${T}A6 ${Hh / 2} 0 0 ${x === x0 ? 1 : 0} ${x} ${B}" fill="none" stroke="#64748b" stroke-opacity=".55" stroke-width="1.4"/>`).join('')}
+  ${[118, 182].map(x => `<path d="M${x} ${T + 1}V${B - 1}" stroke="#475569" stroke-opacity=".35" stroke-width="2.2"/><path d="M${x + 1.6} ${T + 1}V${B - 1}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>`).join('')}
+  <path d="${body}" fill="none" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="138" y="13" width="26" height="12" rx="3" fill="#94a3b8" stroke="#64748b"/><rect x="134" y="10" width="34" height="5" rx="2.5" fill="#cbd5e1" stroke="#64748b"/>
+  <path d="M96 24v-9h6" fill="none" stroke="#64748b" stroke-width="3"/>
+  <path d="M74 14h150M80 14v10M120 14v10M180 14v10M218 14v10" stroke="#94a3b8" stroke-width="2"/>
+  <g><rect x="60" y="32" width="8" height="72" rx="4" fill="#e2e8f0" stroke="#64748b"/><rect x="61.5" y="${32 + 70 * (1 - p / 100) + 1}" width="5" height="${Math.max(0, 70 * p / 100)}" rx="2.5" fill="#0ea5e9"/>
+    ${[0, 25, 50, 75, 100].map(v => `<path d="M69 ${33 + 70 * (1 - v / 100)}h3" stroke="#475569"/>`).join('')}</g>
+  <rect x="116" y="47" width="78" height="38" rx="9" fill="#fff" opacity=".94" stroke="#cbd5e1"/>
+  <image href="${AMM_LOGO}" x="121" y="50" width="32" height="32"/>
+  <text x="157" y="66" font-size="14" font-weight="800" fill="#111827" font-family="Arial,sans-serif">AMM</text>
+  <text x="157" y="77" font-size="6.6" font-weight="700" fill="#475569" font-family="Arial,sans-serif">Member of PPA</text>
+  <g stroke="#475569" stroke-width="2.6" stroke-linecap="round"><path d="M266 8V126M284 8V126"/>${[20, 36, 52, 68, 84, 100, 116].map(y => `<path d="M266 ${y}H284"/>`).join('')}</g>
+  <path d="M266 8 q9 -6 18 0" fill="none" stroke="#475569" stroke-width="2.6"/>
+  </svg>`;
+}
+// fuel truck AMM sesuai foto unit: kabin putih + garis kuning-hitam, tangki putih AMM, pagar kuning, kotak belakang kuning, 6x6
+function ccTruckSvg(id, code) {
+  const tire = (cx, cy = 160, r = 27) => `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2b2622"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#4a3f36" stroke-width="5" stroke-dasharray="4 3"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * .5}" fill="url(#rm${id})"/><circle cx="${cx}" cy="${cy}" r="${r * .2}" fill="#3f3a36"/>${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(cx + r * .34 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(cy + r * .34 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.5" fill="#57534e"/>`).join('')}</g>`;
+  const T = 60, B = 146, x0 = 154, x1 = 316, rx = 14, my = (T + B) / 2;
+  const tank = `M${x0} ${T}H${x1}A${rx} ${(B - T) / 2} 0 0 1 ${x1} ${B}H${x0}A${rx} ${(B - T) / 2} 0 0 1 ${x0} ${T}Z`;
+  const rail = (xa, xb, y0, y1) => `<path d="M${xa} ${y1}V${y0}H${xb}V${y1}M${xa} ${(y0 + y1) / 2}H${xb}" fill="none" stroke="#f5b700" stroke-width="3.2" stroke-linejoin="round"/>`;
+  return `<svg class="cc-truck" viewBox="0 0 360 196" role="img" aria-label="Fuel truck ${code || ''}">
+  <defs>
+    <linearGradient id="tt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ebef"/><stop offset=".12" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6f8fa"/><stop offset=".8" stop-color="#d3dae1"/><stop offset="1" stop-color="#a9b4be"/></linearGradient>
+    <linearGradient id="cb${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef2"/><stop offset=".25" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ea"/></linearGradient>
+    <linearGradient id="gl${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset=".5" stop-color="#1f2937"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="yb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#e0a800"/></linearGradient>
+    <radialGradient id="rm${id}"><stop offset="0" stop-color="#e7e5e4"/><stop offset="1" stop-color="#a8a29e"/></radialGradient>
+    <pattern id="hz${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="#facc15"/><rect x="3.5" width="3.5" height="7" fill="#111827"/></pattern>
+  </defs>
+  <ellipse cx="186" cy="188" rx="172" ry="7" fill="#0f172a" opacity=".16"/>
+  <rect x="44" y="138" width="296" height="12" rx="2" fill="#374151"/>
+  ${rail(162, 230, 22, 60)}${rail(230, 300, 30, 60)}<path d="M162 22 q-6 0-6 8v30M300 30q8 0 8 8v22" fill="none" stroke="#f5b700" stroke-width="3.2"/>
+  <rect x="192" y="26" width="52" height="30" rx="2" fill="#fff" stroke="#cbd5e1"/><rect x="195" y="29" width="28" height="24" fill="#1e293b"/><image href="${AMM_LOGO}" x="227" y="31" width="14" height="14"/><text x="234" y="52" font-size="4.5" font-weight="800" text-anchor="middle" fill="#111" font-family="Arial,sans-serif">AMM</text>
+  <path d="${tank}" fill="url(#tt${id})" stroke="#9aa6b1" stroke-width="1.1"/>
+  <rect x="${x0 + 4}" y="${T + 7}" width="${x1 - x0 - 8}" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+  <text x="166" y="78" font-size="7.5" font-weight="800" fill="#1e3a8a" font-family="Arial,sans-serif">FUEL TRUCK</text>
+  <text x="300" y="76" font-size="6" font-weight="800" text-anchor="end" fill="#111827" font-family="Arial,sans-serif">CAP. 18.000 L</text>
+  <text x="300" y="83" font-size="4.6" font-weight="700" text-anchor="end" fill="#111827" font-family="Arial,sans-serif">CONFINED SPACE</text>
+  <circle cx="192" cy="100" r="13" fill="#fff"/><image href="${AMM_LOGO}" x="179" y="87" width="26" height="26"/>
+  <text x="192" y="122" font-size="6" font-weight="800" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif">AMM</text>
+  <text x="207" y="103" font-size="8" font-weight="900" fill="#1e293b" font-family="Arial Black,Arial,sans-serif" textLength="76" lengthAdjust="spacingAndGlyphs">ANTAREJA MAHADA MAKMUR</text>
+  <rect x="163" y="92" width="11" height="8" rx="1" fill="#fff" stroke="#dc2626"/><circle cx="168.5" cy="96" r="2.6" fill="none" stroke="#dc2626" stroke-width="1"/>
+  ${[[292, 104], [304, 104]].map(([x, y]) => `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" transform="rotate(45 ${x} ${y})" fill="#fff" stroke="#111" stroke-width="1"/><path d="M${x} ${y - 3}l2 4h-4z" fill="${x === 290 ? '#111' : '#dc2626'}"/>`).join('')}
+  <path d="M${x0 + 8} 138H${x1 - 4}" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/><path d="M${x0 + 8} 138H${x1 - 4}" stroke="#fff" stroke-width="3" stroke-dasharray="4 6" stroke-dashoffset="6"/>
+  <rect x="314" y="70" width="36" height="70" rx="3" fill="url(#yb${id})" stroke="#b58500"/><path d="M318 82h28M318 100h28" stroke="#b58500" opacity=".6"/>
+  ${rail(316, 348, 50, 70)}
+  <g stroke="#b58500" stroke-width="2"><path d="M340 92V160M350 92V160"/>${[104, 116, 128, 140, 152].map(y => `<path d="M340 ${y}H350"/>`).join('')}</g>
+  <rect x="134" y="100" width="18" height="38" rx="2" fill="#1f2937"/><rect x="128" y="90" width="10" height="44" rx="5" fill="#4b5563"/>
+  <ellipse cx="118" cy="150" rx="7" ry="8" fill="#9ca3af"/><ellipse cx="136" cy="150" rx="7" ry="8" fill="#9ca3af"/>
+  <path d="M30 148V58c0-8 6-14 14-14h70c6 0 10 4 10 10v94z" fill="url(#cb${id})" stroke="#9aa6b1" stroke-width="1.1"/>
+  <rect x="26" y="44" width="98" height="9" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <path d="M38 60h18v46H34V64c0-2 2-4 4-4z" fill="url(#gl${id})"/>
+  <rect x="62" y="58" width="44" height="40" rx="2" fill="url(#hz${id})"/><rect x="66" y="62" width="36" height="32" rx="2" fill="url(#gl${id})"/>
+  <path d="M70 66l10 0-12 18z" fill="#fff" opacity=".2"/>
+  <path d="M58 58v86" stroke="url(#hz${id})" stroke-width="5"/><path d="M110 58v86" stroke="url(#hz${id})" stroke-width="5"/>
+  <path d="M60 142h50" stroke="url(#hz${id})" stroke-width="5"/>
+  <text x="84" y="104" font-size="4.6" font-weight="800" text-anchor="middle" fill="#dc2626" font-family="Arial,sans-serif">DILARANG MENUMPANG</text>
+  <text x="102" y="112" font-size="6" font-weight="800" text-anchor="middle" fill="#111827" font-family="Arial,sans-serif">20</text><text x="102" y="118" font-size="4.5" font-weight="800" text-anchor="middle" fill="#111827" font-family="Arial,sans-serif">TON</text>
+  
+  <rect x="64" y="121" width="38" height="10" rx="1.5" fill="#fff" stroke="#dc2626" stroke-width="1"/><text x="83" y="128.8" font-size="7.4" font-weight="900" text-anchor="middle" fill="#dc2626" font-family="Arial,sans-serif">${code || 'FT'}</text>
+  <path d="M28 70l-10-6v26" fill="none" stroke="#111827" stroke-width="2.2"/><rect x="12" y="78" width="9" height="20" rx="3" fill="#111827"/>
+  <rect x="24" y="112" width="10" height="30" rx="2" fill="#374151"/>${[117, 123, 129, 135].map(y => `<path d="M26 ${y}h6" stroke="#9ca3af" stroke-width="1.4"/>`).join('')}
+  <rect x="24" y="104" width="8" height="6" rx="1.5" fill="#fef9c3" stroke="#94a3b8"/>
+  <rect x="18" y="142" width="34" height="9" rx="2" fill="#1f2937"/>
+  <path d="M52 160a30 30 0 0 1 60 0" fill="#1f2937"/><rect x="214" y="132" width="104" height="8" rx="3" fill="#1f2937"/>
+  ${tire(82)}${tire(240)}${tire(292)}
+  <path d="M60 182h46M220 182h92" stroke="#7c5a3a" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+  </svg>`;
+}
+// gauge setengah lingkaran
+function ccGauge(pct, liter, id, cap) {
+  const p = Math.max(0, Math.min(100, pct ?? 0)), L = Math.PI * 70;
+  const col = p >= 60 ? ['#22c55e', '#15803d'] : p >= 30 ? ['#fbbf24', '#d97706'] : ['#f87171', '#dc2626'];
+  return `<div class="cc-gauge"><div class="gw"><svg viewBox="0 0 170 100"><defs><linearGradient id="gg${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col[1]}"/><stop offset="1" stop-color="${col[0]}"/></linearGradient></defs>
+    <path d="M15 88a70 70 0 0 1 140 0" fill="none" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round"/>
+    <path class="cc-arc" d="M15 88a70 70 0 0 1 140 0" fill="none" stroke="url(#gg${id})" stroke-width="13" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${L.toFixed(1)}" data-off="${(L * (1 - p / 100)).toFixed(1)}"/></svg>
+    <div class="gv">${pct === null ? '-' : `<span class="cnt" data-v="${p}">0</span>%`}</div></div>
+    <div class="gl"><b>${liter === null ? '-' : fmtN(liter)}<small>L</small></b><span>${cap ? 'dari ' + fmtN(cap) + ' L' : 'aktual'}</span></div></div>`;
+}
+function ccStatusFT(code) {
+  const k = normUnit(code), f = (D.fms || []).find(x => normUnit(x.unit) === k);
+  if (!f) return ['na', 'GPS tidak ada'];
+  if (/breakdown|rusak|\bbd\b|standby rusak/i.test(f.status || '')) return ['bad', 'Breakdown'];
+  const age = f.upd ? (Date.now() - new Date(f.upd)) / 36e5 : 1e9;
+  return age > 24 ? ['na', 'GPS tidak update'] : ['', 'Operational'];
+}
+function ccLastFill(code) {
+  const n = code.replace(/\D/g, ''); const r = (D.trf || []).filter(t => String(t.to).replace(/\D/g, '').includes(n)).sort((a, b) => a.date - b.date || (+a.shift || 0) - (+b.shift || 0)).pop();
+  return r ? `${String(r.date.getDate()).padStart(2, '0')}/${String(r.date.getMonth() + 1).padStart(2, '0')} · shift ${r.shift || '-'} · ${fmtN(r.total)} L` : '-';
+}
+// analisa otomatis (berbasis aturan dari data) → kartu insight + rekomendasi
+function ccInsights(day, ctx) {
+  const I = [], A = [], jamNow = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }), tglTxt = fromKey(day).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const t = tglTxt + ' · ' + jamNow, tol = TARGET.disc, H = ctx.H;
+  // 1) discrepancy
+  if (H.disc !== null) {
+    const a = Math.abs(H.disc);
+    if (a > tol) { I.push({ lv: 'red', ic: 'triangle-alert', t: 'Anomali Discrepancy', d: `Discrepancy fuel & oil <b>${fmtDisc(H.disc)}</b>, di luar toleransi ±${fmtN(tol, 2)}%. SS6 ${fmtN(H.ss6)} vs SAP ${fmtN(H.sap)}.`, go: 'refuel', time: t });
+      A.push('Review proses pengeluaran fuel & posting SAP', 'Cek flowmeter dan meter factor'); }
+    else if (a > tol * .7) { I.push({ lv: 'amber', ic: 'triangle-alert', t: 'Discrepancy mendekati batas', d: `Discrepancy ${fmtDisc(H.disc)} mendekati toleransi ±${fmtN(tol, 2)}%. Pantau proses pengeluaran.`, go: 'refuel', time: t }); A.push('Pantau selisih SS6 vs SAP per shift'); }
+  } else if (H.fS + H.oS > 0) { I.push({ lv: 'amber', ic: 'file-clock', t: 'SAP belum diposting', d: `Ada ${fmtN(H.fS)} L solar di SS6 hari ini, tapi GI SAP belum masuk — discrepancy belum bisa dihitung.`, go: 'refuel', time: t }); A.push('Pastikan GI solar diposting di SAP (MB51)'); }
+  // 2) stok
+  const low = ctx.tanks.filter(x => x.p !== null && x.p < 25);
+  if (low.length) { I.push({ lv: 'red', ic: 'fuel', t: 'Stok tangki rendah', d: low.map(x => `<b>${x.t.code}</b> tinggal ${fmtN(x.p)}% (${fmtN(x.r.akt)} L)`).join(', ') + '.', go: 'terima', time: t }); A.push('Jadwalkan transfer / penerimaan solar'); }
+  const devT = ctx.tanks.filter(x => x.r && x.r.sap !== null && x.r.akt && Math.abs((x.r.akt - x.r.sap) / x.r.akt * 100) > TARGET.devStok);
+  if (devT.length) { I.push({ lv: 'amber', ic: 'scale', t: 'Deviasi stok vs SAP', d: devT.map(x => `<b>${x.t.code}</b> ${x.r.akt - x.r.sap > 0 ? 'lebih' : 'kurang'} ${fmtN(Math.abs(x.r.akt - x.r.sap))} L`).join(', ') + ` (toleransi ±${fmtN(TARGET.devStok, 2)}%).`, go: 'terima', time: t }); A.push('Cek sounding dan posting stok SAP'); }
+  // 3) cost filter: tren & prediksi 2 hari (regresi linear 7 hari)
+  const cv = ctx.days7.map(d => d.cost), pts = cv.map((v, i) => v === null ? null : [i, v]).filter(Boolean);
+  if (pts.length >= 3) {
+    const n = pts.length, sx = sum(pts, p => p[0]), sy = sum(pts, p => p[1]), sxx = sum(pts, p => p[0] * p[0]), sxy = sum(pts, p => p[0] * p[1]);
+    const b = (n * sxy - sx * sy) / ((n * sxx - sx * sx) || 1), a = (sy - b * sx) / n, pred = Math.max(0, a + b * 8);
+    const last = pts[pts.length - 1][1];
+    if (b > 0.3 && pred > last) I.push({ lv: 'blue', ic: 'trending-up', t: 'Prediksi Trend', d: `Cost filter cenderung naik. Potensi mencapai <b>${fmtN(pred, 1)} Rp/L</b> dalam 2 hari ke depan (target ≤ ${TARGET.costFilter}).`, go: 'filter', time: t });
+    else if (b < -0.3) I.push({ lv: 'blue', ic: 'trending-down', t: 'Prediksi Trend', d: `Cost filter cenderung turun, perkiraan <b>${fmtN(pred, 1)} Rp/L</b> dalam 2 hari ke depan.`, go: 'filter', time: t });
+  }
+  const over = ctx.filt.map((r, i) => ({ t: TANKS[i], r })).filter(x => x.r && x.r.rpl > TARGET.costFilter);
+  if (over.length) { I.push({ lv: 'amber', ic: 'filter', t: 'Cost filter di atas target', d: over.map(x => `<b>${x.t.code}</b> ${fmtN(x.r.rpl)} Rp/L`).join(', ') + ` (target ≤ ${TARGET.costFilter}).`, go: 'filter', time: t }); A.push('Evaluasi umur & penggantian filter'); }
+  // 4) cleanliness
+  const dirty = ctx.filt.map((r, i) => ({ t: TANKS[i], r })).filter(x => x.r && x.r.af.some((v, j) => v !== null && v > TARGET.iso[j]));
+  if (dirty.length) { I.push({ lv: 'amber', ic: 'sparkles', t: 'Cleanliness di atas target', d: dirty.map(x => `<b>${x.t.code}</b> ${x.r.af.map(v => v === null ? '-' : fmtN(v, 0)).join('/')}`).join(', ') + ` (maks ${TARGET.iso.join('/')}).`, go: 'filter', time: t }); A.push('Pastikan kebersihan B40 & sirkulasi filter'); }
+  // 5) SLA
+  if (H.sla !== null && H.sla < TARGET.sla) {
+    const sh = H.shf.map((s, j) => s && s.tgt ? { j: j + 1, v: s.done / s.tgt * 100, miss: s.tgt - s.done } : null).filter(Boolean).sort((a, b) => a.v - b.v)[0];
+    I.push({ lv: H.sla < TARGET.sla - 10 ? 'red' : 'amber', ic: 'map-pin', t: 'SLA refueling belum tercapai', d: `SLA ${fmtN(H.sla, 1)}% (target ≥ ${TARGET.sla}%)${sh ? `. Terendah shift ${sh.j}: ${fmtN(sh.v, 1)}%, ${sh.miss} unit belum diisi` : ''}.`, go: 'trefuel', time: t });
+    A.push('Cek unit belum diisi di Maps Refueling');
+  }
+  // 6) transfer stok di luar toleransi (hari ini)
+  const trf = (D.trf || []).filter(r => dkey(r.date) === day && r.disc != null && r.total && Math.abs(r.disc / r.total * 100) > TARGET.devTrf);
+  if (trf.length) { I.push({ lv: 'red', ic: 'arrow-left-right', t: 'Transfer di luar toleransi', d: `${trf.length} transfer deviasinya lebih dari ±${fmtN(TARGET.devTrf, 2)}%. Cek BA dan sounding.`, go: 'terima', time: t }); A.push('Cek BA transfer & sounding tangki'); }
+  const ord = { red: 0, amber: 1, blue: 2, green: 3 };
+  I.sort((a, b) => ord[a.lv] - ord[b.lv]);
+  return { I, A: uniq(A) };
+}
+function pHarianCC(pg) {
+  document.body.classList.add('cc-on');
+  const days = uniq(D.fuel.map(r => dkey(r.date))).sort();
+  if (!ST.day) ST.day = days[days.length - 1] || dkey(new Date());
+  const day = ST.day, H = hmDay(day);
+  const d7 = [...Array(7).keys()].map(i => dkey(new Date(fromKey(day).getTime() - (6 - i) * 864e5)));
+  const days7 = d7.map(hmDay), lbl7 = d7.map(k => `${k.slice(8)}/${k.slice(5, 7)}`);
+  // stok
+  const snap = stockSnap(day), snapPrev = stockSnap(dkey(new Date(fromKey(day).getTime() - 864e5)));
+  const totOf = s => s ? sum(TANKS, t => s.by[t.code] ? s.by[t.code].akt : 0) : null;
+  const tot = totOf(snap), totPrev = snapPrev && snap && dkey(snapPrev.date) + snapPrev.shift !== dkey(snap.date) + snap.shift ? totOf(snapPrev) : null;
+  const stock7 = d7.map(k => totOf(stockSnap(k)));
+  const tanks = TANKS.map(t => { const r = snap && snap.by[t.code] || null; return { t, r, p: r ? r.akt / t.cap * 100 : null }; });
+  const filt = TANKS.map(t => latestFilterRow(t.code, day));
+  const XI = hmIndex(), fuelD = XI.fuel.get(day) || [], sapD = XI.sap.get(day) || [];
+  const discT = code => { const t = TANKS.find(x => x.code === code), fs = sum(fuelD.filter(r => r.tank === code), r => r.vol), fp = sum(sapD.filter(r => r.sloc === t.sloc), r => r.qty);
+    return { fs, fp, v: fs > 0 && fp > 0 ? (fs - fp) / fp * 100 : null }; };
+  const dcChip = code => { const d = discT(code);
+    if (d.v !== null) { const ok = okDisc(d.v); return `<span class="cc-dc ${ok ? '' : 'db'}" title="SS6 ${fmtN(d.fs)} L · SAP ${fmtN(d.fp)} L"><i data-lucide="${ok ? 'circle-check' : 'circle-alert'}"></i>Discrepancy ${fmtDisc(d.v)}</span>`; }
+    return `<span class="cc-dc dn"><i data-lucide="${d.fs > 0 ? 'file-clock' : 'minus-circle'}"></i>${d.fs > 0 ? `Discrepancy: SAP belum diposting` : 'Discrepancy: tidak ada pengeluaran'}</span>`; };
+  // KPI
+  const fltD = []; for (let i = 0; i < 60 && fltD.length < 7; i++) { const k = dkey(new Date(fromKey(day).getTime() - i * 864e5)); if (hmDay(k).cost !== null) fltD.unshift(k); }
+  const costV = fltD.length ? hmDay(fltD[fltD.length - 1]).cost : null, costTgl = fltD.length && fltD[fltD.length - 1] !== day ? `${fltD[fltD.length - 1].slice(8)}/${fltD[fltD.length - 1].slice(5, 7)}` : '';
+  const yy = +day.slice(0, 4), mo = +day.slice(5, 7), mtd = [], ytd = [];
+  for (let d = new Date(yy, 0, 1); dkey(d) <= day; d.setDate(d.getDate() + 1)) { const k = dkey(d); ytd.push(k); if (+k.slice(5, 7) === mo) mtd.push(k); }
+  const M = hmAgg(mtd), Y = hmAgg(ytd);
+  const isoD = []; for (let i = 0; i < 60 && isoD.length < 7; i++) { const k = dkey(new Date(fromKey(day).getTime() - i * 864e5)); if (hmDay(k).iso.some(v => v !== null)) isoD.unshift(k); }
+  const isoV = isoD.length ? hmDay(isoD[isoD.length - 1]).iso : [null, null, null], isoTgl = isoD.length && isoD[isoD.length - 1] !== day ? `${isoD[isoD.length - 1].slice(8)}/${isoD[isoD.length - 1].slice(5, 7)}` : '';
+  const isoWorst = a => a.every(v => v === null) ? null : Math.max(...a.map((v, j) => v === null ? -99 : v - TARGET.iso[j]));
+  const per = (txt, ok) => ({ t: txt, ok });
+  const kpi = [
+    { ic: 'scale', bg: 'linear-gradient(135deg,#fbbf24,#f97316)', c: '#16a34a', l: 'Discrepancy Fuel & Oil', tg: `±${fmtN(TARGET.disc, 2)}%`, v: H.disc, dec: 2, u: '%', sign: true, spark: days7.map(d => d.disc),
+      s: H.disc === null ? ['na', 'file-clock', 'SAP belum diposting'] : okDisc(H.disc) ? ['', 'circle-check', 'Within target'] : ['bad', 'circle-alert', 'Di luar toleransi'],
+      m: per(fmtDisc(M.disc), okDisc(M.disc)), y: per(fmtDisc(Y.disc), okDisc(Y.disc)) },
+    { ic: 'database', bg: 'linear-gradient(135deg,#60a5fa,#1d4ed8)', c: '#3b82f6', l: 'Cost Filter', tg: `≤ ${TARGET.costFilter} Rp/L`, v: costV, dec: 0, u: 'Rp/L', spark: fltD.map(k => hmDay(k).cost),
+      s: costV === null ? ['na', 'circle-dashed', 'Belum ada data 60 hari'] : [okCost(costV) ? '' : 'bad', okCost(costV) ? 'circle-check' : 'circle-alert', `${okCost(costV) ? 'On target' : 'Di atas target'}${costTgl ? ' <em>· data ' + costTgl + '</em>' : ''}`],
+      m: per(M.cost === null ? '-' : fmtN(M.cost) + ' Rp/L', okCost(M.cost)), y: per(Y.cost === null ? '-' : fmtN(Y.cost) + ' Rp/L', okCost(Y.cost)) },
+    { ic: 'sparkles', bg: 'linear-gradient(135deg,#2dd4bf,#0f766e)', c: '#14b8a6', l: 'Cleanliness (After Filter)', tg: `≤ ${TARGET.iso.join('/')}`, txt: isoV.map(v => v === null ? '-' : fmtN(v, 0)).join('/'), spark: isoD.map(k => isoWorst(hmDay(k).iso)),
+      s: isoV.every(v => v === null) ? ['na', 'circle-dashed', 'Belum ada data 60 hari'] : [okIso(isoV) ? '' : 'bad', okIso(isoV) ? 'circle-check' : 'circle-alert', `${okIso(isoV) ? 'Sesuai target' : 'Di atas target'}${isoTgl ? ' <em>· data ' + isoTgl + '</em>' : ''}`],
+      m: per(fmtIso(M.iso), okIso(M.iso)), y: per(fmtIso(Y.iso), okIso(Y.iso)) },
+    { ic: 'shield-check', bg: 'linear-gradient(135deg,#4ade80,#15803d)', c: '#22c55e', l: 'SLA Refueling', tg: `≥ ${TARGET.sla}%`, v: H.sla, dec: 1, u: '%', spark: days7.map(d => d.sla),
+      s: H.sla === null ? ['na', 'circle-dashed', 'Belum ada data refueling'] : [okSla(H.sla) ? '' : 'bad', okSla(H.sla) ? 'circle-check' : 'circle-alert', `${okSla(H.sla) ? 'Tercapai' : 'Belum tercapai'} <em>· ${fmtN(H.done)}/${fmtN(H.tgt)}</em>`],
+      m: per(M.sla === null ? '-' : fmtN(M.sla, 1) + '%', okSla(M.sla)), y: per(Y.sla === null ? '-' : fmtN(Y.sla, 1) + '%', okSla(Y.sla)) },
+  ];
+  const fltDays = []; for (let i = 0; i < 60 && fltDays.length < 7; i++) { const k = dkey(new Date(fromKey(day).getTime() - i * 864e5)), m = hmDay(k); if (m.cost !== null || m.iso.some(v => v !== null)) fltDays.unshift(k); }
+  const f7 = fltDays.length ? fltDays : d7, fd7 = f7.map(hmDay), flbl = f7.map(k => `${k.slice(8)}/${k.slice(5, 7)}`), fGeser = f7[f7.length - 1] !== day;
+  const skid = tanks.filter(x => !x.t.code.startsWith('FT')), fts = tanks.filter(x => x.t.code.startsWith('FT'));
+  const stPill = skid.some(x => x.p !== null && x.p < 25) ? ['bad', 'Stok rendah'] : skid.some(x => x.p !== null && x.p < 40) ? ['warn', 'Perlu diisi'] : snap ? ['', 'Normal'] : ['na', 'Belum ada data'];
+  const lastSync = ST.lastSync ? Math.max(0, Math.round((Date.now() - new Date(ST.lastSync)) / 6e4)) : null;
+  // ---- panel FMS Live Refueling
+  const tCol = t => (TANKS.find(x => x.code === t) || {}).color || '#64748b';
+  const trx = fuelD.slice().sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')) || (+b.shift || 0) - (+a.shift || 0)).slice(0, 6);
+  const literD = sum(fuelD, r => r.vol), unitD = uniq(fuelD.map(r => normUnit(r.unit))).length;
+  const perT = TANKS.map(t => ({ t, v: sum(fuelD.filter(r => r.tank === t.code), r => r.vol) })), perMax = Math.max(1, ...perT.map(x => x.v));
+  const shRow = j => { const s = H.shf[j], v = s && s.tgt ? s.done / s.tgt * 100 : null; return `<div class="cc-sh"><span>Shift ${j + 1}</span><div class="tr"><i data-w="${v === null ? 0 : Math.min(100, v)}%" style="background:${v === null ? '#cbd5e1' : v >= TARGET.sla ? 'linear-gradient(90deg,#22c55e,#16a34a)' : v >= 80 ? 'linear-gradient(90deg,#fbbf24,#f59e0b)' : 'linear-gradient(90deg,#f87171,#dc2626)'}"></i></div><b>${s && s.tgt ? `${s.done}/${s.tgt}` : '-'}</b></div>`; };
+  const fmsPanel = `<div class="cc-fx"><h5>Hari ini</h5><div class="cc-fx-n"><div><b><span class="cnt" data-v="${literD}">0</span> L</b><span>solar keluar (SS6)</span></div><div><b><span class="cnt" data-v="${unitD}">0</span></b><span>unit · ${fuelD.length} trx</span></div></div></div>
+    <div class="cc-fx"><h5>Refueling per shift · target ≥ ${TARGET.sla}%</h5>${shRow(0)}${shRow(1)}</div>
+    <div class="cc-fx"><h5>Pengeluaran per tangki</h5>${perT.map(x => `<div class="cc-sh"><span style="font-weight:700">${x.t.code.replace('SKID ', 'SK')}</span><div class="tr"><i data-w="${x.v / perMax * 100}%" style="background:${x.t.color}"></i></div><b>${fmtN(x.v)} L</b></div>`).join('')}</div>
+    <div class="cc-fx tx"><h5>Transaksi terakhir</h5>${trx.length ? `<ul class="cc-tx">${trx.map((r, i) => `<li style="animation-delay:${.5 + i * .06}s"><span class="u" style="background:${tCol(r.tank)}">${(r.tank || 'FT').replace('SKID ', 'S').replace(/^FT5?25?/, 'FT').slice(0, 4)}</span><div class="m"><b>${esc(r.unit)}</b><span>${esc(r.tank || r.ft || '-')} · shift ${r.shift || '-'}${r.time ? ' · ' + esc(String(r.time).slice(0, 5)) : ''}</span></div><span class="l">${fmtN(r.vol)} L</span></li>`).join('')}</ul>` : '<div style="font-size:12.5px;color:#64748b">Belum ada transaksi SS6 di tanggal ini.</div>'}</div>`;
+  pg.innerHTML = `<div class="cc">
+    <div class="cc-bar cc-in">
+      <div class="cc-date"><button id="dPrev" title="Hari sebelumnya"><i data-lucide="chevron-left"></i></button><b>${fromKey(day).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b>
+        <button id="dNext" title="Hari berikutnya"><i data-lucide="chevron-right"></i></button><input type="date" id="dPick" value="${day}" aria-label="Pilih tanggal"></div>
+      <div class="cc-live"><i></i><div><b>Live Data</b><br><small>${lastSync === null ? 'menunggu sinkron' : lastSync < 1 ? 'update barusan' : `update ${lastSync} menit lalu`} · SS6 s/d ${fmtDs(fromKey(days[days.length - 1] || day))}</small></div></div>
+      ${ccSeg()}
+    </div>
+    <div class="cc-kpis">${kpi.map((k, i) => `<div class="cc-card cc-k cc-in" style="animation-delay:${.05 + i * .07}s">
+      <div class="cc-k-h"><div class="cc-ic" style="background:${k.bg};color:${k.c}"><i data-lucide="${k.ic}"></i></div>
+        <div style="min-width:0"><div class="cc-k-l">${k.l}</div><div class="cc-k-tg">Target ${k.tg}</div>
+        <div class="cc-k-v">${k.txt !== undefined ? `<span class="cc-iso">${k.txt}</span>` : k.v === null ? '-' : `${k.sign && k.v > 0 ? '+' : ''}<span class="cnt" data-v="${k.v}" data-dec="${k.dec}">0</span><small>${k.u}</small>`}<em class="hi">hari ini</em></div></div></div>
+      <div class="cc-k-s ${({ bad: 'kb', na: 'kn' })[k.s[0]] || ''}"><i data-lucide="${k.s[1]}"></i><span style="min-width:0">${k.s[2]}</span>${ccSpark(k.spark, k.c, 'k' + i)}</div>
+      <div class="cc-k-p"><div><span>Bulan ini</span><b class="${k.m.ok === null ? '' : k.m.ok ? 'ok' : 'no'}">${k.m.t}</b></div><div><span>Tahun ini (YTD)</span><b class="${k.y.ok === null ? '' : k.y.ok ? 'ok' : 'no'}">${k.y.t}</b></div></div></div>`).join('')}</div>
+    <div class="cc-main">
+      <div class="cc-card cc-st cc-in" style="animation-delay:.3s"><div class="cc-ph"><i data-lucide="container"></i><b>Fuel Storage Status</b><span class="cc-pill ${({ bad: 'pb', warn: 'pw', na: 'pn' })[stPill[0]] || ''}">${stPill[1]}</span></div>
+        <div class="cc-tks">${skid.map((x, i) => `<div class="cc-tk"><div><h4>${x.t.code}</h4><div class="pct" style="color:${x.p === null ? '#64748b' : x.p < 25 ? '#dc2626' : x.p < 40 ? '#d97706' : '#15803d'}">${x.p === null ? '-' : `<span class="cnt" data-v="${Math.min(100, x.p)}">0</span>%`}</div>
+          <div class="lt">${x.r ? fmtN(x.r.akt) : '-'} / ${fmtN(x.t.cap)} L</div><div class="sap">SAP ${x.r && x.r.sap !== null ? fmtN(x.r.sap) + ' L' : '-'}</div>${dcChip(x.t.code)}</div>${ccTankSvg(x.p, 's' + i)}</div>`).join('')}</div>
+      </div>
+      ${fts.map((x, i) => { const st = ccStatusFT(x.t.code); return `<div class="cc-card cc-ft cc-f${i + 1} cc-in" style="animation-delay:${.36 + i * .06}s">
+        <div class="cc-ph"><i data-lucide="truck"></i><b>${x.t.code}</b></div>
+        <div class="cc-ft-b">${ccGauge(x.p === null ? null : Math.min(100, x.p), x.r ? x.r.akt : null, 'f' + i, x.t.cap)}${ccTruckSvg('f' + i, x.t.code)}</div>
+        <div class="cc-ft-f"><div style="flex-basis:100%;display:flex;justify-content:center">${dcChip(x.t.code)}</div><span>Last refuel: <b>${ccLastFill(x.t.code)}</b></span><span class="cc-pill ${({ bad: 'pb', na: 'pn' })[st[0]] || ''}">${st[1]}</span></div></div>`; }).join('')}
+      <div class="cc-card cc-ai cc-in" style="animation-delay:.45s"><div class="cc-ph"><i data-lucide="radio-tower"></i><b>FMS Live Refueling</b><span class="cc-lv">LIVE</span></div>
+        ${fmsPanel}<button class="cc-ai-more" data-go="peta"><i data-lucide="map"></i>Buka Maps Refueling <i data-lucide="arrow-right"></i></button></div>
+      <div class="cc-ch">
+        <div class="cc-card cc-c cc-in" style="animation-delay:.55s"><div class="cc-c-h"><i data-lucide="chart-spline"></i><b>Discrepancy Trend</b><a data-det="hDisc" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccDisc"></canvas></div></div>
+        <div class="cc-card cc-c cc-in" style="animation-delay:.6s"><div class="cc-c-h"><i data-lucide="chart-spline"></i><b>Cost Filter Trend</b><a data-det="hCost" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccCost"></canvas></div></div>
+        <div class="cc-card cc-c cc-in" style="animation-delay:.65s"><div class="cc-c-h"><i data-lucide="grid-3x3"></i><b>Cleanliness After Filter</b><a data-det="sIso" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div>${ccHeat(f7, flbl)}${fGeser ? `<div class="cc-lg" style="margin-top:2px"><span>7 tanggal terakhir yang ada data filter</span></div>` : ''}</div>
+        <div class="cc-card cc-c cc-in" style="animation-delay:.7s"><div class="cc-c-h"><i data-lucide="chart-column"></i><b>SLA Refueling per Shift</b><a data-det="hSla" title="Lihat detail bulanan">Detail<i data-lucide="arrow-right"></i></a></div><div class="cc-cb"><canvas id="ccSla"></canvas></div>
+          <div class="cc-lg"><span><i style="background:#1d6fe8"></i>Target (≥${TARGET.sla}%)</span><span><i style="background:#f59e0b"></i>Actual</span></div></div>
+      </div>
+    </div></div>`;
+  const shiftDay = n => { const d = fromKey(day); d.setDate(d.getDate() + n); ST.day = dkey(d); render(); };
+  $('#dPrev').onclick = () => shiftDay(-1); $('#dNext').onclick = () => shiftDay(1);
+  $('#dPick').onchange = e => { if (e.target.value) { ST.day = e.target.value; render(); } };
+  pg.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => hLaySet(b.dataset.hl));
+  pg.querySelectorAll('[data-det]').forEach(a => a.onclick = () => hLaySet('klasik', a.dataset.det));
+  pg.querySelectorAll('.cc [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  setTimeout(() => pg.querySelectorAll('.cc-arc').forEach(a => a.style.strokeDashoffset = a.dataset.off), 120);
+  // ---- grafik 7 hari
+  const pillPl = (txt, col) => ({ id: 'ccpill', afterDatasetsDraw(c) { const m = c.getDatasetMeta(c.data.datasets.length - 1).data; let i = m.length - 1; while (i >= 0 && (m[i].skip || c.data.datasets[c.data.datasets.length - 1].data[i] === null)) i--; if (i < 0) return;
+    const x = c.ctx, e = m[i], tx = txt(i); x.save(); x.font = '700 11px Plus Jakarta Sans, system-ui'; const w = x.measureText(tx).width + 14, px = Math.min(c.chartArea.right - w / 2, Math.max(c.chartArea.left + w / 2, e.x)), py = Math.max(c.chartArea.top + 10, e.y - 18);
+    x.fillStyle = col; x.beginPath(); x.roundRect(px - w / 2, py - 10, w, 20, 6); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(tx, px, py); x.restore(); } });
+  const tgtLine = (v, col) => ({ id: 'cctgt', beforeDatasetsDraw(c) { const y = c.scales.y.getPixelForValue(v), a = c.chartArea; if (y < a.top || y > a.bottom) return; const x = c.ctx; x.save(); x.strokeStyle = col; x.setLineDash([5, 4]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(a.left, y); x.lineTo(a.right, y); x.stroke(); x.restore(); } });
+  const base = { responsive: true, maintainAspectRatio: false, animation: { duration: 1100, easing: 'easeOutQuart' }, transitions: { resize: { animation: { duration: 0 } } }, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } },
+    scales: { x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 10.5 }, maxRotation: 0 } }, y: { grid: { color: '#eef2f6' }, border: { display: false }, ticks: { font: { size: 10.5 }, maxTicksLimit: 5 } } } };
+  const dv = days7.map(d => d.disc), dAbs = dv.filter(v => v !== null).map(Math.abs), dLim = Math.max(TARGET.disc * 2, ...dAbs, 0) * 1.25;
+  chart('ccDisc', { type: 'bar', data: { labels: lbl7, datasets: [
+    { type: 'bar', data: dv, backgroundColor: dv.map(v => v === null ? '#e2e8f0' : okDisc(v) ? 'rgba(96,165,250,.35)' : 'rgba(248,113,113,.4)'), borderRadius: 6, maxBarThickness: 26 },
+    { type: 'line', data: dv, borderColor: '#2563eb', backgroundColor: '#2563eb', tension: .4, spanGaps: true, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2.5, borderWidth: 2.5 }] },
+    options: Object.assign({}, base, { plugins: { legend: { display: false }, tooltip: { callbacks: { label: it => it.datasetIndex ? `Discrepancy ${fmtDisc(it.raw)}` : null } } },
+      scales: Object.assign({}, base.scales, { y: Object.assign({}, base.scales.y, { suggestedMin: dv.some(v => v < 0) ? -dLim : 0, suggestedMax: dLim, ticks: { font: { size: 10.5 }, maxTicksLimit: 5, callback: v => fmtN(v, 1) + '%' } }) }) }),
+    plugins: [tgtLine(TARGET.disc, '#ef4444'), tgtLine(-TARGET.disc, '#ef4444'), pillPl(i => fmtDisc(dv[i]), '#0f9f8e')] });
+  const cv = fd7.map(d => d.cost), cMax = Math.max(...cv.filter(v => v !== null), 0), logC = cMax > TARGET.costFilter * 4;
+  chart('ccCost', { type: 'bar', data: { labels: flbl, datasets: [
+    { type: 'bar', data: cv, backgroundColor: 'rgba(253,186,116,.38)', borderRadius: 6, maxBarThickness: 26 },
+    { type: 'line', data: cv, borderColor: '#f97316', backgroundColor: '#f97316', tension: .4, spanGaps: true, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2.5, borderWidth: 2.5 }] },
+    options: Object.assign({}, base, { plugins: { legend: { display: false }, tooltip: { callbacks: { label: it => it.datasetIndex ? `Cost filter ${fmtN(it.raw)} Rp/L` : null } } },
+      scales: Object.assign({}, base.scales, { y: logC ? { type: 'logarithmic', grid: { color: '#eef2f6' }, border: { display: false }, ticks: { font: { size: 10.5 }, callback: v => [10, 36, 100, 300, 1000, 3000].includes(v) ? fmtN(v) : '' } }
+        : Object.assign({}, base.scales.y, { suggestedMin: 0, suggestedMax: Math.max(TARGET.costFilter * 1.3, cMax * 1.15) }) }) }),
+    plugins: [tgtLine(TARGET.costFilter, '#ef4444'), pillPl(i => fmtN(cv[i]) + ' Rp/L', '#f59e0b')] });
+  const shA = [0, 1].map(j => H.shf[j] && H.shf[j].tgt ? H.shf[j].done / H.shf[j].tgt * 100 : null);
+  chart('ccSla', { type: 'bar', data: { labels: ['Shift 1', 'Shift 2'], datasets: [
+    { label: 'Target', data: [TARGET.sla, TARGET.sla], backgroundColor: c => { const a = c.chart.chartArea; if (!a) return '#1d6fe8'; const g = c.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, '#3b82f6'); g.addColorStop(1, '#1d4ed8'); return g; }, borderRadius: 7, maxBarThickness: 46 },
+    { label: 'Actual', data: shA, backgroundColor: c => { const a = c.chart.chartArea; if (!a) return '#f59e0b'; const g = c.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, '#fbbf24'); g.addColorStop(1, '#f97316'); return g; }, borderRadius: 7, maxBarThickness: 46 }] },
+    options: Object.assign({}, base, { plugins: { legend: { display: false }, tooltip: { callbacks: { label: it => { const s = H.shf[it.dataIndex]; return it.datasetIndex ? `Actual ${it.raw === null ? '-' : fmtN(it.raw, 1) + '%'}${s ? ` (${s.done}/${s.tgt} unit)` : ''}` : `Target ${TARGET.sla}%`; } } } },
+      scales: Object.assign({}, base.scales, { y: Object.assign({}, base.scales.y, { min: 0, max: 112, ticks: { font: { size: 10.5 }, stepSize: 25, callback: v => v <= 100 ? v + '%' : '' } }) }) }),
+    plugins: [{ id: 'ccval', afterDatasetsDraw(c) { const x = c.ctx; x.save(); x.font = '800 11.5px Plus Jakarta Sans, system-ui'; x.textAlign = 'center';
+      c.data.datasets.forEach((ds, di) => c.getDatasetMeta(di).data.forEach((b, i) => { const v = ds.data[i]; if (v === null) return; x.fillStyle = di ? '#ea580c' : '#1d4ed8'; x.fillText(fmtN(v, 1) + '%', b.x, b.y - 6); })); x.restore(); } }] });
+}
+// heatmap cleanliness 4 tangki × 7 hari (selisih kode ISO terburuk dari target)
+function ccHeat(d7, lbl7) {
+  const col = dlt => dlt === null ? '#eef2f6' : dlt <= 0 ? '#4ade80' : dlt <= 1 ? '#bbf7d0' : dlt <= 3 ? '#fcd34d' : '#f87171';
+  const cell = (t, k) => { const rr = (D.flt[t.code] || []).filter(r => dkey(r.date) === k && r.af.some(v => v !== null)); if (!rr.length) return { d: null, af: null };
+    const r = rr.reduce((a, b) => (+b.shift >= +a.shift ? b : a)); const dl = Math.max(...r.af.map((v, j) => v === null ? -99 : v - TARGET.iso[j])); return { d: dl, af: r.af }; };
+  let n = 0;
+  return `<div class="cc-hm" style="grid-template-columns:62px repeat(7,minmax(0,1fr))">${TANKS.map(t => `<div class="t">${t.code}</div>${d7.map(k => { const c = cell(t, k);
+      return `<div class="c" style="background:${col(c.d)};animation-delay:${.6 + (n++) * .018}s" title="${t.code} · ${k.slice(8)}/${k.slice(5, 7)}: ${c.af ? c.af.map(v => v === null ? '-' : fmtN(v, 1)).join('/') + ` (maks ${TARGET.iso.join('/')})` : 'belum ada data'}"></div>`; }).join('')}`).join('')}
+    <div></div>${lbl7.map(l => `<div class="d">${l.slice(0, 2)}</div>`).join('')}</div>
+    <div class="cc-lg"><span><i style="background:#4ade80"></i>Sesuai</span><span><i style="background:#bbf7d0"></i>+1</span><span><i style="background:#fcd34d"></i>+2–3</span><span><i style="background:#f87171"></i>&gt;3</span><span><i style="background:#eef2f6"></i>Kosong</span></div>`;
 }
 
 /* ===== PAGE: KPI ===== */

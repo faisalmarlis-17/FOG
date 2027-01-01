@@ -493,7 +493,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .pl-sub button.on em{background:rgba(255,255,255,.25);color:#fff}
 @media(max-width:700px){.pl-sub{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.pl-sub button{flex:none}}
 /* ===== PETA LIVE: filter jenis unit ===== */
-.m11-side{position:absolute;left:12px;top:232px;width:250px;z-index:700;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:16px;box-shadow:0 12px 28px -12px rgba(15,23,42,.5);padding:10px;max-height:calc(100% - 300px);display:flex;flex-direction:column}
+.m11-side{position:absolute;left:12px;top:188px;width:250px;z-index:700;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:16px;box-shadow:0 12px 28px -12px rgba(15,23,42,.5);padding:10px;max-height:calc(100% - 300px);display:flex;flex-direction:column}
 .m11-sh{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;cursor:pointer;font:800 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding:2px 2px 8px}
 .m11-sh{white-space:nowrap}.m11-sh svg{width:15px;height:15px;color:var(--teal);flex:none}.m11-sh span{margin-left:auto;max-width:80px;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0;font-weight:700;color:var(--muted);font-size:11.5px}
 .m11-sh .cv{transition:transform .2s;color:var(--muted)}
@@ -1214,6 +1214,9 @@ body:has(.m9-pip.big)::after{content:"";position:fixed;inset:0;background:rgba(1
 .dr-ctl.on .dr-tg{background:#0d9488;color:#fff}
 .dr-ctl .dr-op{width:74px;accent-color:#0d9488;display:none}
 .dr-ctl.on .dr-op{display:block}
+.dr-ctl:not(.open)>*:not(.dr-tg){display:none!important}
+.dr-ctl .dr-cv{width:14px!important;height:14px!important;transition:transform .2s;opacity:.85}.dr-ctl.open .dr-cv{transform:rotate(180deg)}
+.dr-ctl .dr-eye{color:#0d9488}.dr-ctl:not(.on) .dr-eye{color:var(--mut,#64748b)}
 .dr-cam span{display:inline-flex;align-items:center;gap:3px;background:#0f766e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 .dr-cam svg{width:12px;height:12px}
 .dr-pp{display:block;width:100%;margin:8px 0 2px;padding:0;border:0;background:none;cursor:pointer;border-radius:9px;overflow:hidden;position:relative}
@@ -2310,10 +2313,11 @@ function pPeta(pg) {
         if (ST.m11Area === '*') ST.m11Area = a[0] || null; if (ST.m11Area && !g[ST.m11Area]) ST.m11Area = null;
         return `<button data-a="" class="${!ST.m11Area ? 'on' : ''}"><i data-lucide="globe-2"></i>Semua area<em>${withPos.length}</em></button>` + a.map(n => `<button data-a="${esc(n)}" class="${ST.m11Area === n ? 'on' : ''}">${esc(n.replace(/_/g, ' '))}<em>${g[n][0]}</em>${!g[n][0] ? '<b class="ft">📷</b>' : g[n][1] ? `<b>${g[n][1]} belum</b>` : '<b class="ok">✓</b>'}</button>`).join(''); })()}</div>
       <div class="m11-map"><div id="map"></div>${withPos.length ? '' : '<div class="map-empty"><div><h3 style="margin:6px 0">Posisi GPS belum tersedia</h3></div></div>'}
-        <div class="m11-side${(ST.m11Fold ?? innerWidth < 640) ? ' fold' : ''}"><button class="m11-sh" id="m11Fold"><i data-lucide="sliders-horizontal"></i>Filter<span>${ST.pType === 'ALL' ? `${ok.length}/${list.length}` : esc(ST.pType)}</span><i data-lucide="chevron-down" class="cv"></i></button><div class="m11-pl"><div class="m11-pll">Tampilan</div><div class="m11-plg" id="m11Pl">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div><div class="m11-pll">Jenis unit</div></div>${barH}</div></div>
+        <div class="m11-side${(ST.m11Fold ?? true) ? ' fold' : ''}"><button class="m11-sh" id="m11Fold"><i data-lucide="sliders-horizontal"></i>Filter<span>${ST.pType === 'ALL' ? `${ok.length}/${list.length}` : esc(ST.pType)}</span><i data-lucide="chevron-down" class="cv"></i></button><div class="m11-pl"><div class="m11-pll">Tampilan</div><div class="m11-plg" id="m11Pl">${PL_GRP.map((x, i) => `<button data-v="${x[0]}" class="${LAY === x[0] ? 'on' : ''}"><em>${i + 1}</em>${x[1]}</button>`).join('')}</div><div class="m11-pll">Jenis unit</div></div>${barH}</div></div>
       ${hidList}</div>`;
+    { const rapat = () => { const c = pg.querySelector('.dr-ctl'), s = pg.querySelector('.m11-side'), m = pg.querySelector('.m11-map'); if (c && s && m && c.offsetParent) s.style.top = Math.round(c.getBoundingClientRect().bottom - m.getBoundingClientRect().top + 8) + 'px'; }; setTimeout(rapat, 300); setTimeout(rapat, 1200); }
     { const pv = pg.querySelector('#m11Pl'); if (pv) pv.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.pLay = b.dataset.v; try { localStorage.setItem('pLay4', ST.pLay); } catch (x) {} render(); }; }
-    { const fb = pg.querySelector('#m11Fold'); if (fb) fb.onclick = () => { ST.m11Fold = !(ST.m11Fold ?? innerWidth < 640); fb.parentElement.classList.toggle('fold', ST.m11Fold); }; }
+    { const fb = pg.querySelector('#m11Fold'); if (fb) fb.onclick = () => { ST.m11Fold = !(ST.m11Fold ?? true); fb.parentElement.classList.toggle('fold', ST.m11Fold); }; }
     { const tb = pg.querySelector('#m11Tab'); if (tb) tb.onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.m11Area = b.dataset.a || null; try { localStorage.setItem('fog_m11_area', ST.m11Area || ''); } catch (x) {} render(); }; }
   } else if (LAY === '10') {
     const tStatC = tStat.slice().sort((a, b) => b[1] - a[1]);
@@ -2766,10 +2770,12 @@ function dronePeta(map, AR) {
       .addTo(cam).on('click', () => droneGaleri(a.nm)).bindTooltip('Foto drone ' + esc(a.nm), { direction: 'top' }); });
   const ctl = L.control({ position: 'topleft' });
   ctl.onAdd = () => { const d = L.DomUtil.create('div', 'dr-ctl' + (ST.droneOn ? ' on' : '')); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-    d.innerHTML = `<button class="dr-tg" title="Tampilkan / sembunyikan foto drone"><i data-lucide="image"></i><span>Foto drone</span></button>
+    d.innerHTML = `<button class="dr-tg" title="Buka / tutup menu foto drone"><i data-lucide="image"></i><span>Foto drone</span><i data-lucide="chevron-right" class="dr-cv"></i></button><button class="dr-eye" title="Tampilkan / sembunyikan foto drone di peta"><i data-lucide="${ST.droneOn ? 'eye' : 'eye-off'}"></i></button>
       <input class="dr-op" type="range" min="20" max="100" step="5" value="${Math.round(ST.droneOp * 100)}" title="Transparansi foto">
       ${droneList().some(x => x.area.includes('SITE')) ? `<button class="dr-pa${ST.dronePerArea ? ' on' : ''}" title="Tampilkan juga foto per area di atas ortofoto"><i data-lucide="layout-grid"></i></button>` : ''}<button class="dr-mr${ST.droneMiring ? ' on' : ''}" title="Tampilkan juga foto miring di peta (perkiraan)"><i data-lucide="rotate-3d"></i></button><button class="dr-ar${ST.arShow ? ' on' : ''}" title="Tampilkan semua garis area"><i data-lucide="hexagon"></i></button>      <button class="dr-gl" title="Galeri semua foto drone"><i data-lucide="images"></i></button>${boleh ? `<button class="dr-up" title="Tambah foto drone"><i data-lucide="image-plus"></i></button><button class="dr-ts" title="Lapisan foto drone (tile)"><i data-lucide="layers"></i></button>` : ''}`;
-    d.querySelector('.dr-tg').onclick = () => { ST.droneOn = !ST.droneOn; try { localStorage.setItem('fog_drone', ST.droneOn ? '1' : '0'); } catch (e) {} d.classList.toggle('on', ST.droneOn); if (ST.droneOn) grp.addTo(map); else map.removeLayer(grp); };
+    if (ST.drOpen) d.classList.add('open');
+    d.querySelector('.dr-tg').onclick = () => { ST.drOpen = !ST.drOpen; d.classList.toggle('open', ST.drOpen); };
+    d.querySelector('.dr-eye').onclick = () => { ST.droneOn = !ST.droneOn; try { localStorage.setItem('fog_drone', ST.droneOn ? '1' : '0'); } catch (e) {} d.classList.toggle('on', ST.droneOn); if (ST.droneOn) grp.addTo(map); else map.removeLayer(grp); const e = d.querySelector('.dr-eye'); e.innerHTML = `<i data-lucide="${ST.droneOn ? 'eye' : 'eye-off'}"></i>`; icons(); toast(ST.droneOn ? 'Foto drone ditampilkan' : 'Foto drone disembunyikan'); };
     d.querySelector('.dr-op').oninput = e => { ST.droneOp = e.target.value / 100; try { localStorage.setItem('fog_drone_op', ST.droneOp); } catch (e2) {} imgs.forEach(l => l.setOp(ST.droneOp)); };
     d.querySelector('.dr-gl').onclick = () => droneGaleri(null);
     const pa = d.querySelector('.dr-pa'); if (pa) pa.onclick = () => { ST.dronePerArea = !ST.dronePerArea; try { localStorage.setItem('fog_drone_perarea', ST.dronePerArea ? '1' : '0'); } catch (e) {} toast(ST.dronePerArea ? 'Foto per area ikut ditampilkan' : 'Hanya ortofoto site'); render(); };

@@ -366,7 +366,7 @@ dialog.fd::backdrop{background:rgba(11,42,60,.45)}
 .ls-bl .un{background:#fee2e2;color:#991b1b;border-radius:7px;padding:3px 7px;font-weight:600;min-width:92px}
 .ls-bl .ar{color:#64748b;font-size:10px;min-width:100px}
 .ls-rm{border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:600;white-space:nowrap}
-.r-aman{background:#dbeafe;color:#1e40af}.r-jdw{background:#fef3c7;color:#92400e}.r-mlm{background:#e2e8f0;color:#334155}.r-man{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}.r-no{background:#fee2e2;color:#b91c1c}
+.r-aman{background:#dbeafe;color:#1e40af}.r-tm{background:#e0f2fe;color:#075985}.r-hujan{background:#cffafe;color:#155e75}.r-jdw{background:#fef3c7;color:#92400e}.r-mlm{background:#e2e8f0;color:#334155}.r-man{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}.r-no{background:#fee2e2;color:#b91c1c}
 .ls-ft{margin-top:10px;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (max-width:1100px){.ls-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:703px){.ls-g{grid-template-columns:1fr}.ls-cat{grid-template-columns:1fr;gap:6px}.ls-bx{margin-left:0;width:100%}.ls-bx div{flex:1;min-width:0}.ls-hd h2{font-size:19px}}
@@ -2385,11 +2385,11 @@ const LS_KAT = [
   ['DT OB', 'Dump Truck Overburden', '#0ea5e9', 'DT'], ['DT Hauling', 'Dump Truck Hauling', '#0284c7', 'DT'],
   ['Unit Support', 'WT · FT · LT · CT · GD · DZ · Compactor', '#0d9488', 'SUP'], ['Support non A2B', 'GS · WP · TL · WL · Compressor', '#f59e0b', 'NA'], ['Lainnya', 'Belum dikategorikan (isi kolom kategori di unit_master)', '#64748b', '··']];
 const LS_JADWAL = {
-  'DT OB': { 1: [9, 11], 2: [21, 23], txt: '09–11 / 21–23' },
-  'DT Hauling': { 1: [6, 16.5], 2: [18, 28.5], txt: '06–16:30 / 18–04:30' },
+  'DT OB': { 1: [9, 11.75], 2: [21, 23.75], txt: '09–11:45 / 21–23:45' },
+  'DT Hauling': { 1: [7, 16], 2: [19, 28], txt: '07–16 / 19–04' },
   FRONT: { 1: [6, 7], 2: [18, 19], txt: '06–07 / 18–19' }
 };
-const LS_FRONT = /DISPOSAL|ZIZI|ALKAFA/i, LS_PETSTOCK = /PETSTOCK|PADSTOCK|PAD\s*STOCK/i;
+const LS_FRONT = /MYARA|MIYARA|ALKAFA|ZIZI|SIMPANG|BALADO|DISPOSAL|MINE\s*_?HUB|MINING\s*HUB|WORKSHOP|SCBD/i, LS_PETSTOCK = /PETSTOCK|PADSTOCK|PAD\s*STOCK/i;
 const lsJam = x => { const j = Math.floor(x) % 24, m = Math.round((x % 1) * 60); return String(j).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
 function lsKat(t, um) {
   const k = um && um.kategori ? String(um.kategori).trim() : '';
@@ -2408,23 +2408,63 @@ function lsKat(t, um) {
     default: return 'Lainnya';
   }
 }
+// ----- hujan dari laporan lapangan (fog_hujan_lapor): 1 laporan hujan berlaku sampai laporan berikutnya / maks. LAPOR_JAM jam
+const LS_HUJAN_MIN = 2, LS_SLIPPERY_JAM = 1;   // slippery: jalan licin min. 1 jam setelah hujan reda   // unit belum diisi dianggap terkendala hujan bila di lokasinya hujan ≥ 2 jam dalam shift, atau masih hujan di akhir shift
+function lsHujan(lc, dateK, shift, ev) {
+  const L = R.fog_hujan_lapor || []; if (!L.length) return null;
+  const a = fromKey(dateK).getTime() + SHIFT_START[shift] * 36e5, bEnd = a + 12 * 36e5, b = Math.min(bEnd, fromKey(dateK).getTime() + ev * 36e5);
+  if (b <= a) return null;
+  const key = String(lc || '').trim().toLowerCase();
+  const byLok = new Map();
+  L.forEach(r => { const k = String(r.lokasi || '').trim().toLowerCase(); if (key && k !== key) return; const t = new Date(r.mulai).getTime(); if (isNaN(t)) return; (byLok.get(k) || byLok.set(k, []).get(k)).push({ t, k: r.kondisi }); });
+  const iv = [];
+  byLok.forEach(arr => { arr.sort((x, y) => x.t - y.t); arr.forEach((r, i) => { if (r.k === 'reda') return; const s = r.t, e = Math.min(i + 1 < arr.length ? arr[i + 1].t : Infinity, s + LAPOR_JAM * 36e5); const s2 = Math.max(s, a), e2 = Math.min(e, b), e3 = Math.min(e + LS_SLIPPERY_JAM * 36e5, b); if (e3 > s2) iv.push([s2, e3, Math.max(s2, e2)]); }); });
+  if (!iv.length) return null;
+  iv.sort((x, y) => x[0] - y[0]); const M = []; iv.forEach(x => { const l = M[M.length - 1]; if (l && x[0] <= l[1]) { l[1] = Math.max(l[1], x[1]); l[2] = Math.max(l[2], x[2]); } else M.push(x.slice()); });
+  const jam = M.reduce((s, x) => s + (x[1] - x[0]), 0) / 36e5, last = M[M.length - 1];
+  return { jam: Math.round(jam * 10) / 10, akhir: b === bEnd && last[1] >= bEnd - 60e3, slip: last[2] < bEnd - 60e3, reda: jamHM(last[2]), dari: jamHM(M[0][0]), sampai: jamHM(last[1]), site: !key };
+}
+// ----- riwayat isi terakhir per unit (dari semua sumber: SS6, foto WA, koreksi liter)
+const LS_AMAN_JAM = { DT: 12, LAIN: 24 };   // batas "baru diisi" sebelum shift mulai
+let LF_SRC = null, LF_N = 0, LF_IDX = null;
+function lastFillIdx() {
+  if (LF_SRC === D.fuel && LF_N === D.fuel.length && LF_IDX) return LF_IDX;
+  LF_SRC = D.fuel; LF_N = D.fuel.length; LF_IDX = new Map();
+  D.fuel.forEach(r => { if (!(r.vol > 0) || !r.date) return; const m = tkey(r.time); const base = new Date(r.date.getFullYear(), r.date.getMonth(), r.date.getDate()).getTime();
+    let t = m >= 0 ? base + m * 60e3 : base + (SHIFT_START[+r.shift] || 6) * 36e5; if (m >= 0 && +r.shift === 2 && m < SHIFT_START[1] * 60) t += 864e5;
+    const k = normUnit(r.unit); (LF_IDX.get(k) || LF_IDX.set(k, []).get(k)).push({ t, vol: r.vol }); });
+  LF_IDX.forEach(a => a.sort((x, y) => x.t - y.t)); return LF_IDX;
+}
+function lsFuelAman(t, kat, dateK, shift) {
+  const L = lastFillIdx().get(t.key || normUnit(t.unit)); if (!L) return null;
+  const a = fromKey(dateK).getTime() + SHIFT_START[shift] * 36e5, lim = (/^DT/.test(kat) ? LS_AMAN_JAM.DT : LS_AMAN_JAM.LAIN) * 36e5;
+  let last = null; for (let i = L.length - 1; i >= 0; i--) if (L[i].t < a) { last = L[i]; break; }
+  if (!last || a - last.t > lim) return null;
+  const d = new Date(last.t);
+  return { st: 'ok', cls: 'aman', txt: 'Fuel aman · terakhir isi ' + d.getDate() + ' ' + d.toLocaleDateString('id-ID', { month: 'short' }) + ' ' + jamHM(last.t) + ' (' + fmtN(last.vol) + ' L)' };
+}
 // status satu unit di satu shift. ev = jam evaluasi (jam desimal sejak 00:00 tanggal shift; shift 2 boleh > 24)
-function lsStatus(t, kat, shift, ev, libur) {
+function lsStatus(t, kat, shift, ev, libur, dateK) {
   const d = t.done;
   if (d && d.vol > 0) return { st: 'isi', vol: d.vol };
   if (d && d.rem) return { st: 'ok', cls: 'man', txt: d.rem };
   if (libur) return { st: 'skip', cls: 'jdw', txt: 'Bukan jadwal (' + slaJadwalTxt(t.type) + ')' };
-  const ar = t.ar ? t.ar.nm : '';
-  const pc = /^PC/.test(kat);
-  if (shift === 1 && LS_PETSTOCK.test(ar) && (pc || /^(D\d|SV|VS)/i.test(t.unit))) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (Petstock)' };
-  if (shift === 1 && /^(WA|WT|WP)/i.test(t.unit) && (!t.ar || t.ar.k !== 'PIT')) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (luar pit)' };
-  const J = LS_JADWAL[kat] || (pc && LS_FRONT.test(ar) ? LS_JADWAL.FRONT : null);
+  const ar = t.ar ? t.ar.nm : '', dt = /^DT/.test(kat);
+  if (shift === 1 && !dt && LS_PETSTOCK.test(ar)) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (Petstock)' };
+  if (shift === 1 && /^WP/i.test(t.unit) && (!t.ar || t.ar.k !== 'PIT')) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (WP luar pit)' };
+  // hujan 2–6 jam masih bisa isi setelah reda → hanya jadi alasan kalau hujan sampai akhir shift
+  const hj = dateK ? lsHujan(t.ar && t.ar.lc, dateK, shift, ev) : null;
+  if (hj && hj.akhir) return { st: 'ok', cls: 'hujan', txt: (hj.slip ? 'Slippery setelah hujan sampai akhir shift (reda ' + hj.reda + ')' : 'Hujan sampai akhir shift (mulai ' + hj.dari + ')') + (hj.site ? ' · site' : '') };
+  const J = LS_JADWAL[kat] || (LS_FRONT.test(ar) ? LS_JADWAL.FRONT : null);
   if (J) {
     const [a, b] = J[shift], win = lsJam(a) + '–' + lsJam(b);
     if (ev < a) return { st: 'skip', cls: 'jdw', txt: 'Jadwal ' + win };
     if (ev <= b) return { st: 'no', cls: 'no', txt: 'Belum diisi · jadwal ' + win };
-    return { st: 'ok', cls: 'aman', txt: 'Fuel aman · lewat jadwal ' + win };
+    const fa = dateK ? lsFuelAman(t, kat, dateK, shift) : null; if (fa) return fa;
+    if (dt) return { st: 'ok', cls: 'tm', txt: 'Tidak merapat (tanpa BD) · jadwal ' + win };
+    return { st: 'no', cls: 'no', txt: 'Belum diisi · lewat jadwal ' + win };
   }
+  const fa = dateK ? lsFuelAman(t, kat, dateK, shift) : null; if (fa) return fa;
   return { st: 'no', cls: 'no', txt: 'Belum diisi' };
 }
 function lsHitung(dateK, shift, evNow) {
@@ -2435,7 +2475,7 @@ function lsHitung(dateK, shift, evNow) {
   const G = new Map(LS_KAT.map(c => [c[0], { k: c, isi: [], ok: [], no: [], skip: [], lt: 0 }]));
   all.forEach(t => {
     if (t.ar === undefined) t.ar = areaOf(t.lat, t.lng, AR);
-    const kat = lsKat(t, UM.get(t.key)), s = lsStatus(t, kat, shift, ev, t.lib), g = G.get(kat);
+    const kat = lsKat(t, UM.get(t.key)), s = lsStatus(t, kat, shift, ev, t.lib, dateK), g = G.get(kat);
     const row = Object.assign({ unit: t.unit, lok: t.ar ? t.ar.nm : (t.lat === null || t.lat === undefined ? 'tanpa GPS' : 'luar area') }, s);
     g[s.st].push(row); if (s.st === 'isi') g.lt += s.vol;
   });
@@ -2472,8 +2512,9 @@ function pLapShift(pg) {
   const pm = tg ? isi / tg * 100 : 0, pp = tg ? (isi + ok) / tg * 100 : 0;
   const col = x => x === null ? '#94a3b8' : x >= 99 ? '#16a34a' : x >= 80 ? '#d97706' : '#dc2626';
   const tglTxt = fromKey(dk).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const jdTxt = { 'PC 400': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 300': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 200 & 210': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam',
-    'DT OB': 'Jadwal ' + LS_JADWAL['DT OB'].txt, 'DT Hauling': 'Jadwal ' + LS_JADWAL['DT Hauling'].txt, 'Unit Support': 'DZ/Compactor Petstock & WT (WA) luar pit: malam', 'Support non A2B': 'TL Senin & Kamis · WP luar pit malam', Lainnya: 'Atur kategori di unit_master' };
+  const AREA = 'Area 06–07 / 18–19 · Petstock malam';
+  const jdTxt = { 'PC 400': AREA, 'PC 300': AREA, 'PC 200 & 210': AREA,
+    'DT OB': 'Jadwal ' + LS_JADWAL['DT OB'].txt, 'DT Hauling': 'Jadwal ' + LS_JADWAL['DT Hauling'].txt, 'Unit Support': AREA, 'Support non A2B': 'Area 06–07 · TL Senin & Kamis · WP luar pit malam', Lainnya: 'Atur kategori di unit_master' };
   const tampil = A.filter(g => g.k[0] !== 'Lainnya' || g.tg + g.skip.length);
   let html = `<div class="ls-hd"><div><small>LAPORAN ${live ? 'SHIFT BERJALAN' : 'AKHIR SHIFT'} · FMS LARAS</small><h2>Ketercapaian Refueling per Kategori</h2>
     <span class="ls-chip">${esc(tglTxt)}</span><span class="ls-chip">Shift ${sh} · ${sh === 1 ? '06:00–18:00' : '18:00–06:00'}</span><span class="ls-chip">${fmtN(isi)}/${fmtN(tg)} unit diisi · ${fmtN(lt)} L</span></div>
@@ -2487,7 +2528,7 @@ function pLapShift(pg) {
       <div class="ls-bar"><i style="width:${p || 0}%;background:${col(p)}"></i></div><span class="ls-jd">🕘 ${esc(jdTxt[k[0]])}</span></div>`;
   });
   html += `<div class="ls-k" style="--c:#334155;background:#f8fafc"><b class="n">Arti remark & garis</b><div class="ls-leg" style="margin-top:6px">
-    <span class="ls-rm r-aman">Fuel aman</span> jam isi sudah lewat → tercapai (SLA + remark)<br>
+    <span class="ls-rm r-tm">Tidak merapat</span> DT tidak datang isi & tidak BD → bukan kesalahan tim fuel<br><span class="ls-rm r-aman">Fuel aman</span> baru diisi ≤ 12 jam (DT) / 24 jam sebelum shift<br><span class="ls-rm r-hujan">Hujan / Slippery</span> hujan + 1 jam jalan licin sampai akhir shift (laporan lapangan)<br>
     <span class="ls-rm r-jdw">Jadwal / Bukan jadwal</span> <span class="ls-rm r-mlm">Jadwal malam</span> tidak dihitung<br>
     <span class="ls-rm r-man">BD / STB</span> remark manual fuelman<br><span class="ls-rm r-no">Belum diisi</span> masih jam isi / tanpa alasan<br>
     Garis = SLA + remark 7 shift terakhir · putus-putus = 99%</div></div></div>`;

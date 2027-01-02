@@ -1743,12 +1743,12 @@ const SHIFT_START = { 1: 6, 2: 18 };
 const TYPE_RULES = [
   [/^E\d/i, 'Excavator', 'EX', '#0b3b5c'], [/^DA/i, 'Dump Truck', 'DT', '#0ea5e9'], [/^D\d/i, 'Dozer', 'DZ', '#b45309'],
   [/^G\d/i, 'Grader', 'GR', '#0e9f8e'], [/^TL/i, 'Tower Lamp', 'TL', '#f59e0b'], [/^GS/i, 'Genset', 'GS', '#64748b'],
-  [/^(WA|WL)/i, 'Wheel Loader', 'WL', '#0369a1'], [/^WP/i, 'Water Pump', 'WP', '#14b8a6'], [/^WT/i, 'Water Truck', 'WT', '#0891b2'], [/^CP/i, 'Compactor', 'CP', '#475569'],
+  [/^(WA|WT)/i, 'Water Truck', 'WT', '#0891b2'], [/^WL/i, 'Wheel Loader', 'WL', '#0369a1'], [/^WP/i, 'Water Pump', 'WP', '#14b8a6'], [/^CP/i, 'Compressor', 'CP', '#6b7280'], [/^(SV|VS)/i, 'Compactor', 'CM', '#475569'],
   [/^(FT|LT|LB|CT|F\d)/i, 'Support', 'SP', '#334155'],
-  [/^(BUS|ELF|LCM|PRO|ENG|PLT|HCG|SHE|OPR|COE|FLO|MKM|SWI|SV|VS)/i, 'Sarana / LV', 'LV', '#94a3b8'],
+  [/^(BUS|ELF|LCM|PRO|ENG|PLT|HCG|SHE|OPR|COE|FLO|MKM|SWI)/i, 'Sarana / LV', 'LV', '#94a3b8'],
 ];
 // Jenis yang TIDAK dihitung SLA refueling (samakan dengan FMS_WA.gs)
-const SLA_EXCLUDE = ['Sarana / LV', 'Support'];
+const SLA_EXCLUDE = ['Sarana / LV'];   // FT/LT/CT (Support) ikut dihitung sejak 2 Jan 2027
 // jadwal pengisian khusus per jenis unit (0 = Minggu, 1 = Senin, ... 4 = Kamis)
 const SLA_JADWAL = { 'Tower Lamp': [1, 4] };
 const SLA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1758,7 +1758,7 @@ function slaJadwalTxt(type) { const j = SLA_JADWAL[type]; return j ? j.map(d => 
 // Kategori unit di halaman Tren Refueling — pindahkan jenisnya kalau pembagiannya berbeda
 const KATEGORI = {
   'A2B': ['Excavator', 'Dump Truck', 'Dozer', 'Grader', 'Wheel Loader', 'Compactor'],
-  'A2S': ['Support', 'Tower Lamp', 'Genset', 'Water Pump'],
+  'A2S': ['Support', 'Water Truck', 'Tower Lamp', 'Genset', 'Water Pump', 'Compressor'],
   'Unit Non Support': ['Lainnya'],
   'Sarana & Bus': ['Sarana / LV'],
 };
@@ -1770,6 +1770,7 @@ const JENIS_CODE = { DT: 'Dump Truck', EX: 'Excavator', GD: 'Grader', TL: 'Tower
 const FMS_STALE_DAYS = 3;
 const FMS_SKIP_STATUS = /DOWN|BREAKDOWN/i;
 function typeOf(unit, jenis) {
+  if (/^(WA|WT|SV|VS|CP|FT|LT|CT|LB)/i.test(String(unit || '').trim())) jenis = null;
   if (jenis && JENIS_CODE[String(jenis).toUpperCase()]) jenis = JENIS_CODE[String(jenis).toUpperCase()];
   if (jenis) { const r = TYPE_RULES.find(t => t[1].toLowerCase() === String(jenis).toLowerCase()); return r ? r.slice(1) : [jenis, String(jenis).slice(0, 2).toUpperCase(), '#475569']; }
   const r = TYPE_RULES.find(t => t[0].test(String(unit || '').trim())); return r ? r.slice(1) : ['Lainnya', '··', '#64748b'];
@@ -2187,7 +2188,7 @@ function bdIndex() {
 function bdRemark(key, dateK, shift) {
   const L = bdIndex().get(key); if (!L) return null;
   const a = fromKey(dateK).getTime() + SHIFT_START[shift] * 36e5, b = a + 12 * 36e5;
-  const hit = L.filter(r => { const s = new Date(r.start_bd).getTime(), e = r.rfu_date ? new Date(r.rfu_date).getTime() : Infinity; return s < b && e > a && !/revis/i.test(r.status || ''); })
+  const hit = L.filter(r => { const s = new Date(r.start_bd).getTime(), e = r.rfu_date ? new Date(r.rfu_date).getTime() : Date.now(); return s < b && e > a && !/revis/i.test(r.status || ''); })
     .sort((x, y) => new Date(y.start_bd) - new Date(x.start_bd))[0];
   if (!hit) return null;
   const lab = /^SCHED/i.test(hit.kategori || '') ? 'PMS' : 'BD', pr = String(hit.problem || '').trim();
@@ -2202,7 +2203,7 @@ function slaData(dateK, shift) {
   let targets, src;
   const from = dkey(new Date(fromKey(dateK).getTime() - 6 * 864e5));
   const ss6 = uniq(D.fuel.filter(r => { const k = dkey(r.date); return k >= from && k <= dateK; }).map(r => r.unit)).map(u => ({ unit: u, key: normUnit(u), jenis: null, lat: null, lng: null }));
-  const mst = (R.unit_master || []).filter(m => m.unit && m.aktif !== false && m.aktif !== 'false').map(m => ({ unit: String(m.unit).toUpperCase(), key: normUnit(m.unit), jenis: m.jenis || null, lat: null, lng: null }));
+  const mst = (R.unit_master || []).filter(m => m.unit && m.aktif !== false && m.aktif !== 'false' && !(m.sumber === 'Foto WA' && typeof unitFix === 'function' && unitFix(m.unit) !== normUnit(m.unit))).map(m => ({ unit: String(m.unit).toUpperCase(), key: normUnit(m.unit), jenis: m.jenis || null, lat: null, lng: null }));
   if (D.fms.length) {
     src = 'fms'; const staleK = dkey(new Date(fromKey(dateK).getTime() - FMS_STALE_DAYS * 864e5));
     const fms = D.fms.map(f => ({ unit: f.unit, key: normUnit(f.unit), jenis: f.jenis, lat: f.lat, lng: f.lng, status: f.status, upd: f.upd, arah: f.arah, spd: f.spd }));
@@ -2382,7 +2383,7 @@ function cuacaH(date, shift) {
 const LS_KAT = [
   ['PC 400', 'Excavator PC400', '#0b3b5c', 'PC'], ['PC 300', 'Excavator PC300', '#0e7490', 'PC'], ['PC 200 & 210', 'Excavator PC200 / PC210', '#0369a1', 'PC'],
   ['DT OB', 'Dump Truck Overburden', '#0ea5e9', 'DT'], ['DT Hauling', 'Dump Truck Hauling', '#0284c7', 'DT'],
-  ['Unit Support', 'GD · DZ · WT · Compactor', '#0d9488', 'SUP'], ['Support non A2B', 'TL · GS · WP', '#f59e0b', 'NA'], ['Lainnya', 'Belum dikategorikan (isi kolom kategori di unit_master)', '#64748b', '··']];
+  ['Unit Support', 'WT · FT · LT · CT · GD · DZ · Compactor', '#0d9488', 'SUP'], ['Support non A2B', 'GS · WP · TL · WL · Compressor', '#f59e0b', 'NA'], ['Lainnya', 'Belum dikategorikan (isi kolom kategori di unit_master)', '#64748b', '··']];
 const LS_JADWAL = {
   'DT OB': { 1: [9, 11], 2: [21, 23], txt: '09–11 / 21–23' },
   'DT Hauling': { 1: [6, 16.5], 2: [18, 28.5], txt: '06–16:30 / 18–04:30' },
@@ -2394,11 +2395,16 @@ function lsKat(t, um) {
   const k = um && um.kategori ? String(um.kategori).trim() : '';
   const hit = LS_KAT.find(c => c[0].toLowerCase() === k.toLowerCase()); if (hit) return hit[0];
   const md = String((um && um.model) || t.jenis || '').toUpperCase().replace(/\s+/g, '');
+  const u = String(t.unit || '').toUpperCase().replace(/[\s\-]+/g, '');
+  if (/^E54/.test(u)) return 'PC 400'; if (/^E53/.test(u)) return 'PC 300'; if (/^E5[17]/.test(u)) return 'PC 200 & 210';
+  if (/^DA548/.test(u)) return 'DT Hauling'; if (/^DA542/.test(u)) return 'DT OB';
+  if (/^(WA|WT|FT|LT|CT|LB|G\d|D\d|SV|VS)/.test(u)) return 'Unit Support';
+  if (/^(GS|WP|TL|WL|CP)/.test(u)) return 'Support non A2B';
   switch (t.type) {
     case 'Excavator': return /PC400/.test(md) ? 'PC 400' : /PC300/.test(md) ? 'PC 300' : /PC2[01]0/.test(md) ? 'PC 200 & 210' : 'Lainnya';
-    case 'Dump Truck': return /4845|48\d\dK/.test(md) ? 'DT Hauling' : 'DT OB';   // truk besar (AROCS 4845 K) = hauling, lebih kecil (AROCS 4042 K, AXOR) = OB
-    case 'Grader': case 'Dozer': case 'Compactor': case 'Water Truck': return 'Unit Support';
-    case 'Tower Lamp': case 'Genset': case 'Water Pump': return 'Support non A2B';
+    case 'Dump Truck': { const u = String(t.unit || '').toUpperCase().replace(/\s+/g, ''); if (/^DA548/.test(u)) return 'DT Hauling'; if (/^DA542/.test(u)) return 'DT OB'; return /4845|48\d\dK/.test(md) ? 'DT Hauling' : 'DT OB'; }   // no lambung DA548… = hauling, DA542… = OB; lainnya dari model   // truk besar (AROCS 4845 K) = hauling, lebih kecil (AROCS 4042 K, AXOR) = OB
+    case 'Grader': case 'Dozer': case 'Compactor': case 'Water Truck': case 'Support': return 'Unit Support';
+    case 'Tower Lamp': case 'Genset': case 'Water Pump': case 'Wheel Loader': case 'Compressor': return 'Support non A2B';
     default: return 'Lainnya';
   }
 }
@@ -2410,8 +2416,8 @@ function lsStatus(t, kat, shift, ev, libur) {
   if (libur) return { st: 'skip', cls: 'jdw', txt: 'Bukan jadwal (' + slaJadwalTxt(t.type) + ')' };
   const ar = t.ar ? t.ar.nm : '';
   const pc = /^PC/.test(kat);
-  if (shift === 1 && LS_PETSTOCK.test(ar) && (pc || /Dozer|Compactor/.test(t.type))) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (Petstock)' };
-  if (shift === 1 && /Water Truck|Water Pump/.test(t.type) && (!t.ar || t.ar.k !== 'PIT')) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (luar pit)' };
+  if (shift === 1 && LS_PETSTOCK.test(ar) && (pc || /^(D\d|SV|VS)/i.test(t.unit))) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (Petstock)' };
+  if (shift === 1 && /^(WA|WT|WP)/i.test(t.unit) && (!t.ar || t.ar.k !== 'PIT')) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (luar pit)' };
   const J = LS_JADWAL[kat] || (pc && LS_FRONT.test(ar) ? LS_JADWAL.FRONT : null);
   if (J) {
     const [a, b] = J[shift], win = lsJam(a) + '–' + lsJam(b);
@@ -2467,7 +2473,7 @@ function pLapShift(pg) {
   const col = x => x === null ? '#94a3b8' : x >= 99 ? '#16a34a' : x >= 80 ? '#d97706' : '#dc2626';
   const tglTxt = fromKey(dk).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const jdTxt = { 'PC 400': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 300': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 200 & 210': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam',
-    'DT OB': 'Jadwal ' + LS_JADWAL['DT OB'].txt, 'DT Hauling': 'Jadwal ' + LS_JADWAL['DT Hauling'].txt, 'Unit Support': 'DZ/Compactor Petstock & WT luar pit: malam', 'Support non A2B': 'TL Senin & Kamis · WP luar pit malam', Lainnya: 'Atur kategori di unit_master' };
+    'DT OB': 'Jadwal ' + LS_JADWAL['DT OB'].txt, 'DT Hauling': 'Jadwal ' + LS_JADWAL['DT Hauling'].txt, 'Unit Support': 'DZ/Compactor Petstock & WT (WA) luar pit: malam', 'Support non A2B': 'TL Senin & Kamis · WP luar pit malam', Lainnya: 'Atur kategori di unit_master' };
   const tampil = A.filter(g => g.k[0] !== 'Lainnya' || g.tg + g.skip.length);
   let html = `<div class="ls-hd"><div><small>LAPORAN ${live ? 'SHIFT BERJALAN' : 'AKHIR SHIFT'} · FMS LARAS</small><h2>Ketercapaian Refueling per Kategori</h2>
     <span class="ls-chip">${esc(tglTxt)}</span><span class="ls-chip">Shift ${sh} · ${sh === 1 ? '06:00–18:00' : '18:00–06:00'}</span><span class="ls-chip">${fmtN(isi)}/${fmtN(tg)} unit diisi · ${fmtN(lt)} L</span></div>
@@ -2493,6 +2499,8 @@ function pLapShift(pg) {
       <div><div class="ls-lab" style="color:#15803d">SUDAH DIISI (${g.isi.length})</div>${g.isi.length ? g.isi.sort((a, b) => a.unit.localeCompare(b.unit)).map(r => `<span class="ls-ch">${esc(r.unit)} <b>${fmtN(r.vol)} L</b></span>`).join('') : '<span style="font-size:11px;color:#94a3b8">–</span>'}</div>
       <div><div class="ls-lab" style="color:#b91c1c">BELUM DIISI (${bel.length}) · REMARK</div>${bel.length ? lsGrup(bel) : (g.tg ? '<span class="ls-ch">Semua sudah ✓</span>' : '<span style="font-size:11px;color:#94a3b8">Tidak ada unit di shift ini</span>')}</div></div>`;
   });
+  const fx = [...(ST.unitFix || new Map())].slice(0, 12);
+  if (fx.length) html += `<div class="ls-ft" style="justify-content:flex-start"><span>🔧 Kode unit dikoreksi otomatis: ${fx.map(([a, b]) => `<b>${esc(a)}</b> → ${esc(b)}`).join(' · ')}</span></div>`;
   html += `<div class="ls-ft"><span>Sumber: SS6 · Foto WA · Koreksi · posisi OVAlet · ${esc(fmsAge().replace(/<[^>]+>/g, ''))}</span><span>Dikirim otomatis ke grup FUEL AMM - VALE tiap akhir shift</span></div></div>`;
   pg.innerHTML = html;
   const ulang = () => { ST.lsFix = 0; document.body.classList.remove('ls-cetak'); render(); };
@@ -5248,13 +5256,51 @@ init();
     try {
       const have = new Set((D.fuel || []).map(r => dkey(r.date) + '|' + (+r.shift) + '|' + normUnit(r.unit)));
       let add = 0;
+      const KN = new Set((R.unit_master || []).map(m => normUnit(m.unit)).concat((D.fms || []).map(f => normUnit(f.unit))));
       (R.refuel_wa || []).forEach(r => {
         const d = parseD(r.tanggal); if (!d || !r.unit) return;
+        const nu = normUnit(r.unit); if (/^\d{4,6}$/.test(nu) && !KN.has(nu)) { const c = ['DA', 'E', 'D', 'G'].map(x => x + nu).find(x => KN.has(x)); if (c) r.unit = c; }
         const k = dkey(d) + '|' + (+r.shift) + '|' + normUnit(r.unit); if (have.has(k)) return; have.add(k);
         D.fuel.push({ date: d, shift: +r.shift, unit: String(r.unit).toUpperCase(), vol: toNum(r.liter) || 0, hm: toNum(r.hm), tank: tankOfSS6(r.fuel_truck), ft: r.fuel_truck, loc: '-', by: r.pengirim || 'WA', time: r.jam || '', trx: 'WA-' + r.row_id, src: 'WA' }); add++;
       });
       ST.waAdd = add;
     } catch (e) { console.warn('refuel_wa', e); }
+    return r0;
+  };
+})();
+
+/* ===== Koreksi otomatis kode unit =====
+   Urutan: angka sama persis (WS4804 → ??4804) → unit yang berakhiran angka itu (min. 4 digit) → beda 1 huruf (Levenshtein 1).
+   Hanya dipakai kalau hasilnya tepat 1 unit; kalau ragu, kode asli tidak diubah. Daftar koreksi tampil di Laporan Shift. */
+let UF_SRC = null, UF_KN = null, UF_ARR = null; const UF_CACHE = new Map(); ST.unitFix = ST.unitFix || new Map();
+function ufKnown() {
+  const src = R.unit_master || []; if (UF_SRC === src && UF_KN) return UF_KN;
+  UF_SRC = src; UF_CACHE.clear();
+  UF_KN = new Set(src.filter(m => m.unit && m.sumber !== 'Foto WA').map(m => normUnit(m.unit)).concat((D.fms || []).map(f => normUnit(f.unit))).filter(Boolean));
+  UF_ARR = [...UF_KN]; return UF_KN;
+}
+function ufLev1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+function unitFix(raw) {
+  const k = normUnit(raw), KN = ufKnown(); if (!k || KN.has(k)) return k;
+  if (UF_CACHE.has(k)) return UF_CACHE.get(k);
+  const dg = k.replace(/\D/g, ''); let c = [];
+  if (dg.length >= 3) c = UF_ARR.filter(x => x.replace(/\D/g, '') === dg);
+  if (c.length !== 1 && dg.length >= 4) c = UF_ARR.filter(x => x.replace(/\D/g, '').endsWith(dg));
+  if (c.length !== 1 && k.length >= 4) c = UF_ARR.filter(x => ufLev1(k, x));
+  const hasil = c.length === 1 ? c[0] : k; UF_CACHE.set(k, hasil); return hasil;
+}
+(function(){
+  const _n = normalize;
+  normalize = function () {
+    const r0 = _n.apply(this, arguments);
+    try {
+      ST.unitFix = new Map();
+      (D.fuel || []).forEach(r => { if (!r.unit || r.kr) return; const f = unitFix(r.unit); if (f !== normUnit(r.unit)) { ST.unitFix.set(String(r.unit).toUpperCase(), f); r.unitAsli = r.unit; r.unit = f; } });
+    } catch (e) { console.warn('unitFix', e); }
     return r0;
   };
 })();

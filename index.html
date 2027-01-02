@@ -767,6 +767,33 @@ body.ls-cetak .ls-detail{display:none!important}
 .ls-detail{margin-top:14px}
 @media (max-width:1100px){.v2-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:703px){.v2-big{font-size:48px}.v2-st{margin-left:0}.v2-rl{grid-template-columns:1fr}.v2-hero h2{font-size:18px}}
+
+/* ===== Laporan Shift Opsi C ===== */
+.c3{display:grid;gap:12px;margin-top:12px}
+.c3-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.c3-hd h2{margin:0;font-size:22px;color:#0f172a}.c3-hd p{margin:2px 0 0;color:#64748b;font-size:13px}
+.c3-badge{font-weight:800;font-size:13px;border-radius:20px;padding:7px 14px;background:var(--bg);color:var(--c)}
+.c3-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.c3-meter{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 2px 10px #0f172a10}
+.c3-mt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.c3-mt b{font-size:54px;font-weight:800;line-height:1;color:var(--c)}.c3-mt span{color:#475569;font-size:13.5px}
+.c3-bar{height:28px;border-radius:14px;background:#fee2e2;display:flex;overflow:hidden;margin-top:10px;position:relative}
+.c3-bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700;font-style:normal;white-space:nowrap;overflow:hidden}
+.c3-bar .tg{position:absolute;top:-3px;bottom:-3px;left:99%;border-left:3px dashed #0f172a}
+.c3-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#475569;margin-top:8px}
+.c3-sub{font-size:11.5px;color:#64748b;margin-top:6px}
+.c3-why{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;align-content:start}
+.c3-w{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 2px 10px #0f172a10}.c3-w .e{font-size:24px;line-height:1.1}.c3-w b{display:block;font-size:20px;color:#0f172a}.c3-w span{font-size:10.5px;color:#475569;line-height:1.25;display:block}
+.c3-w.z{opacity:.5}
+.c3-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.c3-c{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px #0f172a10;display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;border-left:7px solid var(--c);animation:lsIn .45s both}
+.c3-c .p{font-size:28px;font-weight:800;color:var(--c);text-align:center;line-height:1.1}.c3-c .p small{display:block;font-size:10.5px;color:#64748b;font-weight:600;margin-top:2px}
+.c3-c h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;color:#0f172a}.c3-c h3 span{font-size:12px;color:#64748b;font-weight:500;white-space:nowrap}
+.c3-mini{height:7px;border-radius:4px;background:#fee2e2;display:flex;overflow:hidden;margin:6px 0}.c3-mini i{display:block}
+.c3-ch{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:7px;padding:2px 7px;font-size:11.5px;font-weight:600;margin:0 4px 4px 0}.c3-ch small{font-weight:400;color:#b45309;font-size:10px}
+.c3-ok{color:#15803d;font-size:12.5px;font-weight:700}
+.c3-ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#64748b;padding:0 4px}
+@media (max-width:1000px){.c3-top{grid-template-columns:1fr}.c3-g{grid-template-columns:1fr}}
+@media (max-width:703px){.c3-mt b{font-size:42px}.c3-c{grid-template-columns:64px minmax(0,1fr)}.c3-c .p{font-size:22px}}
 /* ===== Laporan Shift mode cetak (screenshot WA) ===== */
 body.ls-cetak .side,body.ls-cetak .top,body.ls-cetak .bnav,body.ls-cetak .scrim,body.ls-cetak .ls-ctl,body.ls-cetak #page>footer{display:none!important}
 body.ls-cetak .main{margin-left:0!important}body.ls-cetak #page{max-width:1280px!important;margin:0 auto;padding:18px!important}
@@ -2040,7 +2067,7 @@ function go(p) {
   const ls0 = /^lapshift~(\d{4}-\d{2}-\d{2})~([12])$/.exec(p || ''); if (ls0) { ST.lsDate = ls0[1]; ST.lsShift = +ls0[2]; ST.lsFix = 1; p = 'lapshift'; }
   const inp0 = /^input(?:-(transfer|terima|filter))?$/.exec(p || ''); if (inp0) { const k0 = inp0[1]; p = k0 === 'filter' ? 'cost' : 'terima'; setTimeout(() => k0 ? openForm(k0) : openPilihan(), 60); }
   p = ALIAS[p] || p; ST.page = PAGES[p] ? p : 'harian'; const sg0 = (SUB.find(x => x.includes(ST.page)) || [ST.page])[0];
-  if (location.hash !== '#' + ST.page) history.replaceState(null, '', '#' + ST.page);
+  if (location.hash !== '#' + ST.page && !ls0) history.replaceState(null, '', '#' + ST.page);
   document.querySelectorAll('.nl,.bnav button').forEach(b => b.classList.toggle('on', b.dataset.p === (b.classList.contains('nl') ? sg0 : ST.page)));
   $('#pTitle').textContent = PAGES[ST.page][0]; $('#pSub').textContent = PAGES[ST.page][1];
   render();
@@ -2535,27 +2562,30 @@ function v2Donut(a, b, t) {
   return `<svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="45" stroke="#fee2e2" stroke-width="14" fill="none"/>${x ? `<circle cx="56" cy="56" r="45" stroke="#16a34a" stroke-width="14" fill="none" stroke-dasharray="${x} ${C}" transform="rotate(-90 56 56)"/>` : ''}${y ? `<circle cx="56" cy="56" r="45" stroke="#3b82f6" stroke-width="14" fill="none" stroke-dasharray="${y} ${C}" stroke-dashoffset="${-x}" transform="rotate(-90 56 56)"/>` : ''}</svg>`;
 }
 function lsV2(G, o) {
-  const col = x => x === null ? '#94a3b8' : x >= 99 ? '#16a34a' : x >= 80 ? '#f59e0b' : '#dc2626';
+  const col = x => x === null ? '#94a3b8' : x >= 99 ? '#16a34a' : x >= 80 ? '#d97706' : '#dc2626';
   const A = [...G.values()].filter(g => g.tg > 0);
   const S = f => A.reduce((a, g) => a + f(g), 0);
   const tg = S(g => g.tg), isi = S(g => g.isi.length), ok = S(g => g.ok.length), no = S(g => g.no.length), lt = S(g => g.lt);
   const pp = tg ? (isi + ok) / tg * 100 : 0, pm = tg ? isi / tg * 100 : 0, c = col(pp);
+  const bg = pp >= 99 ? '#dcfce7' : pp >= 80 ? '#fef3c7' : '#fee2e2';
   const W = {}; V2_WHY.forEach(w => W[w[0]] = 0); A.forEach(g => g.ok.concat(g.skip).forEach(r => W[v2Why(r)]++));
-  const kartu = A.map(g => ({ n: g.k[0], s: g.k[1], t: g.tg, a: g.isi.length, b: g.ok.length, r: g.no.length, p: g.plus })).concat([{ n: 'Rata-rata', s: 'semua kategori', t: tg, a: isi, b: ok, r: no, p: tg ? pp : null }]);
-  let h = `<div class="v2"><div class="v2-hero" style="--c:${c}"><div class="v2-big">${fmtN(pp, 0)}%</div>
-    <div><h2>SLA Refueling Shift ${o.sh} · ${esc(o.tgl)}</h2><p>✅ <b>${isi}</b> diisi &nbsp;·&nbsp; 🟦 <b>${ok}</b> alasan jelas &nbsp;·&nbsp; 🔴 <b style="color:#dc2626">${no}</b> belum diisi &nbsp;·&nbsp; target 99%</p>
-    <p style="font-size:12px;margin-top:3px">${o.live ? '⏱️ Shift masih berjalan · ' : ''}${fmtN(lt)} L · ${tg} unit target · SLA murni (hanya yang diisi) ${fmtN(pm, 0)}%</p></div>
-    <span class="v2-st">${pp >= 99 ? 'TERCAPAI' : o.live ? 'BERJALAN' : 'BELUM TERCAPAI'}</span></div><div class="v2-g">`;
-  kartu.forEach((k, i) => { const cc = col(k.p);
-    h += `<div class="v2-k" style="animation-delay:${i * 40}ms"><span class="v2-lamp" style="background:${cc};--l:${cc}"></span><h3>${esc(k.n)}</h3><small>${esc(k.s)}</small>
-      <div class="v2-dn">${v2Donut(k.a, k.b, k.t)}<b style="color:${cc}">${k.p === null ? '–' : fmtN(k.p, 0) + '%'}</b></div>
-      <div class="v2-n"><span>✅ <b>${k.a}</b></span><span>🟦 <b>${k.b}</b></span><span>🔴 <b style="color:#dc2626">${k.r}</b></span></div></div>`; });
-  h += `</div><div class="v2-why">${V2_WHY.filter(w => W[w[0]] || ['bd', 'aman', 'tm', 'hujan', 'malam'].includes(w[0])).map(w => `<div class="v2-w${W[w[0]] ? '' : ' z'}"><span class="e">${w[1]}</span><span><b>${W[w[0]]}</b>${w[2]}</span></div>`).join('')}</div>`;
-  const red = A.filter(g => g.no.length);
-  h += `<div class="v2-red"><h3>🔴 Unit belum diisi (tanpa alasan) — tindak lanjut</h3>${red.length ? red.map(g => { const L = g.no.slice().sort((x, y) => x.unit.localeCompare(y.unit)), MX = 14;
-      return `<div class="v2-rl"><b>${esc(g.k[0])} (${L.length})</b><div>${L.slice(0, MX).map(r => `<span class="v2-ch">${esc(r.unit)}${r.lok && !/^(-|luar area|tanpa GPS)$/.test(r.lok) ? ` <small>· ${esc(r.lok)}</small>` : ''}</span>`).join('')}${L.length > MX ? `<span class="v2-ch">+${L.length - MX} unit</span>` : ''}</div></div>`; }).join('') : '<div class="ok">✓ Semua unit sudah diisi atau ada alasannya</div>'}</div>`;
+  const w1 = tg ? isi / tg * 100 : 0, w2 = tg ? ok / tg * 100 : 0;
+  let h = `<div class="c3"><div class="c3-hd"><div><h2>⛽ Refueling Shift ${o.sh}</h2><p>${esc(o.tgl)} · ${o.sh === 1 ? '06:00–18:00' : '18:00–06:00'} · FMS LARAS</p></div>
+    <span class="c3-badge" style="--c:${c};--bg:${bg}">${pp >= 99 ? 'TERCAPAI' : o.live ? 'SHIFT BERJALAN' : 'BELUM TERCAPAI'}</span></div>
+    <div class="c3-top"><div class="c3-meter" style="--c:${c}"><div class="c3-mt"><b>${fmtN(pp, 0)}%</b><span>SLA dari target 99% · ${tg} unit · ${fmtN(lt)} L</span></div>
+      <div class="c3-bar">${isi ? `<i style="width:${w1}%;background:#16a34a">✅ ${isi}</i>` : ''}${ok ? `<i style="width:${w2}%;background:#3b82f6">🟦 ${ok}</i>` : ''}${no ? `<i style="flex:1;color:#b91c1c">🔴 ${no} belum</i>` : ''}<span class="tg"></span></div>
+      <div class="c3-lg"><span>🟩 diisi</span><span>🟦 alasan jelas</span><span>🟥 belum diisi</span><span>┆ target 99%</span></div>
+      <div class="c3-sub">SLA murni (hanya yang benar-benar diisi): ${fmtN(pm, 0)}%${o.live ? ' · ⏱️ shift masih berjalan' : ''}</div></div>
+    <div class="c3-why">${V2_WHY.filter(w => W[w[0]] || ['bd', 'aman', 'tm', 'hujan', 'malam'].includes(w[0])).map(w => `<div class="c3-w${W[w[0]] ? '' : ' z'}"><div class="e">${w[1]}</div><b>${W[w[0]]}</b><span>${w[2]}</span></div>`).join('')}</div></div><div class="c3-g">`;
+  A.forEach((g, i) => {
+    const t = g.tg, a = g.isi.length, b = g.ok.length, n = g.no.length, p = g.plus, cc = col(p);
+    const L = g.no.slice().sort((x, y) => x.unit.localeCompare(y.unit)), MX = 12;
+    h += `<div class="c3-c" style="--c:${cc};animation-delay:${i * 40}ms"><div class="p">${p === null ? '–' : fmtN(p, 0) + '%'}<small>${a + b}/${t}</small></div>
+      <div><h3>${esc(g.k[0])}<span>✅ ${a} · 🟦 ${b} · 🔴 ${n}</span></h3><div class="c3-mini"><i style="width:${t ? a / t * 100 : 0}%;background:#16a34a"></i><i style="width:${t ? b / t * 100 : 0}%;background:#3b82f6"></i></div>
+      ${n ? L.slice(0, MX).map(r => `<span class="c3-ch">${esc(r.unit)}${r.lok && !/^(-|luar area|tanpa GPS)$/.test(r.lok) ? ` <small>· ${esc(r.lok)}</small>` : ''}</span>`).join('') + (n > MX ? `<span class="c3-ch">+${n - MX} unit</span>` : '') : '<span class="c3-ok">✓ Semua beres</span>'}</div></div>`;
+  });
   const fx = [...(ST.unitFix || new Map())].slice(0, 8);
-  h += `<div class="v2-ft"><span>Sumber: SS6 · Foto WA · Breakdown SS6 · laporan hujan · GPS OVAlet${fx.length ? ' · 🔧 kode dikoreksi: ' + fx.map(([a, b]) => esc(a) + '→' + esc(b)).join(', ') : ''}</span><span>FMS LARAS · laporan otomatis akhir shift</span></div></div>`;
+  h += `</div><div class="c3-ft"><span>Sumber: SS6 · Foto WA · Breakdown SS6 · laporan hujan · GPS OVAlet${fx.length ? ' · 🔧 kode dikoreksi: ' + fx.map(([a, b]) => esc(a) + '→' + esc(b)).join(', ') : ''}</span><span>FMS LARAS · SCM FAW AMM VIB</span></div></div>`;
   return h;
 }
 function pLapShift(pg) {

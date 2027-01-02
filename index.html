@@ -741,6 +741,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 .urow .rt{margin-left:auto;text-align:right;font-size:11.5px;color:var(--muted)}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap}
 
+/* ===== Laporan Shift mode cetak (screenshot WA) ===== */
+body.ls-cetak .side,body.ls-cetak .top,body.ls-cetak .bnav,body.ls-cetak .scrim,body.ls-cetak .ls-ctl,body.ls-cetak #page>footer{display:none!important}
+body.ls-cetak .main{margin-left:0!important}body.ls-cetak #page{max-width:1280px!important;margin:0 auto;padding:18px!important}
 /* ===== MODE TV ===== */
 body.tv .side,body.tv .burger,body.tv #quick,body.tv .range,body.tv .bnav{display:none!important}
 body.tv #page{max-width:none;padding:14px 18px}
@@ -2006,6 +2009,7 @@ function buildNav() {
   icons();
 }
 function go(p) {
+  document.body.classList.remove('ls-cetak'); ST.lsFix = 0;
   const ls0 = /^lapshift~(\d{4}-\d{2}-\d{2})~([12])$/.exec(p || ''); if (ls0) { ST.lsDate = ls0[1]; ST.lsShift = +ls0[2]; ST.lsFix = 1; p = 'lapshift'; }
   const inp0 = /^input(?:-(transfer|terima|filter))?$/.exec(p || ''); if (inp0) { const k0 = inp0[1]; p = k0 === 'filter' ? 'cost' : 'terima'; setTimeout(() => k0 ? openForm(k0) : openPilihan(), 60); }
   p = ALIAS[p] || p; ST.page = PAGES[p] ? p : 'harian'; const sg0 = (SUB.find(x => x.includes(ST.page)) || [ST.page])[0];
@@ -2450,6 +2454,7 @@ function pLapShift(pg) {
   const dk = ST.lsDate, sh = ST.lsShift, live = dk === c.date && sh === c.shift;
   const now = new Date(), evNow = live ? now.getHours() + now.getMinutes() / 60 + (sh === 2 && now.getHours() < 12 ? 24 : 0) : undefined;
   const G = lsHitung(dk, sh, evNow);
+  document.body.classList.toggle('ls-cetak', !!ST.lsFix);
   // tren 7 shift (termasuk shift ini)
   const prev = [], sl = []; let d0 = dk, s0 = sh;
   for (let i = 0; i < 6; i++) { if (s0 === 2) s0 = 1; else { s0 = 2; d0 = dkey(new Date(fromKey(d0).getTime() - 864e5)); } prev.unshift([d0, s0]); }
@@ -2490,7 +2495,7 @@ function pLapShift(pg) {
   });
   html += `<div class="ls-ft"><span>Sumber: SS6 · Foto WA · Koreksi · posisi OVAlet · ${esc(fmsAge().replace(/<[^>]+>/g, ''))}</span><span>Dikirim otomatis ke grup FUEL AMM - VALE tiap akhir shift</span></div></div>`;
   pg.innerHTML = html;
-  const ulang = () => { ST.lsFix = 0; render(); };
+  const ulang = () => { ST.lsFix = 0; document.body.classList.remove('ls-cetak'); render(); };
   pg.querySelector('#lsD').onchange = e => { if (e.target.value) { ST.lsDate = e.target.value; ulang(); } };
   pg.querySelectorAll('.ls-ctl [data-s]').forEach(b => b.onclick = () => { ST.lsShift = +b.dataset.s; ulang(); });
   pg.querySelector('#lsNow').onclick = () => { ST.lsDate = c.date; ST.lsShift = c.shift; ulang(); };

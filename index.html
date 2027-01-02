@@ -336,6 +336,41 @@ dialog.fd::backdrop{background:rgba(11,42,60,.45)}
 .pbar .btn-g{padding:7px 9px}.pbar .pl{font-weight:800;font-size:15px;color:var(--navy);min-width:130px;text-align:center}
 .pbar .xt{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .anl{display:grid;gap:10px}
+/* ===== Laporan Shift per kategori ===== */
+.ls-hd{background:linear-gradient(115deg,#1e293b,#475569,#0d9488);color:#fff;border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ls-hd h2{margin:2px 0 0;font-size:22px;color:#fff}.ls-hd small{opacity:.85;font-size:11.5px;letter-spacing:.4px}
+.ls-chip{display:inline-block;background:#ffffff24;border-radius:20px;padding:5px 12px;font-size:12px;margin:8px 6px 0 0}
+.ls-bx{margin-left:auto;display:flex;gap:10px}.ls-bx div{background:#ffffff1c;border-radius:12px;padding:8px 14px;text-align:right;min-width:150px}
+.ls-bx div.on{background:#ffffff38}.ls-bx b{font-size:30px;display:block;line-height:1.1}.ls-bx span{font-size:11px;opacity:.92}
+.ls-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.ls-ctl input{border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px}
+.ls-ctl button{border:1px solid var(--line,#e2e8f0);background:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.ls-ctl button.on{background:#0d9488;color:#fff;border-color:#0d9488}.ls-ctl .ls-now{font-size:11.5px;color:#64748b;margin-left:auto}
+.ls-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.ls-k{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px #0f172a12;border-top:4px solid var(--c);animation:lsIn .5s both}
+@keyframes lsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ls-k .t{display:flex;align-items:center;gap:8px}.ls-ic{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex:none}
+.ls-k b.n{font-size:14px}.ls-k small{display:block;color:#64748b;font-size:10.5px}
+.ls-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px;gap:6px}.ls-pc{font-size:30px;font-weight:800;line-height:1}.ls-pc i{font-size:14px;font-style:normal}
+.ls-u{font-size:11px;color:#475569;margin-top:3px}.ls-bar{height:6px;background:#e2e8f0;border-radius:6px;margin-top:7px;overflow:hidden}.ls-bar i{display:block;height:100%;border-radius:6px}
+.ls-jd{font-size:10px;color:#0f766e;background:#ccfbf1;border-radius:6px;padding:2px 7px;display:inline-block;margin-top:7px}
+.ls-leg{font-size:10.5px;line-height:1.75;color:#334155}
+.ls-sec{background:#fff;border-radius:16px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 8px #0f172a12}
+.ls-sec h3{margin:0 0 6px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ls-sec h3 span{font-size:11px;color:#64748b;font-weight:400}
+.ls-cat{display:grid;grid-template-columns:165px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #eef2f6;align-items:start}
+.ls-cn{font-weight:700;font-size:13px}.ls-cn em{font-style:normal;font-size:12px;font-weight:800}.ls-cn small{display:block;font-weight:400;color:#64748b;font-size:10.5px}
+.ls-lab{font-size:10px;font-weight:700;letter-spacing:.4px;margin-bottom:5px}
+.ls-ch{display:inline-block;font-size:11px;border-radius:7px;padding:3px 7px;margin:0 4px 4px 0;background:#dcfce7;color:#166534}.ls-ch b{font-weight:600;color:#15803d}
+.ls-ch.ls-b{background:#f1f5f9;color:#0f172a}.ls-ch.ls-b.red{background:#fee2e2;color:#991b1b;font-weight:600}.ls-ch small{font-size:9.5px;color:#64748b;font-weight:400}
+.ls-bl{display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:4px;flex-wrap:wrap}
+.ls-bl .un{background:#fee2e2;color:#991b1b;border-radius:7px;padding:3px 7px;font-weight:600;min-width:92px}
+.ls-bl .ar{color:#64748b;font-size:10px;min-width:100px}
+.ls-rm{border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.r-aman{background:#dbeafe;color:#1e40af}.r-jdw{background:#fef3c7;color:#92400e}.r-mlm{background:#e2e8f0;color:#334155}.r-man{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}.r-no{background:#fee2e2;color:#b91c1c}
+.ls-ft{margin-top:10px;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:1100px){.ls-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:703px){.ls-g{grid-template-columns:1fr}.ls-cat{grid-template-columns:1fr;gap:6px}.ls-bx{margin-left:0;width:100%}.ls-bx div{flex:1;min-width:0}.ls-hd h2{font-size:19px}}
+
 .pt-kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:18px;scroll-margin-top:140px}
 .pt-k{position:relative;overflow:hidden;border-radius:20px;padding:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
 .pt-k:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px color-mix(in srgb,var(--c) 70%,transparent)}
@@ -1705,7 +1740,7 @@ const SHIFT_START = { 1: 6, 2: 18 };
 const TYPE_RULES = [
   [/^E\d/i, 'Excavator', 'EX', '#0b3b5c'], [/^DA/i, 'Dump Truck', 'DT', '#0ea5e9'], [/^D\d/i, 'Dozer', 'DZ', '#b45309'],
   [/^G\d/i, 'Grader', 'GR', '#0e9f8e'], [/^TL/i, 'Tower Lamp', 'TL', '#f59e0b'], [/^GS/i, 'Genset', 'GS', '#64748b'],
-  [/^(WA|WL)/i, 'Wheel Loader', 'WL', '#0369a1'], [/^WP/i, 'Water Pump', 'WP', '#14b8a6'], [/^CP/i, 'Compactor', 'CP', '#475569'],
+  [/^(WA|WL)/i, 'Wheel Loader', 'WL', '#0369a1'], [/^WP/i, 'Water Pump', 'WP', '#14b8a6'], [/^WT/i, 'Water Truck', 'WT', '#0891b2'], [/^CP/i, 'Compactor', 'CP', '#475569'],
   [/^(FT|LT|LB|CT|F\d)/i, 'Support', 'SP', '#334155'],
   [/^(BUS|ELF|LCM|PRO|ENG|PLT|HCG|SHE|OPR|COE|FLO|MKM|SWI|SV|VS)/i, 'Sarana / LV', 'LV', '#94a3b8'],
 ];
@@ -1758,6 +1793,7 @@ const SOURCES = [
   ['fog_hujan_lapor', 'Input dashboard', 'Laporan hujan', 'Laporan hujan / reda dari lapangan lewat tombol di peta (berlaku 3 jam)'],
   ['unit_master', 'Daftar unit', 'Master unit', 'Semua unit site (OVAlet + foto WA + tambahan manual); kolom aktif=false untuk menyembunyikan'],
   ['fog_setting', 'Pengaturan', 'Setting', 'Pengaturan dashboard (alamat lapisan foto drone, dll)'],
+  ['ss6_breakdown', 'Aplikasi SS6 (laptop)', 'Breakdown Report', 'Unit BD / PMS dari SS6 base_control, tiap 10 menit → remark otomatis di Kanban & Laporan Shift'],
   ['refuel_koreksi', 'Input dashboard', 'Koreksi refueling', 'Edit liter & remark per unit dari Maps Refueling (remark dihitung tercapai di SLA)'],
   ['fog_produksi', 'Input dashboard', 'Produksi BCM', 'Produksi per shift & aktivitas (OB, quarry, ore getting) untuk fuel ratio'],
   ['foto_drone', 'Input dashboard', 'Foto drone', 'Foto drone per area (ditempel di Maps Refueling + galeri)'],
@@ -1777,7 +1813,7 @@ const SOURCES = [
 ];
 const MENU = [
   { g: 'Dashboard', items: [['harian', 'layout-dashboard', 'Dashboard Harian', 'LIVE'], ['kpi', 'trophy', 'Dashboard KPI', 'KPI']] },
-  { g: 'Monitoring', items: [['terima', 'truck', 'Penerimaan & Transfer'], ['filter', 'filter', 'Cleanliness & Cost Filter'], [null, 'fuel', 'Refueling'], ['trefuel', 'bar-chart-3', 'Grafik & Analisa', '', 1], ['peta', 'map', 'Maps Refueling', 'SLA', 1], ['ogstok', 'droplet', 'OGDC'], ['spip', 'shield-check', 'SPIP']] },
+  { g: 'Monitoring', items: [['terima', 'truck', 'Penerimaan & Transfer'], ['filter', 'filter', 'Cleanliness & Cost Filter'], [null, 'fuel', 'Refueling'], ['trefuel', 'bar-chart-3', 'Grafik & Analisa', '', 1], ['peta', 'map', 'Maps Refueling', 'SLA', 1], ['lapshift', 'clipboard-check', 'Laporan Shift', 'WA', 1], ['ogstok', 'droplet', 'OGDC'], ['spip', 'shield-check', 'SPIP']] },
   { g: 'Analitik', items: [['tren', 'trending-up', 'Tren'], ['sumber', 'database', 'Sumber Data']] },
 ];
 // halaman yang masih terbagi; nanti disatukan seperti Penerimaan & Transfer
@@ -1794,6 +1830,7 @@ const PAGES = {
   ogstok: ['Stok & Deviasi Oli', 'Closing stok per shift, tren deviasi, GR dan transfer'],
   rekoli: ['SAP vs SS6 Oli', 'Ketercapaian input dan deviasi transaksi oli'],
   spip: ['SPIP Tim Fuel', 'Daftar alat dan masa kalibrasi'],
+  lapshift: ['Laporan Shift', 'Ketercapaian refueling per kategori + remark otomatis · dikirim ke grup WA tiap akhir shift'],
   peta: ['Maps Refueling', 'SLA refueling per shift: merah = belum diisi, hijau = sudah diisi'],
   refuel: ['Transaksi Unit', 'Pengisian solar ke unit dari SS6'],
   terima: ['Penerimaan & Transfer', 'Dari vendor sampai fuel truck: deviasi, flowmeter, dan berita acara'],
@@ -1969,6 +2006,7 @@ function buildNav() {
   icons();
 }
 function go(p) {
+  const ls0 = /^lapshift~(\d{4}-\d{2}-\d{2})~([12])$/.exec(p || ''); if (ls0) { ST.lsDate = ls0[1]; ST.lsShift = +ls0[2]; ST.lsFix = 1; p = 'lapshift'; }
   const inp0 = /^input(?:-(transfer|terima|filter))?$/.exec(p || ''); if (inp0) { const k0 = inp0[1]; p = k0 === 'filter' ? 'cost' : 'terima'; setTimeout(() => k0 ? openForm(k0) : openPilihan(), 60); }
   p = ALIAS[p] || p; ST.page = PAGES[p] ? p : 'harian'; const sg0 = (SUB.find(x => x.includes(ST.page)) || [ST.page])[0];
   if (location.hash !== '#' + ST.page) history.replaceState(null, '', '#' + ST.page);
@@ -2004,6 +2042,7 @@ async function fetchAll(table) {
     if (iso && q.gte) q = q.gte('date', batas.toISOString().slice(0, 10));
     if (table === 'cuaca_bmkg' && q.gte) q = q.gte('waktu', batas.toISOString());
     if (table === 'fog_cuaca_nowcast' && q.gte) q = q.gte('berakhir', new Date(Date.now() - 864e5).toISOString());
+    if (table === 'ss6_breakdown' && q.gte) q = q.gte('start_bd', new Date(Date.now() - 60 * 864e5).toISOString());
     if (table === 'fog_hujan_lapor' && q.gte) q = q.gte('mulai', new Date(Date.now() - 3 * 864e5).toISOString());
     const { data, error } = await q.order(table === 'fuel_ss6_live' ? 'transaction_id' : table === 'fog_setting' ? 'kunci' : 'row_id').range(from, from + 999);
     if (error) { console.warn(table, error.message); R['_err_' + table] = error.message; break; }
@@ -2097,10 +2136,10 @@ $('#quick').addEventListener('click', e => { const b = e.target.closest('button'
 function render() {
   killCharts(); document.body.classList.remove('cc-on');
   const pg = $('#page'); pg.onclick = null; pg.classList.remove('fade'); void pg.offsetWidth; pg.classList.add('fade');
-  const noRange = ['harian', 'sumber', 'peta', 'terima', 'transfer', 'kalib', 'cost', 'trefuel', 'fcons', 'reksolar', 'ogstok', 'rekoli', 'spip'].includes(ST.page);
+  const noRange = ['harian', 'sumber', 'peta', 'lapshift', 'terima', 'transfer', 'kalib', 'cost', 'trefuel', 'fcons', 'reksolar', 'ogstok', 'rekoli', 'spip'].includes(ST.page);
   $('.range').style.display = noRange ? 'none' : '';
   $('#quick').style.display = noRange ? 'none' : '';
-  try { ({ peta: pPeta, harian: pHarian, kpi: pKpi, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber, cost: pCost, trefuel: pTrefuel, fcons: pg => go('peta'), reksolar: pRekSolar, ogstok: pOgStok, rekoli: pRekOli, spip: pSpip })[ST.page](pg); }
+  try { ({ lapshift: pLapShift, peta: pPeta, harian: pHarian, kpi: pKpi, filter: pFilter, refuel: pRefuel, terima: pTerima, ogdc: pOgdc, tren: pTren, sumber: pSumber, cost: pCost, trefuel: pTrefuel, fcons: pg => go('peta'), reksolar: pRekSolar, ogstok: pOgStok, rekoli: pRekOli, spip: pSpip })[ST.page](pg); }
   catch (e) { console.error(e); pg.innerHTML = `<div class="card panel"><div class="empty">Terjadi kesalahan saat menampilkan halaman: ${esc(e.message)}</div></div>`; }
   pg.insertAdjacentHTML('beforeend', '<footer>Fuel Management System · SCM FAW AMM VIB · data Supabase (sync Apps Script tiap 10 menit)</footer>');
   const sub = SUB.find(x => x.includes(ST.page));
@@ -2132,6 +2171,24 @@ function currentShift() {
   if (s === 2 && h < SHIFT_START[1]) d.setDate(d.getDate() - 1);
   return { date: dkey(d), shift: s };
 }
+
+/* unit BD / PMS dari Breakdown Report SS6 yang beririsan dengan jam shift → remark otomatis */
+let BD_IDX = null, BD_SRC = null;
+function bdIndex() {
+  const src = R.ss6_breakdown || []; if (BD_SRC === src && BD_IDX) return BD_IDX;
+  BD_SRC = src; BD_IDX = new Map();
+  src.forEach(r => { const k = normUnit(r.cn); if (!k || !r.start_bd) return; (BD_IDX.get(k) || BD_IDX.set(k, []).get(k)).push(r); });
+  return BD_IDX;
+}
+function bdRemark(key, dateK, shift) {
+  const L = bdIndex().get(key); if (!L) return null;
+  const a = fromKey(dateK).getTime() + SHIFT_START[shift] * 36e5, b = a + 12 * 36e5;
+  const hit = L.filter(r => { const s = new Date(r.start_bd).getTime(), e = r.rfu_date ? new Date(r.rfu_date).getTime() : Infinity; return s < b && e > a && !/revis/i.test(r.status || ''); })
+    .sort((x, y) => new Date(y.start_bd) - new Date(x.start_bd))[0];
+  if (!hit) return null;
+  const lab = /^SCHED/i.test(hit.kategori || '') ? 'PMS' : 'BD', pr = String(hit.problem || '').trim();
+  return lab + (pr ? ' · ' + (pr.length > 38 ? pr.slice(0, 36) + '…' : pr) : '') + ' (SS6)';
+}
 function slaData(dateK, shift) {
   const done = new Map();
   D.fuel.filter(r => dkey(r.date) === dateK && +r.shift === shift).forEach(r => {
@@ -2153,7 +2210,8 @@ function slaData(dateK, shift) {
       .concat(mst.filter(m => !FMS_SKIP_STATUS.test((pos.get(m.key) || {}).status || '')).map(m => pos.get(m.key) ? Object.assign({}, pos.get(m.key), { jenis: pos.get(m.key).jenis || m.jenis }) : m));
   } else { src = 'ss6'; targets = ss6.concat(mst); }
   const seen = new Set(); targets = targets.filter(t => !seen.has(t.key) && seen.add(t.key));
-  targets.forEach(t => { const ty = typeOf(t.unit, t.jenis); t.type = ty[0]; t.ab = ty[1]; t.col = ty[2]; t.done = done.get(t.key) || null; });
+  targets.forEach(t => { const ty = typeOf(t.unit, t.jenis); t.type = ty[0]; t.ab = ty[1]; t.col = ty[2]; t.done = done.get(t.key) || null;
+    if (!t.done) { const bd = bdRemark(t.key, dateK, shift); if (bd) t.done = { vol: 0, n: 0, last: null, tank: '-', by: 'SS6 Breakdown', wa: false, rem: bd, bd: 1 }; } });
   const libur = targets.filter(t => !SLA_EXCLUDE.includes(t.type) && !t.done && slaLibur(t.type, dateK));
   targets = targets.filter(t => !SLA_EXCLUDE.includes(t.type) && (t.done || !slaLibur(t.type, dateK)));
   return { targets, src, libur };
@@ -2306,6 +2364,138 @@ function cuacaH(date, shift) {
     </div>
   </div>`;
 }
+
+/* ===== LAPORAN SHIFT PER KATEGORI =====
+   Kategori diambil dari unit_master: kolom "kategori" (kalau diisi) → kalau kosong dari kolom "model" OVAlet.
+   Jadwal & remark otomatis (ubah di LS_JADWAL bila jadwal berubah):
+   - DT OB          : jam isi 09:00–11:00 (shift 2: 21:00–23:00)
+   - DT Hauling     : jam isi 06:00–16:30 (shift 2: 18:00–04:30)
+   - PC di area Disposal / ROM Zizi / ROM Alkafa (front): jam isi 06:00–07:00 (shift 2: 18:00–19:00)
+     → belum diisi & jam isi sudah lewat = "Fuel aman" (dihitung tercapai di SLA + remark)
+   - PC / Dozer / Compactor di area Petstock, Water Truck & Water Pump di luar pit: hanya malam (shift 1 tidak dihitung)
+   - Tower Lamp: Senin & Kamis (aturan lama)
+   - Remark manual fuelman (BD, STB, dll) selalu diutamakan */
+const LS_KAT = [
+  ['PC 400', 'Excavator PC400', '#0b3b5c', 'PC'], ['PC 300', 'Excavator PC300', '#0e7490', 'PC'], ['PC 200 & 210', 'Excavator PC200 / PC210', '#0369a1', 'PC'],
+  ['DT OB', 'Dump Truck Overburden', '#0ea5e9', 'DT'], ['DT Hauling', 'Dump Truck Hauling', '#0284c7', 'DT'],
+  ['Unit Support', 'GD · DZ · WT · Compactor', '#0d9488', 'SUP'], ['Support non A2B', 'TL · GS · WP', '#f59e0b', 'NA'], ['Lainnya', 'Belum dikategorikan (isi kolom kategori di unit_master)', '#64748b', '··']];
+const LS_JADWAL = {
+  'DT OB': { 1: [9, 11], 2: [21, 23], txt: '09–11 / 21–23' },
+  'DT Hauling': { 1: [6, 16.5], 2: [18, 28.5], txt: '06–16:30 / 18–04:30' },
+  FRONT: { 1: [6, 7], 2: [18, 19], txt: '06–07 / 18–19' }
+};
+const LS_FRONT = /DISPOSAL|ZIZI|ALKAFA/i, LS_PETSTOCK = /PETSTOCK|PADSTOCK|PAD\s*STOCK/i;
+const lsJam = x => { const j = Math.floor(x) % 24, m = Math.round((x % 1) * 60); return String(j).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+function lsKat(t, um) {
+  const k = um && um.kategori ? String(um.kategori).trim() : '';
+  const hit = LS_KAT.find(c => c[0].toLowerCase() === k.toLowerCase()); if (hit) return hit[0];
+  const md = String((um && um.model) || t.jenis || '').toUpperCase().replace(/\s+/g, '');
+  switch (t.type) {
+    case 'Excavator': return /PC400/.test(md) ? 'PC 400' : /PC300/.test(md) ? 'PC 300' : /PC2[01]0/.test(md) ? 'PC 200 & 210' : 'Lainnya';
+    case 'Dump Truck': return /4845|48\d\dK/.test(md) ? 'DT Hauling' : 'DT OB';   // truk besar (AROCS 4845 K) = hauling, lebih kecil (AROCS 4042 K, AXOR) = OB
+    case 'Grader': case 'Dozer': case 'Compactor': case 'Water Truck': return 'Unit Support';
+    case 'Tower Lamp': case 'Genset': case 'Water Pump': return 'Support non A2B';
+    default: return 'Lainnya';
+  }
+}
+// status satu unit di satu shift. ev = jam evaluasi (jam desimal sejak 00:00 tanggal shift; shift 2 boleh > 24)
+function lsStatus(t, kat, shift, ev, libur) {
+  const d = t.done;
+  if (d && d.vol > 0) return { st: 'isi', vol: d.vol };
+  if (d && d.rem) return { st: 'ok', cls: 'man', txt: d.rem };
+  if (libur) return { st: 'skip', cls: 'jdw', txt: 'Bukan jadwal (' + slaJadwalTxt(t.type) + ')' };
+  const ar = t.ar ? t.ar.nm : '';
+  const pc = /^PC/.test(kat);
+  if (shift === 1 && LS_PETSTOCK.test(ar) && (pc || /Dozer|Compactor/.test(t.type))) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (Petstock)' };
+  if (shift === 1 && /Water Truck|Water Pump/.test(t.type) && (!t.ar || t.ar.k !== 'PIT')) return { st: 'skip', cls: 'mlm', txt: 'Jadwal malam (luar pit)' };
+  const J = LS_JADWAL[kat] || (pc && LS_FRONT.test(ar) ? LS_JADWAL.FRONT : null);
+  if (J) {
+    const [a, b] = J[shift], win = lsJam(a) + '–' + lsJam(b);
+    if (ev < a) return { st: 'skip', cls: 'jdw', txt: 'Jadwal ' + win };
+    if (ev <= b) return { st: 'no', cls: 'no', txt: 'Belum diisi · jadwal ' + win };
+    return { st: 'ok', cls: 'aman', txt: 'Fuel aman · lewat jadwal ' + win };
+  }
+  return { st: 'no', cls: 'no', txt: 'Belum diisi' };
+}
+function lsHitung(dateK, shift, evNow) {
+  const { targets, libur } = slaData(dateK, shift);
+  const AR = areaList(), UM = new Map((R.unit_master || []).map(m => [normUnit(m.unit), m]));
+  const all = targets.map(t => Object.assign(t, { lib: 0 })).concat(libur.map(t => Object.assign(t, { lib: 1 })));
+  const end = shift === 1 ? 18 : 30, ev = evNow === undefined ? end + 1 : Math.min(evNow, end + 1);
+  const G = new Map(LS_KAT.map(c => [c[0], { k: c, isi: [], ok: [], no: [], skip: [], lt: 0 }]));
+  all.forEach(t => {
+    if (t.ar === undefined) t.ar = areaOf(t.lat, t.lng, AR);
+    const kat = lsKat(t, UM.get(t.key)), s = lsStatus(t, kat, shift, ev, t.lib), g = G.get(kat);
+    const row = Object.assign({ unit: t.unit, lok: t.ar ? t.ar.nm : (t.lat === null || t.lat === undefined ? 'tanpa GPS' : 'luar area') }, s);
+    g[s.st].push(row); if (s.st === 'isi') g.lt += s.vol;
+  });
+  G.forEach(g => { g.tg = g.isi.length + g.ok.length + g.no.length; g.murni = g.tg ? g.isi.length / g.tg * 100 : null; g.plus = g.tg ? (g.isi.length + g.ok.length) / g.tg * 100 : null; });
+  return G;
+}
+function lsSpark(a, col) {
+  const v = a.map(x => x === null ? null : Math.max(40, Math.min(100, x))), w = 118, hh = 40, n = v.length;
+  const P = v.map((x, i) => x === null ? null : [i * (w / (n - 1)), hh - ((x - 40) / 60) * hh]).filter(Boolean);
+  if (P.length < 2) return `<svg width="${w}" height="${hh}"></svg>`;
+  const d = P.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' '), ty = hh - (59 / 60) * hh, L = P[P.length - 1];
+  return `<svg width="${w}" height="${hh + 4}" viewBox="0 -2 ${w} ${hh + 4}" aria-hidden="true"><line x1="0" x2="${w}" y1="${ty}" y2="${ty}" stroke="#94a3b8" stroke-dasharray="3 3"/><path d="${d} L${L[0]} ${hh} L${P[0][0]} ${hh}Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${L[0]}" cy="${L[1]}" r="3.5" fill="${col}"/></svg>`;
+}
+// unit belum diisi dikelompokkan per remark: 1 baris remark + daftar unit (📍 area)
+function lsGrup(rows) {
+  const M = new Map(); rows.forEach(r => { const k = r.cls + '|' + r.txt; if (!M.has(k)) M.set(k, { cls: r.cls, txt: r.txt, u: [] }); M.get(k).u.push(r); });
+  return [...M.values()].map(g => `<div class="ls-bl"><span class="ls-rm r-${g.cls}">${esc(g.txt)} (${g.u.length})</span></div><div style="margin:0 0 6px">${g.u.map(r => `<span class="ls-ch ls-b${g.cls === 'no' ? ' red' : ''}">${esc(r.unit)} <small>📍 ${esc(r.lok)}</small></span>`).join('')}</div>`).join('');
+}
+function pLapShift(pg) {
+  const c = currentShift();
+  if (!ST.lsDate) { ST.lsDate = c.date; ST.lsShift = c.shift; }
+  const dk = ST.lsDate, sh = ST.lsShift, live = dk === c.date && sh === c.shift;
+  const now = new Date(), evNow = live ? now.getHours() + now.getMinutes() / 60 + (sh === 2 && now.getHours() < 12 ? 24 : 0) : undefined;
+  const G = lsHitung(dk, sh, evNow);
+  // tren 7 shift (termasuk shift ini)
+  const prev = [], sl = []; let d0 = dk, s0 = sh;
+  for (let i = 0; i < 6; i++) { if (s0 === 2) s0 = 1; else { s0 = 2; d0 = dkey(new Date(fromKey(d0).getTime() - 864e5)); } prev.unshift([d0, s0]); }
+  const TR = new Map(LS_KAT.map(k => [k[0], []]));
+  prev.forEach(([d, s]) => { const g = lsHitung(d, s); g.forEach((v, k) => TR.get(k).push(v.plus)); });
+  G.forEach((v, k) => TR.get(k).push(v.plus));
+  const A = [...G.values()], sum = f => A.reduce((a, g) => a + f(g), 0);
+  const tg = sum(g => g.tg), isi = sum(g => g.isi.length), ok = sum(g => g.ok.length), lt = sum(g => g.lt), no = sum(g => g.no.length);
+  const pm = tg ? isi / tg * 100 : 0, pp = tg ? (isi + ok) / tg * 100 : 0;
+  const col = x => x === null ? '#94a3b8' : x >= 99 ? '#16a34a' : x >= 80 ? '#d97706' : '#dc2626';
+  const tglTxt = fromKey(dk).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const jdTxt = { 'PC 400': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 300': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam', 'PC 200 & 210': 'Front Disposal/Zizi/Alkafa 06–07 · Petstock malam',
+    'DT OB': 'Jadwal ' + LS_JADWAL['DT OB'].txt, 'DT Hauling': 'Jadwal ' + LS_JADWAL['DT Hauling'].txt, 'Unit Support': 'DZ/Compactor Petstock & WT luar pit: malam', 'Support non A2B': 'TL Senin & Kamis · WP luar pit malam', Lainnya: 'Atur kategori di unit_master' };
+  const tampil = A.filter(g => g.k[0] !== 'Lainnya' || g.tg + g.skip.length);
+  let html = `<div class="ls-hd"><div><small>LAPORAN ${live ? 'SHIFT BERJALAN' : 'AKHIR SHIFT'} · FMS LARAS</small><h2>Ketercapaian Refueling per Kategori</h2>
+    <span class="ls-chip">${esc(tglTxt)}</span><span class="ls-chip">Shift ${sh} · ${sh === 1 ? '06:00–18:00' : '18:00–06:00'}</span><span class="ls-chip">${fmtN(isi)}/${fmtN(tg)} unit diisi · ${fmtN(lt)} L</span></div>
+    <div class="ls-bx"><div><span>SLA murni (diisi)</span><b>${fmtN(pm, 1)}%</b><span>${fmtN(isi)} dari ${fmtN(tg)} unit</span></div><div class="on"><span>SLA + remark · target 99%</span><b>${fmtN(pp, 1)}%</b><span>${fmtN(no)} unit belum diisi tanpa alasan</span></div></div></div>
+    <div class="ls-ctl"><input type="date" id="lsD" value="${dk}"><button data-s="1" class="${sh === 1 ? 'on' : ''}">Shift 1 · 06:00–18:00</button><button data-s="2" class="${sh === 2 ? 'on' : ''}">Shift 2 · 18:00–06:00</button><button id="lsNow">Shift berjalan</button><span class="ls-now">${live ? 'Live · remark mengikuti jam sekarang' : 'Shift selesai · semua jadwal isi sudah lewat'}</span></div>
+    <div class="ls-g">`;
+  tampil.forEach((g, i) => {
+    const k = g.k, p = g.plus;
+    html += `<div class="ls-k" style="--c:${k[2]};animation-delay:${i * 40}ms"><div class="t"><div class="ls-ic">${k[3]}</div><div><b class="n">${esc(k[0])}</b><small>${esc(k[1])}</small></div></div>
+      <div class="ls-row"><div><div class="ls-pc" style="color:${col(p)}">${p === null ? '–' : fmtN(p, 0)}<i>%</i></div><div class="ls-u">${g.isi.length}/${g.tg} diisi${g.ok.length ? ' · ' + g.ok.length + ' remark' : ''}</div></div>${lsSpark(TR.get(k[0]), k[2])}</div>
+      <div class="ls-bar"><i style="width:${p || 0}%;background:${col(p)}"></i></div><span class="ls-jd">🕘 ${esc(jdTxt[k[0]])}</span></div>`;
+  });
+  html += `<div class="ls-k" style="--c:#334155;background:#f8fafc"><b class="n">Arti remark & garis</b><div class="ls-leg" style="margin-top:6px">
+    <span class="ls-rm r-aman">Fuel aman</span> jam isi sudah lewat → tercapai (SLA + remark)<br>
+    <span class="ls-rm r-jdw">Jadwal / Bukan jadwal</span> <span class="ls-rm r-mlm">Jadwal malam</span> tidak dihitung<br>
+    <span class="ls-rm r-man">BD / STB</span> remark manual fuelman<br><span class="ls-rm r-no">Belum diisi</span> masih jam isi / tanpa alasan<br>
+    Garis = SLA + remark 7 shift terakhir · putus-putus = 99%</div></div></div>`;
+  html += `<div class="ls-sec"><h3>Detail unit per kategori <span>📍 lokasi = area GPS OVAlet saat ini (bisa berubah)</span></h3>`;
+  const ord = { no: 0, ok: 1, skip: 2 };
+  tampil.forEach(g => {
+    const k = g.k, bel = g.no.concat(g.ok, g.skip).sort((a, b) => ord[a.st] - ord[b.st] || a.unit.localeCompare(b.unit));
+    html += `<div class="ls-cat"><div class="ls-cn">${esc(k[0])} <em style="color:${col(g.plus)}">${g.plus === null ? '–' : fmtN(g.plus, 0) + '%'}</em><small>${g.isi.length}/${g.tg} unit diisi</small></div>
+      <div><div class="ls-lab" style="color:#15803d">SUDAH DIISI (${g.isi.length})</div>${g.isi.length ? g.isi.sort((a, b) => a.unit.localeCompare(b.unit)).map(r => `<span class="ls-ch">${esc(r.unit)} <b>${fmtN(r.vol)} L</b></span>`).join('') : '<span style="font-size:11px;color:#94a3b8">–</span>'}</div>
+      <div><div class="ls-lab" style="color:#b91c1c">BELUM DIISI (${bel.length}) · REMARK</div>${bel.length ? lsGrup(bel) : (g.tg ? '<span class="ls-ch">Semua sudah ✓</span>' : '<span style="font-size:11px;color:#94a3b8">Tidak ada unit di shift ini</span>')}</div></div>`;
+  });
+  html += `<div class="ls-ft"><span>Sumber: SS6 · Foto WA · Koreksi · posisi OVAlet · ${esc(fmsAge().replace(/<[^>]+>/g, ''))}</span><span>Dikirim otomatis ke grup FUEL AMM - VALE tiap akhir shift</span></div></div>`;
+  pg.innerHTML = html;
+  const ulang = () => { ST.lsFix = 0; render(); };
+  pg.querySelector('#lsD').onchange = e => { if (e.target.value) { ST.lsDate = e.target.value; ulang(); } };
+  pg.querySelectorAll('.ls-ctl [data-s]').forEach(b => b.onclick = () => { ST.lsShift = +b.dataset.s; ulang(); });
+  pg.querySelector('#lsNow').onclick = () => { ST.lsDate = c.date; ST.lsShift = c.shift; ulang(); };
+}
+
 function pPeta(pg) {
   if (ST.m11Area === undefined) { let v = null; try { v = localStorage.getItem('fog_m11_area'); } catch (e) {} ST.m11Area = v === null ? '*' : (v || null); }
   if (!ST.pDate) {
